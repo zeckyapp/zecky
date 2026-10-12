@@ -48,6 +48,22 @@ h1 span{color:var(--gold)}
 .reach a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 footer{max-width:1120px;width:100%;margin:0 auto;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px;color:var(--faint)}
 footer .vals{letter-spacing:.12em;text-transform:uppercase}
+
+.wait{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:26rem}
+.wait-form{display:flex;gap:8px;width:100%}
+.wait-form input[type=email]{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--field);background:transparent;color:var(--paper);font:inherit;font-size:16px}
+.wait-form input[type=email]::placeholder{color:var(--faint)}
+.wait-form input[type=email]:focus{outline:none;border-color:var(--gold)}
+.wait-form button{height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.wait-form button:hover{background:var(--gold-hi)}
+.wait-form button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.wait-form button:disabled{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wait-note{margin:0;font-size:13px;color:var(--faint)}
+.wait-msg{margin:0;font-size:15px;color:var(--paper)}
+.wait-msg:empty{display:none}
+.wait-msg.err{color:var(--gold-hi)}
+@media (max-width:420px){.wait-form{flex-direction:column}.wait-form input[type=email]{flex:none;width:100%}.wait-form button{width:100%}}
 </style>
 </head>
 <body>
@@ -70,6 +86,23 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 
     <div class="contact">
       <p class="when">Built. Now in testing on iPhone.</p>
+    </div>
+
+    <div class="wait" id="waitlist">
+      <form class="wait-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="21876fe5-aaf6-492a-b74e-4919b3548aa0">
+        <input type="hidden" name="subject" value="New Zecky waitlist signup">
+        <input type="hidden" name="from_name" value="Zecky waitlist">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="wait-email" class="hp">Email address</label>
+        <input id="wait-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button type="submit">Join the waitlist</button>
+      </form>
+      <p class="wait-msg" role="status" aria-live="polite"></p>
+      <p class="wait-note">Only your email, only for Zecky updates. Unsubscribe anytime.</p>
+    </div>
+
+    <div class="contact">
       <p class="reach">For partners and press: <a href="mailto:hello@zecky.app">hello@zecky.app</a></p>
     </div>
   </main>
@@ -80,5 +113,26 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
   </footer>
 </div>
 
+<script>
+(function(){
+  var form=document.querySelector('.wait-form');
+  if(!form||!window.fetch)return;
+  var msg=document.querySelector('.wait-msg'),btn=form.querySelector('button'),field=form.querySelector('#wait-email');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    msg.className='wait-msg';
+    var email=field.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter a valid email address.';msg.classList.add('err');field.focus();return;}
+    btn.disabled=true;btn.textContent='Joining…';
+    fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d&&d.success){form.style.display='none';msg.textContent='You’re on the list. We’ll be in touch, quietly.';}
+        else{throw new Error();}
+      })
+      .catch(function(){msg.textContent='Something went wrong. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Join the waitlist';});
+  });
+})();
+</script>
 </body>
 </html>
