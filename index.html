@@ -29,27 +29,14 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(56px,11vw,132px);line-height:.95;letter-spacing:-.02em}
 h1 span{color:var(--gold)}
 .lede{margin:0;max-width:30rem;font-size:17px;line-height:1.6;color:var(--muted)}
-form{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;max-width:30rem}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-input[type=email]{flex:1 1 240px;min-width:0;height:52px;padding:0 18px;background:transparent;border:1px solid var(--field);border-radius:26px;color:var(--paper);font:15px Inter,system-ui,sans-serif}
-input[type=email]::placeholder{color:#6E727C}
-input[type=email]:focus{outline:none;border-color:var(--gold)}
-.hp{display:none}
-button{flex:0 0 auto;height:52px;padding:0 26px;border:0;border-radius:26px;background:var(--gold);color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
-button:hover{background:var(--gold-hi)}
-button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
-button[disabled]{opacity:.6;cursor:default}
-.note{flex-basis:100%;margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--faint);min-height:1.5em}
-.note.err{color:#E39A8A}
-.done{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;animation:fade .4s ease-out}
-.done[hidden]{display:none}
-.done p{margin:0}
-.done .big{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:24px;color:var(--gold)}
-.done .small{font-size:14px;color:var(--muted)}
+.contact{display:flex;flex-direction:column;align-items:center;gap:10px}
+.when{margin:0;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:22px;color:var(--gold)}
+.reach{margin:0;font-size:14px;color:var(--faint)}
+.reach a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);padding-bottom:1px}
+.reach a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.reach a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 footer{max-width:1120px;width:100%;margin:0 auto;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px;color:var(--faint)}
 footer .vals{letter-spacing:.12em;text-transform:uppercase}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.done{animation:none}button{transition:none}}
 </style>
 </head>
 <body>
@@ -59,7 +46,7 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
       <svg width="22" height="28" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>
       Zecky
     </div>
-    <span class="tag">Coming soon</span>
+    <span class="tag">In testing</span>
   </header>
 
   <main>
@@ -67,21 +54,12 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 
     <div class="copy">
       <h1>Quiet money<span>.</span></h1>
-      <p class="lede">A private, self-custody Zcash wallet. First on iPhone. Currently in testing.</p>
+      <p class="lede">A private, self-custody Zcash wallet. First on iPhone.</p>
     </div>
 
-    <form id="waitlist" novalidate>
-      <label class="sr" for="email">Email address</label>
-      <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" inputmode="email">
-      <!-- spam trap: real people never see or fill this -->
-      <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit">Join the waiting list</button>
-      <p class="note" id="note" aria-live="polite">One email when it's ready. Nothing else, never shared.</p>
-    </form>
-
-    <div class="done" id="done" role="status" hidden>
-      <p class="big">You're on the list.</p>
-      <p class="small">We'll write once. Quietly.</p>
+    <div class="contact">
+      <p class="when">Coming soon.</p>
+      <p class="reach">For partners and press: <a href="mailto:hello@zecky.app">hello@zecky.app</a></p>
     </div>
   </main>
 
@@ -91,44 +69,5 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
   </footer>
 </div>
 
-<script>
-// Set this to the URL that stores signups (it receives a POST with form fields "email" and "website").
-// While it is empty, the form says signup isn't open yet instead of pretending to save anything.
-const WAITLIST_ENDPOINT = "";
-
-(function () {
-  const form = document.getElementById("waitlist");
-  const note = document.getElementById("note");
-  const done = document.getElementById("done");
-  const btn = form.querySelector("button");
-  const defaultNote = note.textContent;
-
-  function say(msg, isErr) { note.textContent = msg; note.classList.toggle("err", !!isErr); }
-
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    const email = form.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Please enter a valid email address.", true); form.email.focus(); return; }
-    if (form.website.value) { form.hidden = true; done.hidden = false; return; }
-    if (!WAITLIST_ENDPOINT) { say("Signups open soon. Please check back.", true); return; }
-
-    btn.disabled = true; say("Sending…");
-    try {
-      const res = await fetch(WAITLIST_ENDPOINT, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { "Accept": "application/json" },
-        referrerPolicy: "no-referrer"
-      });
-      if (!res.ok) throw new Error(res.status);
-      form.hidden = true; done.hidden = false;
-    } catch (err) {
-      btn.disabled = false; say("That didn't go through. Please try again in a moment.", true);
-    }
-  });
-
-  form.email.addEventListener("input", function () { if (note.classList.contains("err")) say(defaultNote); });
-})();
-</script>
 </body>
 </html>
