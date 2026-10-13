@@ -70,6 +70,13 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 .wait-msg{margin:0;font-size:15px;color:var(--paper)}
 .wait-msg:empty{display:none}
 .wait-msg.err{color:var(--gold-hi)}
+.wait-intro{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+.wait-intro strong{color:var(--paper);font-weight:500}
+.tester{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--paper);cursor:pointer}
+.tester input{width:18px;height:18px;margin:0;accent-color:var(--gold)}
+.tester input:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.wait-note a,footer a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5)}
+.wait-note a:hover,footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 @media (max-width:420px){.wait-form{flex-direction:column}.wait-form input[type=email]{flex:none;width:100%}.wait-form button{width:100%}}
 </style>
 </head>
@@ -102,7 +109,8 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
     </ul>
 
     <div class="wait" id="waitlist">
-      <form class="wait-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <p class="wait-intro"><strong>Looking for testers.</strong> Help us test the first builds on iPhone and Mac. Tick the box and we’ll send you a TestFlight invite with the next build.</p>
+      <form class="wait-form" id="wait-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <input type="hidden" name="access_key" value="21876fe5-aaf6-492a-b74e-4919b3548aa0">
         <input type="hidden" name="subject" value="New Zecky waitlist signup">
         <input type="hidden" name="from_name" value="Zecky waitlist">
@@ -111,8 +119,9 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
         <input id="wait-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
         <button type="submit">Join the waitlist</button>
       </form>
+      <label class="tester"><input type="checkbox" name="tester" value="yes" form="wait-form"> I want to test early builds (iPhone / Mac)</label>
       <p class="wait-msg" role="status" aria-live="polite"></p>
-      <p class="wait-note">Only your email, only for Zecky updates. Unsubscribe anytime.</p>
+      <p class="wait-note">Only your email, only for Zecky updates and test invites. Unsubscribe anytime. <a href="privacy.html">Privacy</a></p>
     </div>
 
     <div class="contact">
@@ -122,7 +131,7 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 
   <footer>
     <span class="vals">Savings · Safety · Dignity · Quiet</span>
-    <span>© 2026 Zecky</span>
+    <span><a href="privacy.html">Privacy</a> · © 2026 Zecky</span>
   </footer>
 </div>
 
@@ -130,17 +139,20 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 (function(){
   var form=document.querySelector('.wait-form');
   if(!form||!window.fetch)return;
-  var msg=document.querySelector('.wait-msg'),btn=form.querySelector('button'),field=form.querySelector('#wait-email');
+  var msg=document.querySelector('.wait-msg'),btn=form.querySelector('button'),field=form.querySelector('#wait-email'),tester=document.querySelector('.tester input'),testerRow=document.querySelector('.tester');
   form.addEventListener('submit',function(e){
     e.preventDefault();
     msg.className='wait-msg';
     var email=field.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter a valid email address.';msg.classList.add('err');field.focus();return;}
     btn.disabled=true;btn.textContent='Joining…';
-    fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
+    var data=Object.fromEntries(new FormData(form));
+    data.tester=tester.checked?'yes':'no';
+    if(tester.checked)data.subject='New Zecky signup (tester)';
+    fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json();})
       .then(function(d){
-        if(d&&d.success){form.style.display='none';msg.textContent='You’re on the list. We’ll be in touch, quietly.';}
+        if(d&&d.success){form.style.display='none';testerRow.style.display='none';msg.textContent=tester.checked?'You’re on the list. We’ll send your TestFlight invite with the next build.':'You’re on the list. We’ll be in touch, quietly.';}
         else{throw new Error();}
       })
       .catch(function(){msg.textContent='Something went wrong. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Join the waitlist';});

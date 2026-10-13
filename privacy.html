@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Zecky</title>
+<meta name="description" content="How Zecky handles the little data it collects.">
+<meta name="theme-color" content="#14161C">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--ink:#14161C;--gold:#D4A657;--gold-hi:#E6C07E;--paper:#ECE8DF;--muted:#9A9DA6;--faint:#8A8D96;--line:#262932}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:40px 24px 80px}
+a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5)}
+a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.back{display:inline-flex;align-items:center;gap:10px;border:0;font-family:Newsreader,Georgia,serif;font-size:20px}
+h1{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(44px,8vw,64px);line-height:1;letter-spacing:-.02em;margin:48px 0 10px}
+h1 span{color:var(--gold)}
+.updated{color:var(--faint);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 36px}
+.lead{font-size:18px;color:var(--muted);border-left:2px solid var(--gold);padding-left:16px;margin:0 0 40px}
+h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:26px;margin:40px 0 8px;color:var(--gold)}
+p,li{color:var(--muted)}
+strong{color:var(--paper);font-weight:500}
+ul{padding-left:20px}
+li{margin:6px 0}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:12px;color:var(--paper)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./"><svg width="18" height="23" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>Zecky</a>
+  <h1>Privacy<span>.</span></h1>
+  <p class="updated">Last updated: 13 October 2026</p>
+
+  <p class="lead">Zecky is built around privacy and self-custody. This site collects as little as possible: your email address, and only if you give it to us.</p>
+
+  <h2>Who is responsible</h2>
+  <p>Zecky is responsible for the data collected on this site. You can reach us at <a href="mailto:hello@zecky.app">hello@zecky.app</a> for anything related to your data.</p>
+  <!-- GDPR requires the identity of the data controller. Add the legal name and
+       business address here once you have them, e.g.:
+       <p>Zecky is operated by [legal name], [business address].</p> -->
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Your email address</strong>, when you join the waitlist.</li>
+    <li><strong>Whether you want to test</strong>, if you tick the tester box.</li>
+  </ul>
+  <p>That's it. No name, no phone number, no wallet addresses.</p>
+  <p>This site does not use cookies, analytics or third-party trackers. Fonts are served from zecky.app itself.</p>
+
+  <h2>Why we collect it</h2>
+  <ul>
+    <li>To email you about Zecky releases and important updates.</li>
+    <li>If you signed up as a tester: to invite you to test builds before release.</li>
+  </ul>
+  <p>We'll never sell your email address, share it for marketing, or send you anything unrelated to Zecky.</p>
+
+  <h2>Who else handles it</h2>
+  <ul>
+    <li><strong>Web3Forms</strong> receives the signup form and forwards it to our inbox.</li>
+    <li><strong>Porkbun</strong> hosts this site and our email forwarding. Like any web host, it may keep short-term technical logs (such as IP addresses) for security.</li>
+    <li><strong>Apple (TestFlight)</strong>: if you test on iPhone or Mac, we send your email address to Apple so it can send you the invite. Apple's own privacy policy applies to TestFlight.</li>
+  </ul>
+
+  <h2>How long we keep it</h2>
+  <p>Until you unsubscribe or ask us to delete it. If Zecky stops, the list is deleted.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct or delete your data at any time. Email <a href="mailto:hello@zecky.app">hello@zecky.app</a> and we'll handle it within a few days. Every email we send includes a way to unsubscribe.</p>
+  <p>If you think we've handled your data wrongly, you have the right to file a complaint with a data protection authority, such as the one in the country where you live.</p>
+
+  <h2>About Zecky itself</h2>
+  <div class="card">
+    <p style="margin:0 0 12px;color:var(--paper)">Zecky is a family of private, self-custody Zcash products, built so your money answers to you and no one else.</p>
+    <p style="margin:0">Whichever Zecky product you use, on your phone, your computer or your own hardware, your keys and recovery phrase stay with you. Zecky never sees, stores or holds your keys or your funds. No accounts to create, nothing to hand over. Privacy isn't a setting we added; it's what Zecky is built on.</p>
+  </div>
+
+  <footer>Questions? <a href="mailto:hello@zecky.app">hello@zecky.app</a></footer>
+</main>
+</body>
+</html>
