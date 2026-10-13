@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zecky — Quiet money.</title>
-<meta name="description" content="A private, self-custody Zcash wallet. Built, now in testing on iPhone.">
+<meta name="description" content="Not one. Not two. Three private, self-custody Zcash products.">
 <meta name="theme-color" content="#14161C">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="Zecky — Quiet money.">
-<meta property="og:description" content="A private, self-custody Zcash wallet. Built, now in testing on iPhone.">
+<meta property="og:description" content="Not one. Not two. Three private, self-custody Zcash products.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zecky.app/">
 <meta property="og:site_name" content="Zecky">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Zecky: a gold Z on a dark background with the words Quiet money.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Zecky — Quiet money.">
-<meta name="twitter:description" content="A private, self-custody Zcash wallet. Built, now in testing on iPhone.">
+<meta name="twitter:description" content="Not one. Not two. Three private, self-custody Zcash products.">
 <meta name="twitter:image" content="https://zecky.app/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .copy{display:flex;flex-direction:column;align-items:center;gap:20px}
 h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(56px,11vw,132px);line-height:.95;letter-spacing:-.02em}
 h1 span{color:var(--gold)}
-.lede{margin:0;max-width:30rem;font-size:17px;line-height:1.6;color:var(--muted)}
+.lede{margin:0;max-width:36rem;font-size:17px;line-height:1.6;color:var(--muted)}
 .contact{display:flex;flex-direction:column;align-items:center;gap:10px}
 .when{margin:0;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:22px;color:var(--gold)}
 .reach{margin:0;font-size:14px;color:var(--faint)}
@@ -49,6 +49,13 @@ h1 span{color:var(--gold)}
 footer{max-width:1120px;width:100%;margin:0 auto;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px;color:var(--faint)}
 footer .vals{letter-spacing:.12em;text-transform:uppercase}
 
+.trio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:56rem}
+.trio li{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:16px;text-align:left}
+.trio .name{font-family:Newsreader,Georgia,serif;font-size:24px;color:var(--gold)}
+.trio .what{display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.trio .what i{display:block;height:10px;border-radius:99px;background:var(--line)}
+.trio .what i:last-child{width:60%}
+@media (max-width:720px){.trio{grid-template-columns:1fr;max-width:26rem}}
 .wait{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:26rem}
 .wait-form{display:flex;gap:8px;width:100%}
 .wait-form input[type=email]{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--field);background:transparent;color:var(--paper);font:inherit;font-size:16px}
@@ -81,12 +88,18 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 
     <div class="copy">
       <h1>Quiet money<span>.</span></h1>
-      <p class="lede">A private, self-custody Zcash wallet.</p>
+      <p class="lede">Not one. Not two. Three private, self&#8209;custody Zcash products.</p>
     </div>
 
     <div class="contact">
-      <p class="when">Built. Now in testing on iPhone.</p>
+      <p class="when">Built. Now in testing.</p>
     </div>
+
+    <ul class="trio">
+      <li><span class="name">One</span><span class="what" aria-label="Revealed soon"><i></i><i></i></span></li>
+      <li><span class="name">Two</span><span class="what" aria-label="Revealed soon"><i></i><i></i></span></li>
+      <li><span class="name">Three</span><span class="what" aria-label="Revealed soon"><i></i><i></i></span></li>
+    </ul>
 
     <div class="wait" id="waitlist">
       <form class="wait-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
