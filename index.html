@@ -50,11 +50,22 @@ footer{max-width:1120px;width:100%;margin:0 auto;padding-top:24px;border-top:1px
 footer .vals{letter-spacing:.12em;text-transform:uppercase}
 
 .trio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:56rem}
-.trio li{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:16px;text-align:left}
+.trio li{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:16px;text-align:left;cursor:default;transition:border-color .3s ease,background-color .3s ease;-webkit-tap-highlight-color:transparent}
+.trio li:focus{outline:none}
+.trio li:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .trio .name{font-family:Newsreader,Georgia,serif;font-size:24px;color:var(--gold)}
-.trio .what{display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.trio .face{display:grid;padding-top:6px;min-height:52px}
+.trio .what,.trio .reveal{grid-area:1/1;transition:opacity .35s ease,transform .35s ease}
+.trio .what{display:flex;flex-direction:column;gap:8px}
 .trio .what i{display:block;height:10px;border-radius:99px;background:var(--line)}
 .trio .what i:last-child{width:60%}
+.trio .reveal{display:flex;flex-direction:column;gap:4px;opacity:0;transform:translateY(6px)}
+.trio .prod{font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.2;color:var(--paper)}
+.trio .line{font-size:14px;line-height:1.45;color:var(--muted)}
+.trio li:hover,.trio li:focus-visible,.trio li.open{border-color:rgba(212,166,87,.45);background-color:rgba(212,166,87,.04)}
+.trio li:hover .what,.trio li:focus-visible .what,.trio li.open .what{opacity:0;transform:translateY(-6px)}
+.trio li:hover .reveal,.trio li:focus-visible .reveal,.trio li.open .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.trio li,.trio .what,.trio .reveal{transition:none}}
 @media (max-width:720px){.trio{grid-template-columns:1fr;max-width:26rem}}
 .wait{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:26rem}
 .wait-form{display:flex;gap:8px;width:100%}
@@ -101,9 +112,9 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
     </div>
 
     <ul class="trio">
-      <li><span class="name">One</span><span class="what" aria-label="Revealed soon"><i></i><i></i></span></li>
-      <li><span class="name">Two</span><span class="what" aria-label="Revealed soon"><i></i><i></i></span></li>
-      <li><span class="name">Three</span><span class="what" aria-label="Revealed soon"><i></i><i></i></span></li>
+      <li tabindex="0"><span class="name">One</span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Lock it</span><span class="line">Hold your savings, quietly.</span></span></span></li>
+      <li tabindex="0"><span class="name">Two</span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Pocket</span><span class="line">Private money to spend, every day.</span></span></span></li>
+      <li tabindex="0"><span class="name">Three</span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Rock it</span><span class="line">Your own node, at home.</span></span></span></li>
     </ul>
 
     <div class="wait" id="waitlist">
@@ -154,6 +165,21 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
       })
       .catch(function(){msg.textContent='Something went wrong. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Join the waitlist';});
   });
+})();
+
+// Touch screens have no hover: a tap reveals a tile, a tap elsewhere hides it again.
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover: none)').matches)return;
+  var tiles=document.querySelectorAll('.trio li');
+  tiles.forEach(function(t){
+    t.addEventListener('click',function(e){
+      e.stopPropagation();
+      var wasOpen=t.classList.contains('open');
+      tiles.forEach(function(o){o.classList.remove('open');});
+      if(!wasOpen)t.classList.add('open');
+    });
+  });
+  document.addEventListener('click',function(){tiles.forEach(function(o){o.classList.remove('open');});});
 })();
 </script>
 </body>
