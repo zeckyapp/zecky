@@ -65,6 +65,11 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 .trio li:hover,.trio li:focus-visible,.trio li.open{border-color:rgba(212,166,87,.45);background-color:rgba(212,166,87,.04)}
 .trio li:hover .what,.trio li:focus-visible .what,.trio li.open .what{opacity:0;transform:translateY(-6px)}
 .trio li:hover .reveal,.trio li:focus-visible .reveal,.trio li.open .reveal{opacity:1;transform:none}
+.trio .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.trio .badge{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,166,87,.35);background:rgba(212,166,87,.08);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.trio li.live{border-color:rgba(212,166,87,.45);background-color:rgba(212,166,87,.04)}
+.trio li.live .what{opacity:0;transform:translateY(-6px)}
+.trio li.live .reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.trio li,.trio .what,.trio .reveal{transition:none}}
 @media (max-width:720px){.trio{grid-template-columns:1fr;max-width:26rem}}
 .wait{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:26rem}
@@ -112,7 +117,7 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
     </div>
 
     <ul class="trio">
-      <li tabindex="0"><span class="name">One</span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Lock it</span><span class="line">Hold your savings, quietly.</span></span></span></li>
+      <li tabindex="0" class="live"><span class="top"><span class="name">One</span><span class="badge">TestFlight · invite only</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Lock it</span><span class="line">Hold your savings, quietly.</span></span></span></li>
       <li tabindex="0"><span class="name">Two</span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Pocket</span><span class="line">Private money to spend, every day.</span></span></span></li>
       <li tabindex="0"><span class="name">Three</span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Rock it</span><span class="line">Your own node, at home.</span></span></span></li>
     </ul>
