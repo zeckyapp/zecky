@@ -77,6 +77,7 @@
   .note { color: var(--muted); font-size: 13px; margin: -12px 0 0; }
   .status { min-height: 1em; font-size: 14px; color: var(--error); margin: 0; }
   .hp { display: none; }
+  .captcha { min-height: 78px; }
   .thanks { display: none; text-align: left; }
   .thanks h2 { font: 400 40px/1.1 Newsreader, Georgia, serif; margin: 0 0 12px; }
   .thanks p { color: var(--muted); margin: 0 0 24px; }
@@ -163,6 +164,8 @@
 
     <p class="note">Never share your recovery phrase, viewing key or addresses here. We will never ask for them.</p>
 
+    <div class="captcha"><div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" data-theme="dark"></div></div>
+
     <button type="submit" id="send">Send feedback</button>
     <p class="status" id="status" role="status" aria-live="polite"></p>
   </form>
@@ -198,6 +201,7 @@
     var email = String(data.get('email') || '').trim();
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'That email doesn’t look right.'; return; }
     if (email) { data.set('replyto', email); } else { data.delete('email'); }
+    if (!data.get('h-captcha-response')) { status.textContent = 'Please complete the check above the button.'; return; }
 
     btn.disabled = true;
     btn.textContent = 'Sending…';
@@ -221,9 +225,11 @@
         status.textContent = 'Something went wrong. Try again, or email hello@zecky.app.';
         btn.disabled = false;
         btn.textContent = 'Send feedback';
+        if (window.hcaptcha) { try { hcaptcha.reset(); } catch (e) {} }
       });
   });
 })();
 </script>
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 </body>
 </html>
