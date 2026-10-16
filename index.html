@@ -132,7 +132,6 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
         <label for="wait-email" class="hp">Email address</label>
         <input id="wait-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
         <button type="submit">Join the waitlist</button>
-        <div class="captcha"><div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" data-theme="dark"></div></div>
       </form>
       <label class="tester"><input type="checkbox" name="tester" value="yes" form="wait-form"> I’d like to test early builds (iPhone / Mac)</label>
       <p class="wait-msg" role="status" aria-live="polite"></p>
@@ -160,18 +159,17 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
     msg.className='wait-msg';
     var email=field.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter a valid email address.';msg.classList.add('err');field.focus();return;}
-    var data=Object.fromEntries(new FormData(form));
-    if(!data['h-captcha-response']){msg.textContent='Please complete the check below first.';msg.classList.add('err');return;}
+    var data=new FormData(form);
     btn.disabled=true;btn.textContent='Joining…';
-    data.tester=tester.checked?'yes':'no';
-    if(tester.checked)data.subject='New Zecky signup (tester)';
-    fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    data.set('tester',tester.checked?'yes':'no');
+    if(tester.checked)data.set('subject','New Zecky signup (tester)');
+    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:data})
       .then(function(r){return r.json();})
       .then(function(d){
         if(d&&d.success){form.style.display='none';testerRow.style.display='none';msg.textContent=tester.checked?'You’re on the list. We’ll send your TestFlight invite with the next build.':'You’re on the list. We’ll be in touch, quietly.';}
-        else{throw new Error();}
+        else{throw new Error((d&&d.message)||'');}
       })
-      .catch(function(){msg.textContent='Something went wrong. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Join the waitlist';if(window.hcaptcha)try{hcaptcha.reset();}catch(e){}});
+      .catch(function(err){msg.textContent='Something went wrong'+(err&&err.message?' ('+err.message+')':'')+'. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Join the waitlist'});
   });
 })();
 
@@ -190,6 +188,5 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
   document.addEventListener('click',function(){tiles.forEach(function(o){o.classList.remove('open');});});
 })();
 </script>
-<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 </body>
 </html>
