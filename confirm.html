@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14161C">
+<title>Confirm — Zecky</title>
+<meta name="description" content="Confirm your spot on the Zecky waitlist.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Newsreader";src:url("../fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+  @font-face{font-family:"Inter";src:url("../fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  :root {
+    --ink: #14161C;
+    --ink-2: #1B1E26;
+    --line: #262932;
+    --text: #ECE8DF;
+    --muted: #9A9DA6;
+    --gold: #D4A657;
+    --gold-soft: rgba(212, 166, 87, 0.14);
+    --error: #E07A6B;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font: 400 16px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font: 400 22px/1 Newsreader, Georgia, serif; letter-spacing: 0.01em; }
+  .tag {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold-soft); background: var(--gold-soft);
+    padding: 6px 10px; border-radius: 999px;
+  }
+  h1 { font: 400 clamp(36px, 9vw, 52px)/1.05 Newsreader, Georgia, serif; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); margin: 0 0 40px; }
+  form { display: grid; gap: 28px; }
+  .field { display: grid; gap: 10px; }
+  label, legend { font-weight: 500; font-size: 15px; }
+  .hint { color: var(--muted); font-size: 13px; font-weight: 400; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+  input[type=email], input[type=text], select, textarea {
+    width: 100%; font: inherit; color: var(--text);
+    background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; outline: none; transition: border-color .15s;
+    -webkit-appearance: none; appearance: none;
+  }
+  textarea { min-height: 112px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  select {
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%;
+    background-size: 6px 6px; background-repeat: no-repeat; padding-right: 44px;
+  }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices input { position: absolute; opacity: 0; pointer-events: none; }
+  .choices label {
+    font-weight: 400; cursor: pointer; padding: 10px 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--ink-2); transition: all .15s;
+  }
+  .choices input:checked + label { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+  .choices input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .scale label { min-width: 48px; text-align: center; }
+  button {
+    font: 600 16px/1 Inter, sans-serif; color: var(--ink); background: var(--gold);
+    border: 0; border-radius: 12px; padding: 18px; cursor: pointer; transition: opacity .15s;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  .note { color: var(--muted); font-size: 13px; margin: -12px 0 0; }
+  .status { min-height: 1em; font-size: 14px; color: var(--error); margin: 0; }
+  .hp { display: none; }
+  .reveal { display: none; }
+  .reveal.on { display: grid; }
+  .thanks { display: none; }
+  .thanks h2 { font: 400 40px/1.1 Newsreader, Georgia, serif; margin: 0 0 12px; }
+  .thanks p { color: var(--muted); margin: 0 0 24px; }
+  .thanks a { color: var(--gold); text-decoration: none; }
+  .done form, .done .intro, .done .leave { display: none; }
+  .leave { display: none; }
+  .leaving .leave { display: grid; gap: 28px; }
+  .leaving #confirm, .leaving .intro { display: none; }
+  .leave h1 { margin: 0; }
+  .leaving #leaveLine, .done #leaveLine { display: none; }
+  .leave .lead { margin: 0; }
+  .quiet { color: var(--muted); font-size: 13px; margin: 24px 0 0; }
+  .quiet a, footer a.unsub { color: var(--muted); }
+  .done .thanks { display: block; }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap" id="page">
+  <header>
+    <a class="brand" href="/"><svg width="22" height="28" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>Zecky</a>
+    <span class="tag">In testing</span>
+  </header>
+
+  <div class="intro">
+    <h1>Keep your spot.</h1>
+    <p class="lead">One minute. Confirm you're still interested, and tell us if you'd like to test Zecky Lock it on your iPhone.</p>
+  </div>
+
+  <form id="confirm" novalidate>
+    <input type="hidden" name="access_key" value="21876fe5-aaf6-492a-b74e-4919b3548aa0">
+    <input type="hidden" name="subject" value="Zecky confirmation">
+    <input type="hidden" name="from_name" value="zecky.app/confirm">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+    <div class="field">
+      <label for="email">The email you signed up with</label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      <span class="hint">So we can match you to the waitlist.</span>
+    </div>
+
+    <fieldset>
+      <legend>Do you use an iPhone with an Apple ID?</legend>
+      <div class="choices">
+        <input type="radio" id="i1" name="iphone" value="yes"><label for="i1">Yes</label>
+        <input type="radio" id="i2" name="iphone" value="no"><label for="i2">No</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="reveal" id="testerq">
+      <legend>Would you like to test Zecky Lock it?</legend>
+      <div class="choices">
+        <input type="radio" id="t1" name="tester" value="yes"><label for="t1">Yes, I'd like to test</label>
+        <input type="radio" id="t2" name="tester" value="no"><label for="t2">Not now</label>
+      </div>
+      <span class="hint">Testing goes in small waves. Not everyone gets a spot in the first one.</span>
+    </fieldset>
+
+    <div class="field reveal" id="appleq">
+      <label for="appleid">Your Apple ID email <span class="hint">Only if it's different from the email above.</span></label>
+      <input type="email" id="appleid" name="apple_id_email" autocomplete="off" placeholder="name@icloud.com">
+      <span class="hint">Apple sends the TestFlight invite to this address.</span>
+    </div>
+
+    <p class="note">We'll never ask for your recovery phrase, passwords or addresses.</p>
+
+    <button type="submit" id="send">Confirm</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <p class="quiet" id="leaveLine">Rather not hear from us? <a href="#leave">Leave the waitlist</a>.</p>
+
+  <form class="leave" id="leaveForm" novalidate>
+    <h1>Leave the waitlist.</h1>
+    <p class="lead">Enter the email you signed up with and we'll remove it. No hard feelings.</p>
+    <input type="hidden" name="access_key" value="21876fe5-aaf6-492a-b74e-4919b3548aa0">
+    <input type="hidden" name="subject" value="Zecky unsubscribe">
+    <input type="hidden" name="from_name" value="zecky.app/confirm">
+    <input type="hidden" name="action" value="unsubscribe">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+    <div class="field">
+      <label for="leaveEmail">Your email</label>
+      <input type="email" id="leaveEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
+    </div>
+    <button type="submit" id="leaveSend">Remove me</button>
+    <p class="status" id="leaveStatus" role="status" aria-live="polite"></p>
+    <p class="quiet"><a href="#">Back</a></p>
+  </form>
+
+  <div class="thanks">
+    <h2>Thank you.</h2>
+    <p id="thanksline">You're confirmed. We'll be in touch, quietly.</p>
+    <a href="/">Back to zecky.app →</a>
+  </div>
+
+  <footer>
+    <span>Savings · Safety · Dignity · Quiet</span>
+    <span><a href="/privacy.html">Privacy</a> · <a class="unsub" href="#leave">Unsubscribe</a> · © 2026 Zecky</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('confirm');
+  var btn = document.getElementById('send');
+  var status = document.getElementById('status');
+  var page = document.getElementById('page');
+  var testerq = document.getElementById('testerq');
+  var appleq = document.getElementById('appleq');
+  var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function sync() {
+    var iphone = (form.querySelector('input[name=iphone]:checked') || {}).value;
+    var tester = (form.querySelector('input[name=tester]:checked') || {}).value;
+    testerq.classList.toggle('on', iphone === 'yes');
+    appleq.classList.toggle('on', iphone === 'yes' && tester === 'yes');
+  }
+  function route() { page.classList.toggle('leaving', location.hash === '#leave'); window.scrollTo(0, 0); }
+  window.addEventListener('hashchange', route); route();
+
+  var leave = document.getElementById('leaveForm');
+  var leaveBtn = document.getElementById('leaveSend');
+  var leaveStatus = document.getElementById('leaveStatus');
+  leave.addEventListener('submit', function (e) {
+    e.preventDefault();
+    leaveStatus.textContent = '';
+    var data = new FormData(leave);
+    var email = String(data.get('email') || '').trim();
+    if (!re.test(email)) { leaveStatus.textContent = 'Please enter the email you signed up with.'; return; }
+    data.set('email', email);
+    leaveBtn.disabled = true; leaveBtn.textContent = 'Removing\u2026';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data, referrerPolicy: 'no-referrer' })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (res) {
+        if (res && res.success) {
+          document.querySelector('.thanks h2').textContent = 'Done.';
+          document.getElementById('thanksline').textContent = 'You\u2019re removed from the waitlist. We won\u2019t email you again.';
+          page.classList.remove('leaving'); page.classList.add('done'); window.scrollTo(0, 0);
+        } else { throw new Error((res && res.message) || ''); }
+      })
+      .catch(function (err) {
+        leaveStatus.textContent = 'Something went wrong' + (err && err.message ? ' (' + err.message + ')' : '') + '. Or email hello@zecky.app with \u201cunsubscribe\u201d.';
+        leaveBtn.disabled = false; leaveBtn.textContent = 'Remove me';
+      });
+  });
+
+  form.addEventListener('change', function () { status.textContent = ''; sync(); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = '';
+    var data = new FormData(form);
+    var email = String(data.get('email') || '').trim();
+    if (!re.test(email)) { status.textContent = 'Please enter the email you signed up with.'; return; }
+    var iphone = data.get('iphone');
+    if (!iphone) { status.textContent = 'Please tell us if you use an iPhone.'; return; }
+    var tester = iphone === 'yes' ? (data.get('tester') || '') : 'no';
+    if (iphone === 'yes' && !tester) { status.textContent = 'Please tell us if you\u2019d like to test.'; return; }
+    var apple = String(data.get('apple_id_email') || '').trim();
+    if (apple && !re.test(apple)) { status.textContent = 'That Apple ID email doesn\u2019t look right.'; return; }
+    data.set('email', email);
+    data.set('tester', tester);
+    if (tester !== 'yes' || !apple) data.set('apple_id_email', '');
+    data.set('subject', tester === 'yes' ? 'Zecky confirmation (tester)' : 'Zecky confirmation');
+
+    btn.disabled = true; btn.textContent = 'Confirming\u2026';
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data, referrerPolicy: 'no-referrer' })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (res) {
+        if (res && res.success) {
+          if (tester === 'yes') document.getElementById('thanksline').textContent = 'You\u2019re confirmed and on the tester list. If you\u2019re in a wave, Apple will email you a TestFlight invite.';
+          page.classList.add('done'); window.scrollTo(0, 0);
+        } else { throw new Error((res && res.message) || ''); }
+      })
+      .catch(function (err) {
+        status.textContent = 'Something went wrong' + (err && err.message ? ' (' + err.message + ')' : '') + '. Try again, or email hello@zecky.app.';
+        btn.disabled = false; btn.textContent = 'Confirm';
+      });
+  });
+})();
+</script>
+</body>
+</html>
