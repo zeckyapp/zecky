@@ -106,7 +106,7 @@
 
   <div class="intro">
     <h1>Keep your spot.</h1>
-    <p class="lead">One minute. Confirm you're still interested, and tell us if you'd like to test Zecky Lock it on your iPhone.</p>
+    <p class="lead">One minute. Confirm you're still interested, and tell us what you'd like to test: Lock it on your iPhone, Rock it on your Umbrel, or both.</p>
   </div>
 
   <form id="confirm" novalidate>
@@ -130,12 +130,21 @@
     </fieldset>
 
     <fieldset class="reveal" id="testerq">
-      <legend>Would you like to test Zecky Lock it?</legend>
+      <legend>What would you like to test? <span class="hint">Pick one, both, or none.</span></legend>
       <div class="choices">
-        <input type="radio" id="t1" name="tester" value="yes"><label for="t1">Yes, I'd like to test</label>
-        <input type="radio" id="t2" name="tester" value="no"><label for="t2">Not now</label>
+        <input type="checkbox" id="p1" name="test_lockit" value="yes"><label for="p1">Lock it · iPhone</label>
+        <input type="checkbox" id="p2" name="test_rockit" value="yes"><label for="p2">Rock it · on Umbrel</label>
       </div>
-      <span class="hint">Testing goes in small waves. Not everyone gets a spot in the first one.</span>
+      <span class="hint">Testing goes in small waves. Not everyone gets a spot in the first one. Leave both empty if you'd rather just follow along.</span>
+    </fieldset>
+
+    <fieldset class="reveal" id="umbrelq">
+      <legend>Do you run an Umbrel?</legend>
+      <div class="choices">
+        <input type="radio" id="u1" name="umbrel" value="yes"><label for="u1">Yes</label>
+        <input type="radio" id="u2" name="umbrel" value="no"><label for="u2">Not yet</label>
+      </div>
+      <span class="hint">Rock it is your own Zcash node on Umbrel. It needs about 300 GB of free disk space. Its iPhone app comes to TestFlight in the next days.</span>
     </fieldset>
 
     <div class="field reveal" id="appleq">
@@ -189,13 +198,21 @@
   var page = document.getElementById('page');
   var testerq = document.getElementById('testerq');
   var appleq = document.getElementById('appleq');
+  var umbrelq = document.getElementById('umbrelq');
   var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  function picks() {
+    return {
+      lockit: !!form.querySelector('input[name=test_lockit]:checked'),
+      rockit: !!form.querySelector('input[name=test_rockit]:checked')
+    };
+  }
   function sync() {
     var iphone = (form.querySelector('input[name=iphone]:checked') || {}).value;
-    var tester = (form.querySelector('input[name=tester]:checked') || {}).value;
+    var p = picks();
     testerq.classList.toggle('on', iphone === 'yes');
-    appleq.classList.toggle('on', iphone === 'yes' && tester === 'yes');
+    umbrelq.classList.toggle('on', iphone === 'yes' && p.rockit);
+    appleq.classList.toggle('on', iphone === 'yes' && (p.lockit || p.rockit));
   }
   function route() { page.classList.toggle('leaving', location.hash === '#leave'); window.scrollTo(0, 0); }
   window.addEventListener('hashchange', route); route();
@@ -236,21 +253,28 @@
     if (!re.test(email)) { status.textContent = 'Please enter the email you signed up with.'; return; }
     var iphone = data.get('iphone');
     if (!iphone) { status.textContent = 'Please tell us if you use an iPhone.'; return; }
-    var tester = iphone === 'yes' ? (data.get('tester') || '') : 'no';
-    if (iphone === 'yes' && !tester) { status.textContent = 'Please tell us if you\u2019d like to test.'; return; }
+    var p = iphone === 'yes' ? picks() : { lockit: false, rockit: false };
+    var umbrel = p.rockit ? (data.get('umbrel') || '') : '';
+    if (p.rockit && !umbrel) { status.textContent = 'Please tell us if you run an Umbrel.'; return; }
+    var tester = (p.lockit || p.rockit) ? 'yes' : 'no';
     var apple = String(data.get('apple_id_email') || '').trim();
     if (apple && !re.test(apple)) { status.textContent = 'That Apple ID email doesn\u2019t look right.'; return; }
     data.set('email', email);
     data.set('tester', tester);
+    data.set('test_lockit', p.lockit ? 'yes' : 'no');
+    data.set('test_rockit', p.rockit ? 'yes' : 'no');
+    data.set('umbrel', umbrel || 'n/a');
+    data.set('form_version', 'confirm-2');
     if (tester !== 'yes' || !apple) data.set('apple_id_email', '');
-    data.set('subject', tester === 'yes' ? 'Zecky confirmation (tester)' : 'Zecky confirmation');
+    var what = [p.lockit ? 'Lock it' : '', p.rockit ? 'Rock it' : ''].filter(Boolean).join(' + ');
+    data.set('subject', tester === 'yes' ? 'Zecky confirmation (tester: ' + what + ')' : 'Zecky confirmation');
 
     btn.disabled = true; btn.textContent = 'Confirming\u2026';
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data, referrerPolicy: 'no-referrer' })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (res) {
         if (res && res.success) {
-          if (tester === 'yes') document.getElementById('thanksline').textContent = 'You\u2019re confirmed and on the tester list. If you\u2019re in a wave, Apple will email you a TestFlight invite.';
+          if (tester === 'yes') document.getElementById('thanksline').textContent = 'You\u2019re confirmed and on the tester list for ' + what + '. If you\u2019re in a wave, Apple will email you a TestFlight invite.';
           page.classList.add('done'); window.scrollTo(0, 0);
         } else { throw new Error((res && res.message) || ''); }
       })
