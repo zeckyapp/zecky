@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zecky — Quiet money.</title>
-<meta name="description" content="Not one. Not two. Three private, self-custody Zcash products.">
+<meta name="description" content="Zecky">
 <meta name="theme-color" content="#14161C">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="Zecky — Quiet money.">
-<meta property="og:description" content="Not one. Not two. Three private, self-custody Zcash products.">
+<meta property="og:description" content="Zecky">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zecky.app/">
 <meta property="og:site_name" content="Zecky">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Zecky: a gold Z on a dark background with the words Quiet money.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Zecky — Quiet money.">
-<meta name="twitter:description" content="Not one. Not two. Three private, self-custody Zcash products.">
+<meta name="twitter:description" content="Zecky">
 <meta name="twitter:image" content="https://zecky.app/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -118,17 +118,12 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 
     <div class="copy">
       <h1>Quiet money<span>.</span></h1>
-      <p class="lede">Not one. Not two. Three private, self&#8209;custody Zcash products.</p>
-    </div>
-
-    <div class="contact">
-      <p class="when">Built independently. Now in testing.</p>
     </div>
 
     <ul class="trio">
-      <li tabindex="0" class="live"><span class="top"><span class="name">One</span><span class="badge">TestFlight · invite only</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Lock it</span><span class="line">Hold your savings, quietly.</span></span></span></li>
+      <li tabindex="0" class="live"><span class="top"><span class="name">One</span><span class="badge">Testing · invite only</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Lock it</span><span class="line">Hold your savings, quietly.</span></span></span></li>
       <li tabindex="0"><span class="name">Two</span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Pocket</span><span class="line">Private money to spend, every day.</span></span></span></li>
-      <li tabindex="0" class="live"><span class="top"><span class="name">Three</span><span class="badge">Umbrel · testing</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Rock it</span><span class="line">Your own node, at home.</span></span></span></li>
+      <li tabindex="0" class="live"><span class="top"><span class="name">Three</span><span class="badge">Testing · invite only</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Rock it</span><span class="line">Your own node, at home.</span></span></span></li>
     </ul>
 
     <div class="wait" id="waitlist">
@@ -142,9 +137,9 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
         <button type="submit">Join the waitlist</button>
       </form>
       <fieldset class="pick" id="pick">
-        <legend>Want to test? Tick what fits</legend>
-        <label><input type="checkbox" name="test_lockit" value="yes" form="wait-form"><span>Lock it <small>iPhone / Mac · TestFlight invite</small></span></label>
-        <label><input type="checkbox" name="test_rockit" value="yes" form="wait-form"><span>Rock it <small>Your own Zcash node on Umbrel (umbrelOS) · Tailscale to connect from anywhere</small></span></label>
+        <legend>Interested in testing?</legend>
+        <label><input type="checkbox" name="test_lockit" value="yes" form="wait-form"><span>Lock it <small>iPhone / Mac</small></span></label>
+        <label><input type="checkbox" name="test_rockit" value="yes" form="wait-form"><span>Rock it <small>Your own node on Umbrel</small></span></label>
       </fieldset>
       <p class="wait-msg" role="status" aria-live="polite"></p>
       <p class="wait-note">Only your email. Unsubscribe anytime. <a href="privacy.html">Privacy</a></p>
@@ -184,8 +179,7 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
       .then(function(r){return r.json();})
       .then(function(d){
         if(d&&d.success){form.style.display='none';pick.hidden=true;
-          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');
-          msg.textContent=parts.length?'You’re on the list. We’ll send you '+parts.join(' and ')+'.':'You’re on the list. We’ll be in touch, quietly.';}
+          msg.textContent=(lockit.checked||rockit.checked)?'You’re on the list. We invite testers in small groups, and we’ll be in touch when there’s room.':'You’re on the list. We’ll be in touch, quietly.';}
         else{throw new Error((d&&d.message)||'');}
       })
       .catch(function(err){msg.textContent='Something went wrong'+(err&&err.message?' ('+err.message+')':'')+'. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Join the waitlist'});
