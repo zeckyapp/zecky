@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zecky — Quiet money.</title>
-<meta name="description" content="Zecky">
+<meta name="description" content="Not one. Not two. Three private, self-custody Zcash products.">
 <meta name="theme-color" content="#14161C">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="Zecky — Quiet money.">
-<meta property="og:description" content="Zecky">
+<meta property="og:description" content="Not one. Not two. Three private, self-custody Zcash products.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zecky.app/">
 <meta property="og:site_name" content="Zecky">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Zecky: a gold Z on a dark background with the words Quiet money.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Zecky — Quiet money.">
-<meta name="twitter:description" content="Zecky">
+<meta name="twitter:description" content="Not one. Not two. Three private, self-custody Zcash products.">
 <meta name="twitter:image" content="https://zecky.app/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -87,8 +87,19 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 .wait-msg{margin:0;font-size:15px;color:var(--paper)}
 .wait-msg:empty{display:none}
 .wait-msg.err{color:var(--gold-hi)}
+.tester{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--paper);cursor:pointer}
+.tester input{width:18px;height:18px;margin:0;accent-color:var(--gold)}
+.tester input:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .wait-note a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5)}
 .wait-note a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.pick{display:flex;flex-direction:column;gap:8px;width:100%;margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:16px;text-align:left}
+.pick[hidden]{display:none}
+.pick legend{padding:0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pick label{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--paper);cursor:pointer;line-height:1.4}
+.pick label small{display:block;color:var(--faint);font-size:13px}
+.pick input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--gold)}
+.pick input:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.pick .later{font-size:13px;color:var(--faint);margin:2px 0 0}
 @media (max-width:420px){.wait-form{flex-direction:column}.wait-form input[type=email]{flex:none;width:100%}.wait-form button{width:100%}.wait-form .captcha{flex-basis:auto;width:100%}}
 </style>
 </head>
@@ -107,12 +118,17 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 
     <div class="copy">
       <h1>Quiet money<span>.</span></h1>
+      <p class="lede">Not one. Not two. Three private, self&#8209;custody Zcash products.</p>
+    </div>
+
+    <div class="contact">
+      <p class="when">Built independently. Now in testing.</p>
     </div>
 
     <ul class="trio">
-      <li tabindex="0" class="live"><span class="top"><span class="name">One</span><span class="badge">Testing · invite only</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Lock it</span><span class="line">Hold your savings, quietly.</span></span></span></li>
+      <li tabindex="0" class="live"><span class="top"><span class="name">One</span><span class="badge">TestFlight · invite only</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Lock it</span><span class="line">Hold your savings, quietly.</span></span></span></li>
       <li tabindex="0"><span class="name">Two</span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Pocket</span><span class="line">Private money to spend, every day.</span></span></span></li>
-      <li tabindex="0" class="live"><span class="top"><span class="name">Three</span><span class="badge">Testing · invite only</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Rock it</span><span class="line">Your own node, at home.</span></span></span></li>
+      <li tabindex="0" class="live"><span class="top"><span class="name">Three</span><span class="badge">Umbrel · testing</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Rock it</span><span class="line">Your own node, at home.</span></span></span></li>
     </ul>
 
     <div class="wait" id="waitlist">
@@ -123,8 +139,14 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="wait-email" class="hp">Email address</label>
         <input id="wait-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-        <button type="submit">Keep me posted</button>
+        <button type="submit">Join the waitlist</button>
+        <div class="captcha h-captcha" data-captcha="true" data-theme="dark"></div>
       </form>
+      <fieldset class="pick" id="pick">
+        <legend>Want to test? Tick what fits</legend>
+        <label><input type="checkbox" name="test_lockit" value="yes" form="wait-form"><span>Lock it <small>iPhone / Mac · TestFlight invite</small></span></label>
+        <label><input type="checkbox" name="test_rockit" value="yes" form="wait-form"><span>Rock it <small>Your own Zcash node on Umbrel (umbrelOS) · Tailscale to connect from anywhere</small></span></label>
+      </fieldset>
       <p class="wait-msg" role="status" aria-live="polite"></p>
       <p class="wait-note">Only your email. Unsubscribe anytime. <a href="privacy.html">Privacy</a></p>
     </div>
@@ -142,23 +164,36 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 
 <script>
 (function(){
+  var started=Date.now();
   var form=document.querySelector('.wait-form');
   if(!form||!window.fetch)return;
   var msg=document.querySelector('.wait-msg'),btn=form.querySelector('button'),field=form.querySelector('#wait-email');
+  var pick=document.getElementById('pick'),lockit=pick.querySelector('[name=test_lockit]'),rockit=pick.querySelector('[name=test_rockit]');
+  if(/[?&#]rockit\b/.test(location.search+location.hash)){rockit.checked=true;}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     msg.className='wait-msg';
     var email=field.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter a valid email address.';msg.classList.add('err');field.focus();return;}
+    if(Date.now()-started<3000){msg.textContent='One moment, please try again.';msg.classList.add('err');return;}
+    var cap=form.querySelector('[name="h-captcha-response"]');
+    if(!cap||!cap.value){msg.textContent='Please tick the “I am human” box first.';msg.classList.add('err');return;}
+    var wants=[];if(lockit.checked)wants.push('Lock it');if(rockit.checked)wants.push('Rock it (Umbrel)');
     var data=new FormData(form);
-    btn.disabled=true;btn.textContent='Sending…';
+    btn.disabled=true;btn.textContent='Joining…';
+    data.set('tester',wants.length?'yes':'no');
+    data.set('test_lockit',lockit.checked?'yes':'no');
+    data.set('test_rockit',rockit.checked?'yes':'no');
+    if(wants.length)data.set('subject','New Zecky signup (tester: '+wants.join(', ')+')');
     fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:data})
       .then(function(r){return r.json();})
       .then(function(d){
-        if(d&&d.success){form.style.display='none';msg.textContent='Thank you. We’ll keep you posted, quietly.';}
+        if(d&&d.success){form.style.display='none';pick.hidden=true;
+          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');
+          msg.textContent=parts.length?'You’re on the list. We’ll send you '+parts.join(' and ')+'.':'You’re on the list. We’ll be in touch, quietly.';}
         else{throw new Error((d&&d.message)||'');}
       })
-      .catch(function(err){msg.textContent='Something went wrong'+(err&&err.message?' ('+err.message+')':'')+'. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Keep me posted'});
+      .catch(function(err){msg.textContent='Something went wrong'+(err&&err.message?' ('+err.message+')':'')+'. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Join the waitlist';if(window.hcaptcha)try{hcaptcha.reset();}catch(_){}});
   });
 })();
 
@@ -177,5 +212,6 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
   document.addEventListener('click',function(){tiles.forEach(function(o){o.classList.remove('open');});});
 })();
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
