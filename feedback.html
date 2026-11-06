@@ -164,6 +164,7 @@
 
     <p class="note">Never share your recovery phrase, viewing key or addresses here. We will never ask for them.</p>
 
+    <div class="captcha h-captcha" data-captcha="true" data-theme="dark"></div>
     <button type="submit" id="send">Send feedback</button>
     <p class="status" id="status" role="status" aria-live="polite"></p>
   </form>
@@ -186,6 +187,8 @@
   var btn = document.getElementById('send');
   var status = document.getElementById('status');
   var page = document.getElementById('page');
+  function captchaOk(f) { var c = f.querySelector('[name="h-captcha-response"]'); return !!(c && c.value); }
+  function captchaReset() { if (window.hcaptcha) { try { hcaptcha.reset(); } catch (_) {} } }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -199,6 +202,7 @@
     var email = String(data.get('email') || '').trim();
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'That email doesn’t look right.'; return; }
     if (email) { data.set('replyto', email); } else { data.delete('email'); }
+    if (!captchaOk(form)) { status.textContent = 'Please tick the \u201cI am human\u201d box first.'; return; }
 
     btn.disabled = true;
     btn.textContent = 'Sending…';
@@ -222,9 +226,11 @@
         status.textContent = 'Something went wrong' + (err && err.message && err.message !== 'failed' ? ' (' + err.message + ')' : '') + '. Try again, or email hello@zecky.app.';
         btn.disabled = false;
         btn.textContent = 'Send feedback';
+        captchaReset();
       });
   });
 })();
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
