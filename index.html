@@ -145,7 +145,7 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
       <fieldset class="pick" id="pick">
         <legend>Want to test? Tick what fits</legend>
         <label><input type="checkbox" name="test_lockit" value="yes" form="wait-form"><span>Lock it for iPhone <small>TestFlight invite</small></span></label>
-        <label><input type="checkbox" name="test_lockitmac" value="yes" form="wait-form"><span>Lock it for Mac <small>Invite when the Mac test opens</small></span></label>
+        <label><input type="checkbox" name="test_lockitmac" value="yes" form="wait-form"><span>Lock it for Mac <small>TestFlight invite</small></span></label>
         <label><input type="checkbox" name="test_rockit" value="yes" form="wait-form"><span>Rock it <small>Your own Zcash node on Umbrel (umbrelOS) · Tailscale to connect from anywhere</small></span></label>
       </fieldset>
       <p class="wait-msg" role="status" aria-live="polite"></p>
@@ -191,7 +191,7 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
       .then(function(r){return r.json();})
       .then(function(d){
         if(d&&d.success){form.style.display='none';pick.hidden=true;
-          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('an invite when Lock it for Mac is ready to test');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');
+          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');
           msg.textContent=parts.length?'You’re on the list. We’ll send you '+parts.join(' and ')+'.':'You’re on the list. We’ll be in touch, quietly.';}
         else{throw new Error((d&&d.message)||'');}
       })
