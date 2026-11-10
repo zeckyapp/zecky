@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14161C">
+<title>How Zecky works — Zecky</title>
+<meta name="description" content="How Zecky works: where your keys live, what others can see, the code, and where Zecky stands today.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Newsreader";src:url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+  @font-face{font-family:"Inter";src:url("/fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  :root{--ink:#14161C;--ink-2:#1B1E26;--line:#262932;--text:#ECE8DF;--muted:#9A9DA6;--gold:#D4A657;--gold-hi:#E6C07E;--gold-soft:rgba(212,166,87,.14);--ok:#8FBF8A}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto;padding:48px 16px 64px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:400 22px/1 Newsreader,Georgia,serif;letter-spacing:.01em}
+  .tag{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-soft);background:var(--gold-soft);padding:6px 10px;border-radius:999px}
+  h1{font:400 clamp(38px,9vw,56px)/1.05 Newsreader,Georgia,serif;margin:0 0 16px;letter-spacing:-.01em}
+  h1 span{color:var(--gold)}
+  .lead{color:var(--muted);margin:0 0 40px;font-size:17px}
+  nav.toc{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 48px}
+  nav.toc p{margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:24px}
+  nav.toc li{margin:4px 0;break-inside:avoid}
+  nav.toc a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.4)}
+  section{margin:0 0 52px;scroll-margin-top:24px}
+  h2{font:400 30px/1.2 Newsreader,Georgia,serif;margin:0 0 14px}
+  h3{font:500 16px/1.4 Inter,sans-serif;margin:20px 0 6px;color:var(--gold)}
+  p{margin:0 0 12px}
+  ul.plain{margin:0 0 12px;padding-left:20px}
+  ul.plain li{margin:6px 0}
+  .muted{color:var(--muted)}
+  a{color:var(--gold)}
+  a:hover{color:var(--gold-hi)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 12px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--ink-2)}
+  .card b{display:block;font:400 22px/1.2 Newsreader,Georgia,serif;color:var(--gold);margin-bottom:2px}
+  .card small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .card p{margin:0;font-size:15px;color:var(--text)}
+  .note{border-left:2px solid var(--gold);padding:2px 0 2px 14px;color:var(--muted);font-size:15px;margin:12px 0 16px}
+  .timeline{list-style:none;margin:8px 0 0;padding:0;border-left:1px solid var(--line)}
+  .timeline li{position:relative;padding:0 0 22px 22px}
+  .timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;border:2px solid var(--gold);background:var(--ink)}
+  .timeline li.done::before{background:var(--gold)}
+  .timeline li.now::before{background:var(--ink);box-shadow:0 0 0 4px var(--gold-soft)}
+  .timeline .when{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .timeline .what{display:block;font:400 21px/1.3 Newsreader,Georgia,serif;margin:2px 0 4px}
+  .timeline p{color:var(--muted);font-size:15px;margin:0}
+  details{border-top:1px solid var(--line);padding:14px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:500;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--gold)}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin:10px 0 0;font-size:15px}
+  .cta{border:1px solid var(--gold-soft);background:var(--gold-soft);border-radius:14px;padding:18px 20px;margin:0 0 48px}
+  .cta b{font:400 22px/1.2 Newsreader,Georgia,serif;display:block;margin-bottom:4px}
+  .btn{display:inline-block;margin-top:10px;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 18px;border-radius:999px}
+  .btn:hover{background:var(--gold-hi);color:var(--ink)}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer a{color:var(--muted)}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+  @media (max-width:560px){.cards{grid-template-columns:1fr}nav.toc ol{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><svg width="22" height="28" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>Zecky</a>
+    <span class="tag">In testing</span>
+  </header>
+
+  <h1>How Zecky works<span>.</span></h1>
+  <p class="lead">Quiet, self-custody Zcash apps. Your keys stay with you, your Zcash stays private, and you can run your own node at home. Here is how it works, and where we are today.</p>
+
+  <nav class="toc" aria-label="Contents">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#family">The apps</a></li>
+      <li><a href="#keys">Your keys</a></li>
+      <li><a href="#see">What others can see</a></li>
+      <li><a href="#node">Your own node</a></li>
+      <li><a href="#code">The code</a></li>
+      <li><a href="#timeline">Where we are</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ol>
+  </nav>
+
+  <section id="family">
+    <h2>The apps</h2>
+    <div class="cards">
+      <div class="card"><small>iPhone · Mac</small><b>Lock it</b><p>For holding your Zcash savings. Receiving is one tap; sending takes a deliberate unlock.</p></div>
+      <div class="card"><small>Mac</small><b>Go Max</b><p>A button in Lock it for Mac that turns your Mac into your own Zcash node.</p></div>
+      <div class="card"><small>Umbrel · iPhone</small><b>Rock it</b><p>Your own Zcash node on an Umbrel at home, and an iPhone app to check on it.</p></div>
+      <div class="card"><small>iPhone · later</small><b>Pocket</b><p>Private Zcash for spending, every day. Not open for testing yet.</p></div>
+    </div>
+  </section>
+
+  <section id="keys">
+    <h2>Your keys</h2>
+    <p>Your wallet is 24 words. Whoever has them, has the Zcash. That's why they never leave your device.</p>
+    <ul class="plain">
+      <li><b>Made on your device.</b> Lock it creates the 24 words itself, from the device's secure random source.</li>
+      <li><b>Guarded by the Secure Enclave.</b> On iPhone and Mac, the words are protected by the device's security chip and only released after Face ID, Touch ID or your passcode.</li>
+      <li><b>Never sent anywhere.</b> No cloud backup, no account, no copy with us. Nobody can recover them for you, so write them on paper.</li>
+      <li><b>Keys to the lock.</b> You choose what's asked before the lock opens: Face ID or a code, a short pause, or a security key such as a YubiKey.</li>
+    </ul>
+    <p class="note">Syncing uses only the viewing key, which can see but never spend. Your 24 words are only read when you send or want to see them.</p>
+  </section>
+
+  <section id="see">
+    <h2>What others can see</h2>
+    <ul class="plain">
+      <li><b>Shielded by default.</b> Your addresses, amounts and memos are encrypted on the Zcash blockchain.</li>
+      <li><b>The server you sync from</b> can see your internet address and that a wallet is syncing. Not your balance, not your addresses, and it can never move your Zcash. Choose your own server, or your own node, any time.</li>
+      <li><b>Tor, if you want it.</b> Lock it for iPhone can send your payments and lookups through Tor, which hides your internet address.</li>
+      <li><b>The price.</b> Showing a value in your currency needs a price service. Choose "None" and Zecky makes no price requests at all.</li>
+      <li><b>No tracking.</b> No analytics, no ads, no accounts.</li>
+    </ul>
+  </section>
+
+  <section id="node">
+    <h2>Your own node</h2>
+    <p>Most wallets trust a server to tell them what's on the blockchain. With your own node, nobody else is in between: your node checks the chain itself, and your wallet reads from it.</p>
+    <h3>Go Max, on your Mac</h3>
+    <p>One button in Lock it for Mac. It runs a Zcash node that keeps only what it needs to check new blocks: about 13 GB instead of the full 300 GB chain. It checks older history quietly in the background. No Umbrel and no new hardware.</p>
+    <h3>Rock it, on Umbrel</h3>
+    <p>For people who already run an Umbrel at home. Add the Zecky store, install Rock it, and your wallets can sync from it, also from away through Tailscale.</p>
+    <p class="note">Coming next: scan one QR code and your iPhone reaches your Go Max node from anywhere, privately over Tor, without extra apps or accounts.</p>
+    <p class="muted">Credit where it's due: Zecky's nodes run Zakura as the node and Zaino by Zingo Labs to serve your wallets. Zecky makes them easy to run at home.</p>
+  </section>
+
+  <section id="code">
+    <h2>The code</h2>
+    <p>All the cryptography, keys, proofs and payments come from the official Zcash Rust libraries. Zecky's own code connects them and builds the apps around them. Every app checks the Zcash engine it runs against a fixed fingerprint, so a changed engine is refused.</p>
+    <ul class="plain">
+      <li><a href="https://github.com/zecky-app/zecky-lock-it" rel="noopener">Lock it for iPhone</a></li>
+      <li><a href="https://github.com/zecky-app/zecky-engine" rel="noopener">The Zcash engine</a></li>
+      <li><a href="https://github.com/zeckyapp/rock-it" rel="noopener">Rock it for Umbrel</a></li>
+    </ul>
+    <p class="muted">More code follows as the other apps come out of testing.</p>
+  </section>
+
+  <section id="timeline">
+    <h2>Where we are</h2>
+    <ul class="timeline">
+      <li class="done"><span class="when">October 2026</span><span class="what">Lock it for iPhone in TestFlight</span><p>First testers. Rock it on Umbrel through the Zecky store.</p></li>
+      <li class="done"><span class="when">November 2026</span><span class="what">Ready for NU7</span><p>Zcash's NU7 upgrade went live. Lock it runs on an engine built from the official Zcash code, and your 24 words moved behind the Secure Enclave.</p></li>
+      <li class="now"><span class="when">Now</span><span class="what">Lock it for Mac and Go Max</span><p>Lock it for Mac in testing, with Go Max: your own Zcash node on your Mac. Our own security review runs alongside.</p></li>
+      <li><span class="when">Next</span><span class="what">Phone to your own node, from anywhere</span><p>One QR code, privately over Tor. The Rock it iPhone app in TestFlight.</p></li>
+      <li><span class="when">Before go-live</span><span class="what">An independent security audit</span><p>Outside experts check the apps and the engine before anyone is asked to trust Zecky with real savings.</p></li>
+      <li><span class="when">Then</span><span class="what">The App Store</span><p>Lock it for everyone. Pocket follows.</p></li>
+    </ul>
+    <p class="note">No dates for the later steps on purpose: safety comes before speed.</p>
+  </section>
+
+  <div class="cta">
+    <b>Want to help test?</b>
+    <span class="muted">Lock it for iPhone and Mac, and Rock it on Umbrel. No rewards or tokens, just a calm Zcash wallet and your honest feedback.</span><br>
+    <a class="btn" href="/#waitlist">Sign up to test</a>
+  </div>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>Does Zecky take a fee?</summary><p>No. Every Zcash payment pays a small network fee to the Zcash network, shown before you confirm. Zecky adds nothing on top.</p></details>
+    <details><summary>What if I lose my phone or Mac?</summary><p>Install Lock it on a new device and restore with your 24 words. Your Zcash is on the blockchain, not on the device.</p></details>
+    <details><summary>What if Zecky stops?</summary><p>Your Zcash stays yours. Your 24 words work in other Zcash wallets too, so you can always move on.</p></details>
+    <details><summary>Is there a Zecky token or airdrop?</summary><p>No, and there never will be. Anyone offering one is not us. Zecky will never DM you first or ask for your 24 words.</p></details>
+    <details><summary>Has Zecky been audited?</summary><p>Not yet by outside experts. Our own security review is ongoing, and an independent audit comes before go-live. Until then, test with small amounts.</p></details>
+    <details><summary>Do I need my own node?</summary><p>No. Lock it works fine with public Zcash servers. Your own node, with Go Max or Rock it, adds privacy and lets you check the chain yourself.</p></details>
+  </section>
+
+  <footer>
+    <span>Savings · Safety · Dignity · Quiet</span>
+    <span><a href="/">Home</a> · <a href="/feedback">Feedback</a> · <a href="/privacy.html">Privacy</a> · © 2026 Zecky</span>
+  </footer>
+</div>
+</body>
+</html>
