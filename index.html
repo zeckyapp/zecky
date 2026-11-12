@@ -126,8 +126,8 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
     </div>
 
     <ul class="trio">
-      <li tabindex="0" class="live"><span class="top"><span class="name">One</span><span class="badge">TestFlight · invite only</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Lock it</span><span class="line">Hold your savings, quietly.</span></span></span></li>
-      <li tabindex="0"><span class="name">Two</span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Pocket</span><span class="line">Private money to spend, every day.</span></span></span></li>
+      <li tabindex="0" class="live"><span class="top"><span class="name">One</span><span class="badge">TestFlight · testing</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Lock it</span><span class="line">Hold your savings, quietly.</span></span></span></li>
+      <li tabindex="0" class="live"><span class="top"><span class="name">Two</span><span class="badge">TestFlight · testing</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Flip it</span><span class="line">Bitcoin in. Zcash out, shielded.</span></span></span></li>
       <li tabindex="0" class="live"><span class="top"><span class="name">Three</span><span class="badge">Umbrel · testing</span></span><span class="face"><span class="what" aria-hidden="true"><i></i><i></i></span><span class="reveal"><span class="prod">Rock it</span><span class="line">Your own node, at home.</span></span></span></li>
     </ul>
 
@@ -146,6 +146,7 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
         <legend>Want to test? Tick what fits</legend>
         <label><input type="checkbox" name="test_lockit" value="yes" form="wait-form"><span>Lock it for iPhone <small>TestFlight invite</small></span></label>
         <label><input type="checkbox" name="test_lockitmac" value="yes" form="wait-form"><span>Lock it for Mac <small>TestFlight invite</small></span></label>
+        <label><input type="checkbox" name="test_flipit" value="yes" form="wait-form"><span>Flip it for iPhone <small>TestFlight invite · Bitcoin to Zcash</small></span></label>
         <label><input type="checkbox" name="test_rockit" value="yes" form="wait-form"><span>Rock it <small>Your own Zcash node on Umbrel (umbrelOS) · Tailscale to connect from anywhere</small></span></label>
       </fieldset>
       <p class="wait-msg" role="status" aria-live="polite"></p>
@@ -169,7 +170,7 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
   var form=document.querySelector('.wait-form');
   if(!form||!window.fetch)return;
   var msg=document.querySelector('.wait-msg'),btn=form.querySelector('button'),field=form.querySelector('#wait-email');
-  var pick=document.getElementById('pick'),lockit=pick.querySelector('[name=test_lockit]'),lockitmac=pick.querySelector('[name=test_lockitmac]'),rockit=pick.querySelector('[name=test_rockit]');
+  var pick=document.getElementById('pick'),lockit=pick.querySelector('[name=test_lockit]'),lockitmac=pick.querySelector('[name=test_lockitmac]'),flipit=pick.querySelector('[name=test_flipit]'),rockit=pick.querySelector('[name=test_rockit]');
   if(/[?&#]rockit\b/.test(location.search+location.hash)){rockit.checked=true;}
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -179,19 +180,20 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
     if(Date.now()-started<3000){msg.textContent='One moment, please try again.';msg.classList.add('err');return;}
     var cap=form.querySelector('[name="h-captcha-response"]');
     if(!cap||!cap.value){msg.textContent='Please tick the “I am human” box first.';msg.classList.add('err');return;}
-    var wants=[];if(lockit.checked)wants.push('Lock it');if(lockitmac.checked)wants.push('Lock it Mac');if(rockit.checked)wants.push('Rock it (Umbrel)');
+    var wants=[];if(lockit.checked)wants.push('Lock it');if(lockitmac.checked)wants.push('Lock it Mac');if(flipit.checked)wants.push('Flip it');if(rockit.checked)wants.push('Rock it (Umbrel)');
     var data=new FormData(form);
     btn.disabled=true;btn.textContent='Joining…';
     data.set('tester',wants.length?'yes':'no');
     data.set('test_lockit',lockit.checked?'yes':'no');
     data.set('test_lockitmac',lockitmac.checked?'yes':'no');
+    data.set('test_flipit',flipit.checked?'yes':'no');
     data.set('test_rockit',rockit.checked?'yes':'no');
     if(wants.length)data.set('subject','New Zecky signup (tester: '+wants.join(', ')+')');
     fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:data})
       .then(function(r){return r.json();})
       .then(function(d){
         if(d&&d.success){form.style.display='none';pick.hidden=true;
-          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');
+          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(flipit.checked)parts.push('your TestFlight invite for Flip it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');
           msg.textContent=parts.length?'You’re on the list. We’ll send you '+parts.join(' and ')+'.':'You’re on the list. We’ll be in touch, quietly.';}
         else{throw new Error((d&&d.message)||'');}
       })
