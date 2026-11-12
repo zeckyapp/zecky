@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zecky Live</title>
+<meta name="description" content="The live Zcash price, with a gold ring that redraws with every new block, and Zecky Radio.">
+<meta name="theme-color" content="#14161C">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Zecky Live">
+<meta property="og:description" content="The live Zcash price, with a gold ring that redraws with every new block.">
+<meta property="og:image" content="https://zecky.app/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* Layout: a 16:9 broadcast screen. Session stats left, the block ring and price in the middle,
+   Zecky Radio right, a quiet promo card along the bottom. Stacks into one column on phones. Dark only, like Lock it. */
+:root{
+  --ink:#14161C; --ink-2:#1A1D25; --line:rgba(212,166,87,.16); --gold:#D4A657; --gold-hi:#F2D9A2; --gold-lo:#8A6A33;
+  --paper:#ECE8DF; --muted:#9A9DA6; --faint:#6E717A; --up:#8FBF9A; --down:#D98C7A;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ring:min(64vmin,700px);
+  color-scheme:dark
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+#guilloche{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.screen{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:12px;
+  padding-block:max(18px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* top bar */
+.bar{display:flex;justify-content:center;align-items:baseline;gap:14px}
+.brand{font-weight:600;font-size:15px;letter-spacing:.42em;color:var(--gold);padding-left:.42em}
+.prod{font-family:var(--serif);font-size:22px;color:var(--muted)}
+.live-dot{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-left:6px}
+.live-dot i{width:7px;height:7px;border-radius:50%;background:var(--up);animation:pulse 2.4s ease-out infinite}
+.live-dot.off i{background:var(--faint);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,191,154,.55)}70%{box-shadow:0 0 0 9px rgba(143,191,154,0)}100%{box-shadow:0 0 0 0 rgba(143,191,154,0)}}
+
+/* main row */
+.main{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,56px);min-height:0}
+.center{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vmin,24px)}
+.side{display:flex;flex-direction:column;gap:14px;max-width:320px;width:100%}
+.side.left{justify-self:end} .side.right{justify-self:start}
+.panel{background:rgba(26,29,37,.72);border:1px solid var(--line);border-radius:14px;padding:16px 18px;backdrop-filter:blur(6px)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+
+/* dial */
+.dial{position:relative;width:var(--ring);height:var(--ring);max-width:100%}
+.dial svg,.dial canvas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dial canvas{inset:-14%;width:128%;height:128%;pointer-events:none}
+.blocklabel{position:absolute;left:0;right:0;top:11.5%;text-align:center;font-size:clamp(10px,1.6vmin,14px);font-weight:600;letter-spacing:.24em;color:var(--gold);font-variant-numeric:tabular-nums}
+.coin{position:absolute;left:50%;top:50%;width:60%;height:60%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#F6E3B4 0%,#E3BF79 22%,#C99A4E 52%,#9E7535 78%,#7A5A28 100%);
+  box-shadow:0 18px 48px rgba(0,0,0,.55),0 0 80px rgba(212,166,87,.18),inset 0 2px 0 rgba(255,244,214,.55),inset 0 -6px 14px rgba(70,48,15,.45);
+  display:grid;place-items:center;transition:box-shadow .6s ease}
+.coin::before{content:"";position:absolute;inset:7%;border-radius:50%;border:2px solid rgba(110,80,30,.55);box-shadow:inset 0 0 0 1px rgba(255,236,190,.35)}
+.coin b{font-family:var(--serif);font-weight:500;font-size:calc(var(--ring)*.21);line-height:1;color:#6B4D1E;text-shadow:0 1px 0 rgba(255,240,200,.55),0 -1px 0 rgba(60,40,10,.35);transform:translateY(-3%)}
+.coin.glow{box-shadow:0 18px 48px rgba(0,0,0,.55),0 0 140px rgba(242,217,162,.55),inset 0 2px 0 rgba(255,244,214,.55),inset 0 -6px 14px rgba(70,48,15,.45)}
+.tag{position:absolute;left:50%;bottom:14.5%;transform:translateX(-50%);padding:5px 14px;border-radius:7px;background:var(--ink);border:1px solid rgba(212,166,87,.35);font-size:clamp(9px,1.3vmin,12px);font-weight:600;letter-spacing:.32em;color:var(--gold);padding-right:calc(14px - .32em)}
+
+/* price inside the coin */
+.coin .cl{position:absolute;top:22%;font-size:calc(var(--ring)*.024);font-weight:600;letter-spacing:.22em;color:rgba(80,56,18,.75)}
+.coin .cp{font-family:var(--serif);font-weight:500;font-size:calc(var(--ring)*.165);transform:translateY(4%);line-height:1;color:#5E4318;letter-spacing:-.01em;
+  text-shadow:0 1px 0 rgba(255,240,200,.6),0 -1px 0 rgba(60,40,10,.3);font-variant-numeric:tabular-nums lining-nums;display:flex;align-items:baseline;white-space:nowrap}
+.coin .cp .cur{font-size:.5em;margin-right:.06em;align-self:flex-start;margin-top:.12em;opacity:.8}
+.coin .cp .cents{font-size:.5em}
+.coin .cp i{font-style:normal;display:inline-block}
+.coin .cp i.flip{animation:flip .6s ease-out}
+@keyframes flip{0%{transform:translateY(-.35em);opacity:.2;color:#FFF6DC;text-shadow:0 0 12px rgba(255,246,220,.9)}60%{opacity:1}100%{transform:none}}
+.coin .cc{position:absolute;bottom:24%;font-size:calc(var(--ring)*.026);font-weight:600;font-variant-numeric:tabular-nums}
+.coin .cc.up{color:#2F5E3A}.coin .cc.down{color:#7A2E1E}
+.coin .beat{position:absolute;top:23.5%;right:31%;width:6px;height:6px;border-radius:50%;background:#5E4318;opacity:.25}
+.coin .beat.on{animation:beat .9s ease-out}
+@keyframes beat{0%{opacity:.9;transform:scale(1.4)}100%{opacity:.25;transform:none}}
+.station{width:100%;font:inherit;font-size:14px;color:var(--paper);background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.note{margin:0;font-size:12px;line-height:1.5;color:var(--down)}
+/* price */
+.price{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.amount{font-family:var(--serif);font-size:clamp(52px,9.5vmin,116px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums;transition:color 1.2s ease}
+.amount.tick-up{color:#CFE6D4}.amount.tick-down{color:#F0C9BF}
+.amount .cur{color:var(--muted);font-size:.5em;vertical-align:.62em;margin-right:.08em}
+.sub{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:clamp(20px,3.2vmin,34px);font-weight:500;letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums}
+.sub .pair{color:var(--gold);letter-spacing:.06em}
+.up{color:var(--up)} .down{color:var(--down)}
+.since{color:var(--faint)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.stat dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.stat dd{margin:4px 0 0;font-family:var(--serif);font-size:24px;font-variant-numeric:tabular-nums lining-nums}
+.spark{display:flex;flex-direction:column;gap:6px}
+.spark svg{width:100%;height:56px;display:block}
+.spark .row{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.qr{display:flex;align-items:center;gap:14px}
+.qr img{width:84px;height:84px;border-radius:8px;display:block;flex:none}
+.qr p{margin:0;font-size:13px;line-height:1.5;color:var(--muted)} .qr b{display:block;color:var(--paper);font-weight:600;font-size:15px}
+
+/* radio */
+.radio{display:flex;flex-direction:column;gap:12px}
+.np{display:flex;flex-direction:column;gap:3px;min-width:0}
+.np .title{font-family:var(--serif);font-size:24px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .meta{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-size:13px;font-weight:500;color:var(--gold);background:transparent;border:1px solid rgba(212,166,87,.4);border-radius:999px;padding:8px 14px;cursor:pointer}
+.btn.primary{background:linear-gradient(180deg,#E9C98A,#C99A4E);color:#2A1E0A;border-color:transparent}
+.btn:hover{border-color:var(--gold-hi);color:var(--gold-hi)} .btn.primary:hover{color:#2A1E0A;filter:brightness(1.06)}
+.btn:focus-visible,.vol:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.vol{flex:1;min-width:90px;accent-color:var(--gold)}
+.meter{display:flex;align-items:flex-end;gap:3px;height:26px}
+.meter i{flex:1;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));border-radius:2px;height:8%;transition:height .08s linear;opacity:.85}
+
+/* bottom: promo card + footer */
+.bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px}
+.card{grid-column:2;justify-self:center;display:flex;align-items:center;gap:16px;padding:12px 20px;border-radius:14px;background:rgba(26,29,37,.86);border:1px solid var(--line);
+  opacity:0;transform:translateY(10px);transition:opacity 1s ease,transform 1s ease;max-width:min(720px,92vw)}
+.card.show{opacity:1;transform:none}
+.card .k{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.card .t{font-family:var(--serif);font-size:clamp(17px,2.2vmin,22px);color:var(--paper)}
+.foot{font-size:11px;color:var(--faint);line-height:1.5}
+.foot.r{text-align:right}.foot a{color:var(--gold);text-decoration:none}
+body.stream .hide-stream{display:none!important}
+
+/* intermission */
+.inter{position:fixed;inset:0;background:var(--ink);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity 1.2s ease;z-index:20}
+.inter.show{opacity:1;pointer-events:auto}
+.inter video{width:100%;height:100%;object-fit:contain;background:var(--ink)}
+
+@media (max-width:1100px){
+  html,body{overflow-x:hidden} body{overflow-y:auto} .screen{height:auto;min-height:100%}
+  .main{grid-template-columns:1fr} .side{justify-self:center!important;max-width:520px} .side.left{order:2} .side.right{order:3}
+  :root{--ring:min(80vw,520px)}
+  .bottom{grid-template-columns:1fr} .card{grid-column:1} .foot,.foot.r{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.live-dot i{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="guilloche" aria-hidden="true"></canvas>
+<div class="screen">
+  <header class="bar">
+    <span class="brand">ZECKY</span><span class="prod">Live</span>
+    <span class="live-dot" id="live"><i></i><span id="live-text">Live</span></span>
+  </header>
+
+  <div class="main">
+    <!-- Session stats -->
+    <aside class="side left">
+      <div class="panel">
+        <div class="eyebrow">This stream</div>
+        <dl class="stats" style="margin:12px 0 0">
+          <div class="stat"><dt>Blocks seen</dt><dd id="s-blocks">0</dd></div>
+          <div class="stat"><dt>On air</dt><dd id="s-time">0:00</dd></div>
+          <div class="stat"><dt>Market cap</dt><dd id="s-mcap">—</dd></div>
+          <div class="stat"><dt>24h volume</dt><dd id="s-vol">—</dd></div>
+        </dl>
+      </div>
+      <div class="panel spark">
+        <div class="eyebrow">Price this stream</div>
+        <svg viewBox="0 0 280 56" preserveAspectRatio="none" aria-label="Price line for this stream">
+          <defs><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4A657" stop-opacity=".35"/><stop offset="1" stop-color="#D4A657" stop-opacity="0"/></linearGradient></defs>
+          <line x1="0" y1="55.5" x2="280" y2="55.5" stroke="rgba(212,166,87,.15)"/>
+          <path id="spark-fill" fill="url(#sf)" d=""/>
+          <path id="spark-line" fill="none" stroke="#D4A657" stroke-width="1.6" stroke-linejoin="round" d=""/>
+          <circle id="spark-end" r="3" fill="#F2D9A2" cx="-10" cy="-10"/>
+        </svg>
+        <div class="row"><span id="spark-start">start —</span><span id="spark-chg">—</span></div>
+      </div>
+    </aside>
+
+    <!-- Ring and price -->
+    <section class="center">
+      <div class="dial" aria-label="Zcash block ring">
+        <canvas id="eq" aria-hidden="true"></canvas>
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2D9A2"/><stop offset=".5" stop-color="#D4A657"/><stop offset="1" stop-color="#9E7535"/></linearGradient>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".6"/></filter>
+          </defs>
+          <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(212,166,87,.14)" stroke-width=".5"/>
+          <g id="ticks"></g>
+          <circle id="arcglow" cx="50" cy="50" r="46" fill="none" stroke="url(#arc)" stroke-width="1.6" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000 1000" transform="rotate(-90 50 50)" filter="url(#soft)" opacity=".55"/>
+          <circle id="arcline" cx="50" cy="50" r="46" fill="none" stroke="url(#arc)" stroke-width=".9" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000 1000" transform="rotate(-90 50 50)"/>
+          <circle id="head" cx="50" cy="4" r="1.3" fill="#F2D9A2"/>
+        </svg>
+        <div class="blocklabel" id="block">BLOCK —</div>
+        <div class="coin" id="coin"><span class="cl">ZEC · USD</span><span class="cp" id="price" aria-live="polite"><span class="cur">$</span>—</span><span class="beat" id="beat" aria-hidden="true"></span></div>
+        <div class="tag">SHIELDED</div>
+      </div>
+      <div class="price">
+        <div class="sub">
+          <span class="chg" id="chg">24h —</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zecky Radio -->
+    <aside class="side right">
+      <div class="panel radio">
+        <div class="eyebrow">Zecky Radio</div>
+        <select class="station" id="r-station" aria-label="Station"></select>
+        <p class="note" id="r-note" hidden>Internet radio is for listening here. Its licence does not cover a public livestream, so pick a Zecky station when you stream.</p>
+        <div class="np"><span class="title" id="r-title">Press play</span><span class="meta" id="r-meta">Deep house · made live, royalty-free</span></div>
+        <div class="meter" id="meter" aria-hidden="true"></div>
+        <div class="controls">
+          <button class="btn primary" type="button" id="r-play">Play</button>
+          <button class="btn" type="button" id="r-skip">Next track</button>
+          <input class="vol" id="r-vol" type="range" min="0" max="100" value="70" aria-label="Volume">
+        </div>
+        <div class="controls"><button class="btn" type="button" id="r-chime" aria-pressed="true">Block chime: on</button></div>
+      </div>
+      <div class="panel qr">
+        <img src="qr-zecky.svg" alt="QR code to zecky.app">
+        <p><b>Test Zecky</b>Lock it for iPhone and Mac, Rock it for Umbrel. zecky.app</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="bottom">
+    <div class="foot">Live trades from Kraken · 24h data from CoinGecko · Blocks from Blockchair</div>
+    <div class="card" id="card" aria-live="polite"><span class="k" id="card-k"></span><span class="t" id="card-t"></span></div>
+    <div class="foot r"><button class="btn hide-stream" type="button" id="fs">Full screen</button> <a href="./">zecky.app</a></div>
+  </div>
+</div>
+
+<div class="inter" id="inter" aria-hidden="true"><video id="promo" src="promo.mp4" muted playsinline preload="none"></video></div>
+
+<script>
+(function(){
+  "use strict";
+  // ---------------------------------------------------------------- settings
+  var PRICE_EVERY = 30, BLOCK_EVERY = 15, BLOCK_SLOW = 60, BLOCK_TARGET = 25;
+  var PRICE_URL = "https://api.coingecko.com/api/v3/simple/price?ids=zcash&vs_currencies=usd&include_24hr_change=true&include_market_cap=true&include_24hr_vol=true";
+  var PRICE_FALLBACK = "https://api.coinbase.com/v2/prices/ZEC-USD/spot";
+  var BLOCK_URL = "https://api.blockchair.com/zcash/stats";
+  var CARD_EVERY = 40, CARD_SHOW = 14;                  // seconds
+  var q = new URLSearchParams(location.search);
+  var INTER_MIN = parseFloat(q.get("intermission") || "12");   // minutes between promo breaks, 0 = off
+  if (q.has("stream")) document.body.classList.add("stream");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function(id){ return document.getElementById(id); };
+  var usd = new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  var whole = new Intl.NumberFormat("en-US");
+  var compact = new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2});
+
+  var CARDS = [
+    ["Zecky Lock it","Your Zcash, safely locked. On iPhone and Mac."],
+    ["Go Max","Your own Zcash node inside Lock it for Mac. About 15 GB."],
+    ["Security key","A YubiKey as your second lock. One, two or three keys: you choose."],
+    ["Rock it","Your own full Zcash node at home, on Umbrel."],
+    ["Did you know?","Since NU7, a new Zcash block arrives about every 25 seconds."],
+    ["Seal it","An old iPhone as your offline signer. Coming soon."],
+    ["Flip it","Bitcoin in, Zcash out. Shielded on arrival."],
+    ["Testers welcome","Try Lock it and Rock it. zecky.app"]
+  ];
+
+  // ---------------------------------------------------------------- background
+  function drawGuilloche(){
+    var c = $("guilloche"), dpr = Math.min(window.devicePixelRatio||1,2);
+    var w = c.clientWidth, h = c.clientHeight; c.width = w*dpr; c.height = h*dpr;
+    var g = c.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
+    var d = document.querySelector(".dial").getBoundingClientRect();
+    var cx = d.left+d.width/2, cy = d.top+d.height/2, R = d.width/2;
+    [[0.62,14,.06],[0.80,22,.08],[1.25,30,.05],[1.55,38,.04],[1.95,46,.028]].forEach(function(rg){
+      var base = R*rg[0], waves = rg[1], amp = R*0.018;
+      for (var k=0;k<3;k++){
+        g.beginPath();
+        for (var a=0;a<=Math.PI*2+0.01;a+=Math.PI/720){
+          var r = base + amp*Math.sin(waves*a+k*2.1) + amp*.6*Math.sin((waves+3)*a-k);
+          var x = cx+r*Math.cos(a), y = cy+r*Math.sin(a); a===0?g.moveTo(x,y):g.lineTo(x,y);
+        }
+        g.strokeStyle = "rgba(212,166,87,"+rg[2]+")"; g.lineWidth = .7; g.stroke();
+      }
+    });
+  }
+  (function(){
+    var t = $("ticks"), ns = "http://www.w3.org/2000/svg";
+    for (var i=0;i<60;i++){
+      var a = i/60*Math.PI*2, big = i%5===0, r1 = big?42.6:43.6, r2 = 44.6, l = document.createElementNS(ns,"line");
+      l.setAttribute("x1",50+r1*Math.sin(a)); l.setAttribute("y1",50-r1*Math.cos(a));
+      l.setAttribute("x2",50+r2*Math.sin(a)); l.setAttribute("y2",50-r2*Math.cos(a));
+      l.setAttribute("stroke",big?"rgba(212,166,87,.45)":"rgba(212,166,87,.2)"); l.setAttribute("stroke-width",big?".45":".3");
+      t.appendChild(l);
+    }
+    var m = $("meter"); for (var j=0;j<24;j++) m.appendChild(document.createElement("i"));
+  })();
+
+  // ---------------------------------------------------------------- state
+  var height = null, firstHeight = null, blockTime = null, sweeping = false, blockTimer = null, waveAt = -1e9;
+  var startedAt = Date.now(), prices = [], lastPrice = null;
+
+  function setArc(p){
+    p = Math.max(0,Math.min(1,p)); var d = (p*1000).toFixed(1)+" 1000";
+    $("arcline").setAttribute("stroke-dasharray",d); $("arcglow").setAttribute("stroke-dasharray",d);
+    var a = p*Math.PI*2; $("head").setAttribute("cx",50+46*Math.sin(a)); $("head").setAttribute("cy",50-46*Math.cos(a));
+  }
+  // Like Lock it for Mac: the closed ring is redrawn from the top on every new block.
+  function newBlock(){
+    Radio.chime();
+    waveAt = performance.now();
+    if (reduce || sweeping){ setArc(1); return; }
+    sweeping = true; var t0 = performance.now(), dur = 1500;
+    $("coin").classList.add("glow"); $("arcglow").style.opacity = .9;
+    (function step(now){
+      var u = Math.min(1,(now-t0)/dur), e = u<.5 ? 4*u*u*u : 1-Math.pow(-2*u+2,3)/2;
+      setArc(e);
+      if (u < 1) return requestAnimationFrame(step);
+      setTimeout(function(){ $("coin").classList.remove("glow"); $("arcglow").style.opacity = .55; sweeping = false; }, 600);
+    })(t0);
+  }
+
+  // ---------------------------------------------------------------- equalizer around the ring
+  // The bars move with Zecky Radio. They also carry Zcash: the bars already passed by the clock hand
+  // show the time since the last block (a full turn is the 25-second target), and every new block
+  // sends a bright wave around the ring.
+  var eq = $("eq"), eg = eq.getContext("2d"), BARS = 120, eqLevels = new Float32Array(BARS);
+  function sizeEq(){ var dpr = Math.min(window.devicePixelRatio||1,2); eq.width = eq.clientWidth*dpr; eq.height = eq.clientHeight*dpr; }
+  function drawEq(now){
+    var W = eq.width, H = eq.height, cx = W/2, cy = H/2, ringR = W/1.28*0.46, r0 = ringR*1.045, len = ringR*0.16;
+    eg.clearRect(0,0,W,H);
+    var spec = Radio.spectrum(), age = blockTime ? (Date.now()-blockTime)/1000 : 0, prog = Math.min(1, age/BLOCK_TARGET);
+    var wave = (now-waveAt)/1500;  // 0..1 during the sweep
+    for (var i=0;i<BARS;i++){
+      var half = i<BARS/2 ? i : BARS-1-i;                 // mirror left and right
+      var v = spec ? spec[1+Math.floor(Math.pow(half/(BARS/2),1.8)*spec.length*.55)]/255 : 0;
+      var idle = .05 + .03*Math.sin(now/900 + i*.35);
+      var target = Math.max(idle, v*v);
+      eqLevels[i] += (target-eqLevels[i])*(target>eqLevels[i]?.5:.12);
+      var a = i/BARS*Math.PI*2, front = Math.abs(((a/(Math.PI*2)) - wave + 1) % 1);
+      var boost = wave>=0 && wave<=1.2 ? Math.max(0, 1 - front*8) : 0;
+      var l = len*(eqLevels[i] + boost*.6), passed = (i/BARS) <= prog;
+      var alpha = passed ? .75 : .28; alpha = Math.min(1, alpha + boost);
+      var x1 = cx+r0*Math.sin(a), y1 = cy-r0*Math.cos(a), x2 = cx+(r0+l)*Math.sin(a), y2 = cy-(r0+l)*Math.cos(a);
+      eg.strokeStyle = boost>.05 ? "rgba(242,217,162,"+alpha+")" : "rgba(212,166,87,"+alpha+")";
+      eg.lineWidth = Math.max(1.2, W/420); eg.lineCap = "round";
+      eg.beginPath(); eg.moveTo(x1,y1); eg.lineTo(x2,y2); eg.stroke();
+    }
+    // small meter in the radio panel
+    var bars = $("meter").children;
+    for (var k=0;k<bars.length;k++){ var s = spec ? spec[Math.floor(k/bars.length*spec.length*.6)]/255 : 0; bars[k].style.height = Math.max(8, s*100)+"%"; }
+  }
+
+  function frame(now){
+    var on = Math.floor((Date.now()-startedAt)/1000);
+    $("s-time").textContent = Math.floor(on/3600) ? Math.floor(on/3600)+":"+pad(Math.floor(on/60)%60)+":"+pad(on%60) : Math.floor(on/60)+":"+pad(on%60);
+    drawEq(now);
+    requestAnimationFrame(frame);
+  }
+  function pad(n){ return (n<10?"0":"")+n; }
+  function fmtAge(s){ s = Math.max(0,Math.round(s)); return s<60 ? s+" s" : Math.floor(s/60)+" min "+(s%60)+" s"; }
+
+  // ---------------------------------------------------------------- data
+  function getJSON(url){ return fetch(url,{cache:"no-store",referrerPolicy:"no-referrer"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  function setLive(ok){ $("live").classList.toggle("off",!ok); $("live-text").textContent = ok?"Live":"Reconnecting"; }
+
+  // Live price: every trade on Kraken (ZEC/USD) arrives through a WebSocket, so the digits move the
+  // moment the market does. CoinGecko adds the 24h change, market cap and volume once a minute.
+  // If Kraken cannot be reached, the price is read from Coinbase every 5 seconds instead.
+  var shownStr = "", lastTradeAt = 0, ws = null, wsDelay = 2000, pollTimer = null;
+  function loadMarket(){
+    getJSON(PRICE_URL).then(function(j){
+      var z = j.zcash;
+      if (Date.now()-lastTradeAt > 15000) showPrice(z.usd);
+      showChange(z.usd_24h_change);
+      if (z.usd_market_cap) $("s-mcap").textContent = "$"+compact.format(z.usd_market_cap);
+      if (z.usd_24h_vol) $("s-vol").textContent = "$"+compact.format(z.usd_24h_vol);
+      setLive(true);
+    }).catch(function(){});
+  }
+  function pollSpot(){
+    if (Date.now()-lastTradeAt < 15000) return;
+    getJSON(PRICE_FALLBACK).then(function(j){ showPrice(parseFloat(j.data.amount)); setLive(true); }).catch(function(){ if (Date.now()-lastTradeAt > 60000) setLive(false); });
+  }
+  function connectTrades(){
+    try { ws = new WebSocket("wss://ws.kraken.com/v2"); } catch(e){ return; }
+    ws.onopen = function(){ wsDelay = 2000; ws.send(JSON.stringify({method:"subscribe",params:{channel:"ticker",symbol:["ZEC/USD"]}})); };
+    ws.onmessage = function(ev){
+      var m; try { m = JSON.parse(ev.data); } catch(e){ return; }
+      if (m.channel!=="ticker" || !m.data || !m.data[0]) return;
+      var d = m.data[0];
+      if (typeof d.last==="number"){ lastTradeAt = Date.now(); showPrice(d.last); setLive(true); }
+      if (typeof d.change_pct==="number") showChange(d.change_pct);
+    };
+    ws.onclose = function(){ setTimeout(connectTrades, wsDelay); wsDelay = Math.min(wsDelay*2, 60000); };
+    ws.onerror = function(){ try { ws.close(); } catch(e){} };
+  }
+  function showChange(ch){
+    if (typeof ch!=="number" || !isFinite(ch)) return;
+    var t = (ch>=0?"+":"")+ch.toFixed(2)+"%", cls = ch>=0?"up":"down";
+    var c = $("chg"); c.textContent = "24h "+t; c.className = "chg "+cls;
+  }
+  function showPrice(p){
+    if (typeof p!=="number" || !isFinite(p) || p<=0) return;
+    lastPrice = p;
+    var str = usd.format(p);
+    if (str === shownStr) return;
+    var prev = shownStr, pad = Math.max(0, str.length - prev.length), html = '<span class="cur">$</span>', dot = str.indexOf(".");
+    for (var i=0;i<str.length;i++){
+      var j = i - (str.length - prev.length), changed = prev && (j<0 || prev[j]!==str[i]);
+      if (i===dot) html += '<span class="cents">';
+      html += '<i'+(changed?' class="flip"':'')+'>'+str[i]+'</i>';
+    }
+    if (dot>=0) html += '</span>';
+    $("price").innerHTML = html; shownStr = str;
+  }
+  function samplePrice(){ if (lastPrice===null) return; prices.push(lastPrice); if (prices.length>240) prices.shift(); drawSpark(); }
+  function drawSpark(){
+    if (!prices.length) return;
+    var min = Math.min.apply(null,prices), max = Math.max.apply(null,prices), span = (max-min)||max*0.002||1;
+    var n = prices.length, pts = prices.map(function(p,i){ return [n===1?280:i/(n-1)*280, 50-(p-min)/span*44]; });
+    var d = pts.map(function(p,i){ return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1); }).join(" ");
+    $("spark-line").setAttribute("d", d);
+    $("spark-fill").setAttribute("d", d+" L280 56 L"+pts[0][0].toFixed(1)+" 56 Z");
+    var e = pts[pts.length-1]; $("spark-end").setAttribute("cx",e[0]); $("spark-end").setAttribute("cy",e[1]);
+    $("spark-start").textContent = "start $"+usd.format(prices[0]);
+    var ch = (prices[n-1]/prices[0]-1)*100, s = $("spark-chg");
+    s.textContent = (ch>=0?"+":"")+ch.toFixed(2)+"%"; s.className = ch>=0?"up":"down";
+  }
+
+  function scheduleBlock(sec){ clearTimeout(blockTimer); blockTimer = setTimeout(loadBlock, sec*1000); }
+  function loadBlock(){
+    if (document.hidden){ scheduleBlock(BLOCK_EVERY); return; }
+    getJSON(BLOCK_URL).then(function(j){
+      scheduleBlock(BLOCK_EVERY);
+      var d = j && j.data; if (!d || typeof d.best_block_height!=="number") return;
+      var h = d.best_block_height, t = d.best_block_time ? Date.parse(String(d.best_block_time).replace(" ","T")+"Z") : NaN;
+      var first = height===null, changed = height!==null && h>height;
+      height = h; if (firstHeight===null) firstHeight = h;
+      if (isFinite(t)) blockTime = t; else if (changed || !blockTime) blockTime = Date.now();
+      $("block").textContent = "BLOCK "+whole.format(h);
+      $("s-blocks").textContent = whole.format(h-firstHeight);
+      if (changed || first) newBlock();
+    }).catch(function(){ scheduleBlock(BLOCK_SLOW); });
+  }
+
+  // ---------------------------------------------------------------- promo cards and intermission
+  var cardIndex = 0;
+  function showCard(){
+    var c = CARDS[cardIndex++ % CARDS.length];
+    $("card-k").textContent = c[0]; $("card-t").textContent = c[1];
+    $("card").classList.add("show");
+    setTimeout(function(){ $("card").classList.remove("show"); }, CARD_SHOW*1000);
+  }
+  function intermission(){
+    var v = $("promo"), box = $("inter");
+    v.currentTime = 0; box.classList.add("show"); box.setAttribute("aria-hidden","false");
+    var done = function(){ box.classList.remove("show"); box.setAttribute("aria-hidden","true"); v.pause(); };
+    v.onended = done; v.onerror = done;
+    v.play().catch(done);
+  }
+
+  // ---------------------------------------------------------------- Zecky Radio
+  // Two kinds of station:
+  //  - Zecky stations: endless music made live in the browser. Royalty-free, so safe on a public stream.
+  //  - Internet radio (SomaFM, listener-supported). Fine for listening; their licence does not cover
+  //    rebroadcasting, so do not play these on a public livestream.
+  var Radio = (function(){
+    var STATIONS = [
+      {id:"deep",  name:"Zecky Deep",  kind:"gen", desc:"Deep house · 118–121 BPM"},
+      {id:"chill", name:"Zecky Chill", kind:"gen", desc:"Lo-fi beats · 84–90 BPM"},
+      {id:"drive", name:"Zecky Drive", kind:"gen", desc:"Melodic techno · 122–126 BPM"},
+      {id:"beatblender",  name:"SomaFM Beat Blender",  kind:"url", desc:"Deep house and downtempo", url:"https://ice2.somafm.com/beatblender-128-mp3"},
+      {id:"thetrip",      name:"SomaFM The Trip",      kind:"url", desc:"Progressive house and trance", url:"https://ice2.somafm.com/thetrip-128-mp3"},
+      {id:"groovesalad",  name:"SomaFM Groove Salad",  kind:"url", desc:"Ambient and downtempo", url:"https://ice2.somafm.com/groovesalad-128-mp3"},
+      {id:"deepspaceone", name:"SomaFM Deep Space One",kind:"url", desc:"Deep ambient", url:"https://ice2.somafm.com/deepspaceone-128-mp3"}
+    ];
+    var ctx=null, master, music, chimeBus, verb, verbIn, delayIn, analyser, data, noiseBuf, timer=null, playing=false, chimeOn=true;
+    var station = STATIONS[0], trk=null, step=0, nextT=0, trackNo=0;
+    var audioCors = null, audioPlain = null, streamNode = null, streamUsesCtx = false;
+    var TITLES = ["Orchard Lights","Sapling Drive","Shielded After Dark","Twenty-Five Seconds","Halo Run","Quiet Money",
+      "Viewing Key","Nullifier","Block by Block","Sealed Groove","Go Max","Note Commitment","Unified Address","Zero Knowledge",
+      "Midnight Memo","Turnstile","Proof of Calm","Gold Ring","Keep It Locked","Private by Default","Slow Hands, Strong Keys","Night Shift Node"];
+    var PROGS = [[0,5,3,4],[0,3,4,3],[0,5,2,6],[5,3,0,4],[0,6,5,4],[0,2,5,4],[3,4,0,0],[0,4,5,3]];
+    var MINOR = [0,2,3,5,7,8,10], DORIAN = [0,2,3,5,7,9,10];
+
+    function rng(seed){ return function(){ seed |= 0; seed = seed+0x6D2B79F5|0; var t = Math.imul(seed^seed>>>15,1|seed); t = t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+    function mtof(m){ return 440*Math.pow(2,(m-69)/12); }
+    function pick(r,a){ return a[Math.floor(r()*a.length)]; }
+
+    function init(){
+      ctx = new (window.AudioContext||window.webkitAudioContext)();
+      var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = .01; comp.release.value = .25;
+      master = ctx.createGain(); master.gain.value = .7;
+      music = ctx.createGain(); music.gain.value = 0;
+      chimeBus = ctx.createGain(); chimeBus.gain.value = .5;
+      // warm room reverb from a generated impulse
+      verb = ctx.createConvolver(); var len = ctx.sampleRate*2.6, ir = ctx.createBuffer(2,len,ctx.sampleRate);
+      for (var c=0;c<2;c++){ var d = ir.getChannelData(c); for (var i=0;i<len;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/len,3.2); }
+      verb.buffer = ir; verbIn = ctx.createGain(); verbIn.gain.value = .28; var verbOut = ctx.createGain(); verbOut.gain.value = .5;
+      verbIn.connect(verb); verb.connect(verbOut); verbOut.connect(comp);
+      // dotted-eighth echo for melodies
+      delayIn = ctx.createGain(); delayIn.gain.value = .22; var dl = ctx.createDelay(2), fb = ctx.createGain(), dlf = ctx.createBiquadFilter();
+      dl.delayTime.value = .375; fb.gain.value = .32; dlf.type = "lowpass"; dlf.frequency.value = 2400;
+      delayIn.connect(dl); dl.connect(dlf); dlf.connect(fb); fb.connect(dl); dlf.connect(comp);
+      var tone = ctx.createBiquadFilter(); tone.type = "highshelf"; tone.frequency.value = 6000; tone.gain.value = -4; // softer top end for long listening
+      music.connect(tone); tone.connect(comp); chimeBus.connect(comp); chimeBus.connect(verbIn);
+      comp.connect(master);
+      analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .8; data = new Uint8Array(analyser.frequencyBinCount);
+      master.connect(analyser); analyser.connect(ctx.destination);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate); var nd = noiseBuf.getChannelData(0); for (var j=0;j<nd.length;j++) nd[j] = Math.random()*2-1;
+    }
+
+    // ---- instruments
+    function env(g,t,a,peak,d){ g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+a+d); }
+    function out(node, dry, wet, echo){ var g = ctx.createGain(); g.gain.value = dry; node.connect(g); g.connect(music);
+      if (wet){ var w = ctx.createGain(); w.gain.value = wet; node.connect(w); w.connect(verbIn); }
+      if (echo){ var e = ctx.createGain(); e.gain.value = echo; node.connect(e); e.connect(delayIn); } }
+    function kick(t,amt){ var o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(42,t+.1); env(g,t,.002,.9*amt,.34); o.connect(g); out(g,1); o.start(t); o.stop(t+.42); }
+    function noise(t,type,f,q,peak,d,wet){ var s=ctx.createBufferSource(), fl=ctx.createBiquadFilter(), g=ctx.createGain(); s.buffer=noiseBuf; fl.type=type; fl.frequency.value=f; fl.Q.value=q; env(g,t,.001,peak,d); s.connect(fl); fl.connect(g); out(g,1,wet||0); s.start(t, Math.random()*1.5); s.stop(t+d+.05); }
+    function clap(t,amt){ [0,.012,.024].forEach(function(o,i){ noise(t+o,"bandpass",1500,1.4,(i===2?.2:.12)*amt,i===2?.16:.02,.35); }); }
+    function subBass(t,m,len,amt){ var o=ctx.createOscillator(), g=ctx.createGain(); o.type="sine"; o.frequency.value=mtof(m); env(g,t,.01,.42*amt,len); o.connect(g); out(g,1); o.start(t); o.stop(t+len+.05); }
+    function sawBass(t,m,len){ var o=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain(); o.type="sawtooth"; o.frequency.value=mtof(m); f.type="lowpass"; f.Q.value=4; f.frequency.setValueAtTime(700,t); f.frequency.exponentialRampToValueAtTime(160,t+len); env(g,t,.004,.22,len); o.connect(f); f.connect(g); out(g,1); o.start(t); o.stop(t+len+.05); }
+    // electric-piano chord: soft FM bell tone with a slow tremolo
+    function keys(t,notes,len,amt){ notes.forEach(function(m,i){ var car=ctx.createOscillator(), mod=ctx.createOscillator(), mg=ctx.createGain(), g=ctx.createGain();
+      var f = mtof(m); car.frequency.value=f; mod.frequency.value=f*2; mg.gain.setValueAtTime(f*1.2,t); mg.gain.exponentialRampToValueAtTime(f*.08,t+.6);
+      mod.connect(mg); mg.connect(car.frequency); g.gain.setValueAtTime(0.0001,t+i*.008); g.gain.exponentialRampToValueAtTime(.06*amt,t+i*.008+.01); g.gain.exponentialRampToValueAtTime(0.0001,t+len);
+      car.connect(g); out(g,.9,.45); car.start(t); mod.start(t); car.stop(t+len+.05); mod.stop(t+len+.05); }); }
+    function pluck(t,m,cut,amt){ var o=ctx.createOscillator(), o2=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain(); o.type="triangle"; o2.type="square"; o.frequency.value=mtof(m); o2.frequency.value=mtof(m)*1.002; f.type="lowpass"; f.frequency.setValueAtTime(cut,t); f.frequency.exponentialRampToValueAtTime(350,t+.22); env(g,t,.003,.07*amt,.26); o.connect(f); o2.connect(f); f.connect(g); out(g,.8,.3,.6); o.start(t); o2.start(t); o.stop(t+.3); o2.stop(t+.3); }
+    function pad(t,notes,len,cut,amt,pump){ var f=ctx.createBiquadFilter(), g=ctx.createGain(); f.type="lowpass"; f.frequency.value=cut; f.Q.value=1;
+      g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(.035*amt,t+.3);
+      if (pump){ var beat = 60/trk.bpm; for (var b=0;b<len/beat;b++){ var bt=t+b*beat; g.gain.setValueAtTime(.01*amt,bt); g.gain.linearRampToValueAtTime(.035*amt,bt+beat*.6); } }
+      g.gain.linearRampToValueAtTime(0.0001,t+len);
+      notes.forEach(function(m){ [-6,6].forEach(function(det){ var o=ctx.createOscillator(); o.type="sawtooth"; o.frequency.value=mtof(m); o.detune.value=det; o.connect(f); o.start(t); o.stop(t+len+.05); }); });
+      f.connect(g); out(g,1,.6); }
+    function crackle(t,len){ for (var i=0;i<len*6;i++){ var tt = t + Math.random()*len; noise(tt,"highpass",3000,.5,.025*Math.random(),.008); } }
+
+    // ---- tracks
+    function newTrack(){
+      trackNo++; var seed = (Date.now() ^ (trackNo*2654435761))>>>0, r = rng(seed), st = station.id;
+      var bpm = st==="chill" ? 84+Math.floor(r()*7) : st==="drive" ? 122+Math.floor(r()*5) : 118+Math.floor(r()*4);
+      trk = { r:r, style:st, bpm:bpm, root: 45+Math.floor(r()*7), scale: r()<.5?MINOR:DORIAN, prog: pick(r,PROGS),
+        swing: st==="chill" ? .16 : st==="deep" ? .08 : 0,
+        bassPat: pick(r,[[1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0],[0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0],[1,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0]]),
+        keysPat: pick(r,[[2,6,10,14],[3,10],[0,6,12],[2,10]]),
+        arp: pick(r,[[0,1,2,1],[0,2,1,2],[2,1,0,1],[0,1,2,3]]), melody: Array.from({length:16},function(){ return r()<.42 ? Math.floor(r()*4) : -1; }),
+        bars: st==="chill" ? 64 : 128, title: pick(r,TITLES) };
+      step = 0;
+      $("r-title").textContent = trk.title;
+      $("r-meta").textContent = station.name+" · "+trk.bpm+" BPM · royalty-free";
+    }
+    function section(bar){ var n = trk.bars, b = bar/n;
+      if (b < .0625) return "intro"; if (b < .125) return "build"; if (b < .44) return "groove";
+      if (b < .5) return "break"; if (b < .94) return "groove"; return "outro"; }
+    function chordNotes(deg){ var s = trk.scale, o = function(d){ return Math.floor(d/7)*12 + s[((d%7)+7)%7]; }; return [o(deg),o(deg+2),o(deg+4),o(deg+6)]; }
+    function schedule(){
+      var spb = 60/trk.bpm/4;
+      while (nextT < ctx.currentTime + .2){
+        var bar = Math.floor(step/16), s = step%16, sec = section(bar), st = trk.style;
+        var t = nextT + (s%2===1 ? trk.swing*spb : 0);
+        var chord = chordNotes(trk.prog[Math.floor(bar/2)%4]), root = trk.root, brk = sec==="break", phrase = bar%8;
+        if (st==="chill"){
+          if (!brk && (s===0 || s===10 || (s===7 && phrase%2))) kick(t,.75);
+          if (!brk && (s===4 || s===12)) clap(t,.8);
+          if (s%2===0 && sec!=="intro") noise(t,"highpass",8000,.6,s%4===2?.05:.03,.03);
+          if (sec!=="intro" && trk.bassPat[s]) subBass(t, root-12+chord[0], spb*3, 1);
+          if (s===0) { keys(t, chord.map(function(n){ return root+12+n; }), spb*15, 1); crackle(t, spb*16); }
+          if (sec==="groove" && trk.melody[s]>=0 && phrase>=4) pluck(t, root+24+chord[trk.melody[s]], 1600, .8);
+        } else {
+          var drop = sec==="groove";
+          if (!brk && s%4===0 && !(sec==="intro" && bar<2)) kick(t, st==="drive"?1:.85);
+          if (drop && s%4===2) noise(t,"highpass",st==="drive"?8000:7000,.7,.08,st==="drive"?.05:.09,.1);
+          if (drop && st==="deep" && s%2===1) noise(t,"highpass",9500,.7,.025,.03);
+          if (drop && (s===4||s===12)) clap(t, st==="drive"?.8:.6);
+          if (sec==="build" && s%2===0) noise(t,"bandpass",1200+(bar%8)*220+s*30,1.2,.05,.07,.3);
+          if (sec!=="intro" && !brk && trk.bassPat[s]) (st==="drive" ? sawBass : function(tt,m,l){ subBass(tt,m,l,1); sawBass(tt,m,l*.7); })(t, root-12+chord[0], spb*(st==="drive"?1.6:2.4));
+          if (st==="deep" && trk.keysPat.indexOf(s)>=0 && sec!=="intro") keys(t, chord.map(function(n){ return root+12+n; }), spb*2.2, .9);
+          if (s===0 && bar%2===0) pad(t, chord.map(function(n){ return root+12+n; }), spb*32, brk ? 500+phrase*160 : st==="drive"?1400:900, st==="drive"?1:.7, st==="drive");
+          var arpOn = st==="drive" ? (drop || brk) : (drop && phrase>=4);
+          if (arpOn && s%2===0){ var idx = trk.arp[(s/2)%4]; pluck(t, root+12+chord[idx]+(s>=12&&bar%2?12:0), brk ? 700+phrase*220 : 2200, st==="drive"?1:.7); }
+        }
+        step++; nextT += spb;
+        if (bar >= trk.bars){ next(); return; }
+      }
+    }
+
+    // ---- internet radio
+    function streamStop(){ [audioCors,audioPlain].forEach(function(a){ if (a){ a.pause(); a.removeAttribute("src"); a.load(); } }); }
+    function streamPlay(){
+      if (!audioCors){ audioCors = new Audio(); audioCors.crossOrigin = "anonymous"; streamNode = ctx.createMediaElementSource(audioCors); streamNode.connect(master); }
+      if (!audioPlain){ audioPlain = new Audio(); }
+      $("r-title").textContent = station.name; $("r-meta").textContent = station.desc+" · connecting…";
+      audioCors.volume = 1; audioCors.src = station.url; streamUsesCtx = true;
+      audioCors.play().then(function(){ $("r-meta").textContent = station.desc+" · live from SomaFM"; }).catch(function(){
+        // The station does not allow the page to read its sound: play it without the equalizer.
+        streamUsesCtx = false; audioPlain.src = station.url; audioPlain.volume = master.gain.value;
+        audioPlain.play().then(function(){ $("r-meta").textContent = station.desc+" · live from SomaFM"; })
+          .catch(function(){ $("r-meta").textContent = "This station is not answering. Try another one."; });
+      });
+    }
+
+    // ---- control
+    function start(){
+      if (!ctx) init();
+      if (ctx.state==="suspended") ctx.resume();
+      clearInterval(timer); timer = null;
+      if (station.kind==="url"){ music.gain.value = 0; streamPlay(); }
+      else {
+        streamStop(); if (!trk || trk.style!==station.id) newTrack();
+        nextT = ctx.currentTime+.1; music.gain.cancelScheduledValues(ctx.currentTime); music.gain.setValueAtTime(0,ctx.currentTime); music.gain.linearRampToValueAtTime(1,ctx.currentTime+1.2);
+        timer = setInterval(schedule, 25);
+      }
+      playing = true; $("r-play").textContent = "Pause";
+    }
+    function stop(){ if (!ctx) return; clearInterval(timer); timer=null; music.gain.linearRampToValueAtTime(0,ctx.currentTime+.4); streamStop(); playing=false; $("r-play").textContent = "Play"; }
+    function next(){
+      if (!ctx){ start(); return; }
+      if (station.kind==="url"){ var i = STATIONS.indexOf(station); setStation(STATIONS[(i+1)%STATIONS.length].id); return; }
+      var was = playing; music.gain.linearRampToValueAtTime(0,ctx.currentTime+.8); clearInterval(timer); timer=null;
+      setTimeout(function(){ newTrack(); if (was) start(); }, 850);
+    }
+    function setStation(id){
+      var s = STATIONS.filter(function(x){ return x.id===id; })[0]; if (!s) return;
+      station = s; trk = null; $("r-station").value = id;
+      $("r-note").hidden = s.kind!=="url";
+      if (playing) start(); else { $("r-title").textContent = s.name; $("r-meta").textContent = s.desc; }
+      $("r-skip").textContent = s.kind==="url" ? "Next station" : "Next track";
+    }
+    function chime(){
+      if (!ctx || !chimeOn || ctx.state!=="running") return;
+      var t = ctx.currentTime+.02, base = mtof((trk?trk.root:57)+36);
+      [[1,.2],[2.76,.06],[5.4,.03]].forEach(function(p){ var o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=base*p[0]; env(g,t,.004,p[1],2.8); o.connect(g); g.connect(chimeBus); o.start(t); o.stop(t+3); });
+    }
+    return {
+      stations: STATIONS,
+      toggle: function(){ playing ? stop() : start(); },
+      start: start, next: next, chime: chime, setStation: setStation,
+      volume: function(v){ if (!ctx) init(); master.gain.value = v; if (audioPlain) audioPlain.volume = v; },
+      setChime: function(on){ chimeOn = on; },
+      spectrum: function(){ if (!analyser || !playing || (station.kind==="url" && !streamUsesCtx)) return null; analyser.getByteFrequencyData(data); return data; }
+    };
+  })();
+
+  // ---------------------------------------------------------------- controls
+  (function(){ var sel = $("r-station"); Radio.stations.forEach(function(s,i){ if (i===3){ var og = document.createElement("optgroup"); og.label = "Internet radio (listening only)"; sel.appendChild(og); }
+    var o = document.createElement("option"); o.value = s.id; o.textContent = s.name; (sel.lastElementChild && sel.lastElementChild.tagName==="OPTGROUP" ? sel.lastElementChild : sel).appendChild(o); }); })();
+  $("r-station").addEventListener("change", function(e){ Radio.setStation(e.target.value); });
+  $("r-play").addEventListener("click", function(){ Radio.toggle(); });
+  $("r-skip").addEventListener("click", function(){ Radio.next(); });
+  $("r-vol").addEventListener("input", function(e){ Radio.volume(e.target.value/100); });
+  $("r-chime").addEventListener("click", function(){ var on = this.getAttribute("aria-pressed")!=="true"; this.setAttribute("aria-pressed",on); this.textContent = "Block chime: "+(on?"on":"off"); Radio.setChime(on); });
+  $("fs").addEventListener("click", function(){ var el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(function(){}); else if (document.exitFullscreen) document.exitFullscreen().catch(function(){}); });
+  // OBS and some browsers allow sound without a click: ?radio starts Zecky Radio straight away, ?station=chill picks one.
+  if (q.get("station")) Radio.setStation(q.get("station"));
+  if (q.has("radio")) { try { Radio.start(); } catch(e){} document.addEventListener("click", function once(){ Radio.start(); document.removeEventListener("click", once); }); }
+
+  // ---------------------------------------------------------------- start
+  if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(function(){});
+  function onResize(){ drawGuilloche(); sizeEq(); }
+  onResize(); window.addEventListener("resize", onResize);
+  setArc(1); requestAnimationFrame(frame);
+  connectTrades(); loadMarket(); pollSpot(); loadBlock();
+  setInterval(loadMarket, 60000); setInterval(pollSpot, 5000);
+  setTimeout(samplePrice, 4000); setInterval(samplePrice, PRICE_EVERY*1000);
+  setInterval(function(){ var b = $("beat"); b.classList.remove("on"); void b.offsetWidth; b.classList.add("on"); }, 1000);
+  setTimeout(showCard, 6000); setInterval(showCard, CARD_EVERY*1000);
+  if (INTER_MIN > 0) setInterval(intermission, INTER_MIN*60*1000);
+})();
+</script>
+</body>
+</html>
