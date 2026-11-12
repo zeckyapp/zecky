@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms · Zecky</title>
+<meta name="description" content="The terms for using the Zecky apps.">
+<meta name="theme-color" content="#14161C">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--ink:#14161C;--gold:#D4A657;--gold-hi:#E6C07E;--paper:#ECE8DF;--muted:#9A9DA6;--faint:#8A8D96;--line:#262932}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:40px 24px 80px}
+a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5)}
+a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.back{display:inline-flex;align-items:center;gap:10px;border:0;font-family:Newsreader,Georgia,serif;font-size:20px}
+h1{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(44px,8vw,64px);line-height:1;letter-spacing:-.02em;margin:48px 0 10px}
+h1 span{color:var(--gold)}
+.updated{color:var(--faint);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 36px}
+.lead{font-size:18px;color:var(--muted);border-left:2px solid var(--gold);padding-left:16px;margin:0 0 40px}
+h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:26px;margin:40px 0 8px;color:var(--gold)}
+p,li{color:var(--muted)}
+strong{color:var(--paper);font-weight:500}
+ul{padding-left:20px}
+li{margin:6px 0}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:12px;color:var(--paper)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./"><svg width="18" height="23" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>Zecky</a>
+  <h1>Terms<span>.</span></h1>
+  <p class="updated">Last updated: 12 November 2026</p>
+
+  <p class="lead">Plain words, because you're a capable adult. By using a Zecky app, you agree to these terms.</p>
+  <!-- Add the legal name and business address of the company behind Zecky here once it exists,
+       e.g. <p>Zecky is published by [legal name], [business address].</p>
+       Governing law and the competent court: to be set with a lawyer. -->
+
+  <h2>What Zecky is</h2>
+  <p>Zecky makes self-custody software for Zcash: Lock it for iPhone and Mac, Flip it, and Rock it. The apps run on your own devices. There is no account, and Zecky never holds, sees or controls your keys or your money.</p>
+
+  <h2>Your keys, your responsibility</h2>
+  <ul>
+    <li><strong>Your 24 words are the wallet.</strong> Whoever has them, has the Zcash. Write them on paper and keep them safe.</li>
+    <li><strong>Nobody can recover them.</strong> Not Zecky, not Apple, not anyone else. If you lose your 24 words and your device, your Zcash is gone.</li>
+    <li><strong>Payments are final.</strong> A Zcash payment can't be cancelled or reversed. Check the address and amount before you send.</li>
+    <li><strong>Your device is yours to protect.</strong> Keep it updated and locked. Zecky can't protect a device someone else controls.</li>
+  </ul>
+
+  <h2>Software in testing</h2>
+  <p>The Zecky apps are still being tested. They can contain mistakes, change often, or stop working. An independent security audit comes before the App Store release. Until then, use amounts you can afford to lose.</p>
+
+  <h2>Flip it and outside services</h2>
+  <ul>
+    <li><strong>Flip it uses an outside swap service</strong> to turn Bitcoin into Zcash. That service, not Zecky, carries out the swap, and its own terms and fees apply.</li>
+    <li><strong>Zecky never holds your money in between.</strong> You send Bitcoin to the swap service, and the Zcash goes straight to your wallet.</li>
+    <li><strong>Rates move and swaps can be delayed.</strong> The amount you receive can differ from the estimate.</li>
+    <li><strong>Your refund address matters.</strong> If a swap fails, the Bitcoin goes back to the refund address you gave. Use your own Bitcoin address, not an exchange deposit address.</li>
+  </ul>
+  <p>The apps can also use other outside services you choose, such as a sync server, Tor or a price service. Zecky doesn't control them.</p>
+
+  <h2>Running a node</h2>
+  <p>Go Max and Rock it run a Zcash node on your own hardware. A node uses storage, internet bandwidth and power, and connects to other computers on the Zcash network, which can see your internet address. You decide whether and where to run one.</p>
+
+  <h2>Not financial advice</h2>
+  <p>Nothing in the Zecky apps, on this site or in our posts is financial, legal or tax advice. Whether to hold, buy or swap Zcash is your own decision. You are responsible for following the laws and taxes that apply where you live.</p>
+
+  <h2>Open source</h2>
+  <p>Parts of Zecky are open source and come with their own licenses, which apply to that code. These terms cover your use of the apps.</p>
+
+  <h2>Liability</h2>
+  <p>Zecky is provided as it is. As far as the law allows, Zecky is not liable for losses from lost or shared recovery words, mistakes in payments or addresses, outside services, the Zcash or Bitcoin networks, or the software in testing. Nothing in these terms limits liability that the law does not allow to be limited.</p>
+
+  <h2>Changes</h2>
+  <p>We may update these terms as Zecky grows. The date at the top shows the latest version. If a change matters for how you use the apps, we'll say so in the app.</p>
+
+  <footer>Questions? <a href="mailto:hello@zecky.app">hello@zecky.app</a> · <a href="privacy.html">Privacy</a></footer>
+</main>
+</body>
+</html>
