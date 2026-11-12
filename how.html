@@ -97,7 +97,7 @@
       <div class="card"><small>iPhone · Mac</small><b>Lock it</b><p>For holding your Zcash savings. Receiving is one tap; sending takes a deliberate unlock.</p></div>
       <div class="card"><small>Mac</small><b>Go Max</b><p>A button in Lock it for Mac that turns your Mac into your own Zcash node.</p></div>
       <div class="card"><small>Umbrel · iPhone</small><b>Rock it</b><p>Your own Zcash node on an Umbrel at home, and an iPhone app to check on it.</p></div>
-      <div class="card"><small>iPhone · later</small><b>Pocket</b><p>Private Zcash for spending, every day. Not open for testing yet.</p></div>
+      <div class="card"><small>iPhone · TestFlight</small><b>Flip it</b><p>Bitcoin in, Zcash out. Send Bitcoin from any wallet or exchange, and Zcash arrives in your wallet, shielded.</p></div>
     </div>
   </section>
 
@@ -120,6 +120,7 @@
       <li><b>The server you sync from</b> can see your internet address and that a wallet is syncing. Not your balance, not your addresses, and it can never move your Zcash. Choose your own server, or your own node, any time.</li>
       <li><b>Tor, if you want it.</b> Lock it for iPhone can send your payments and lookups through Tor, which hides your internet address.</li>
       <li><b>The price.</b> Showing a value in your currency needs a price service. Choose "None" and Zecky makes no price requests at all.</li>
+      <li><b>Flipping Bitcoin.</b> Flip it uses an outside swap service. It sees the Bitcoin side, your refund address and the Zcash address it pays to. Once the Zcash lands, it is shielded in your wallet.</li>
       <li><b>No tracking.</b> No analytics, no ads, no accounts.</li>
     </ul>
   </section>
@@ -128,7 +129,7 @@
     <h2>Your own node</h2>
     <p>Most wallets trust a server to tell them what's on the blockchain. With your own node, nobody else is in between: your node checks the chain itself, and your wallet reads from it.</p>
     <h3>Go Max, on your Mac</h3>
-    <p>One button in Lock it for Mac. It runs a Zcash node that keeps only what it needs to check new blocks: about 13 GB instead of the full 300 GB chain. It checks older history quietly in the background. No Umbrel and no new hardware.</p>
+    <p>One button in Lock it for Mac. It runs a Zcash node that keeps only what it needs to check new blocks: about 15 GB instead of the full 300 GB chain. It checks older history quietly in the background. No Umbrel and no new hardware.</p>
     <h3>Rock it, on Umbrel</h3>
     <p>For people who already run an Umbrel at home. Add the Zecky store, install Rock it, and your wallets can sync from it, also from away through Tailscale.</p>
     <p class="note">Coming next: scan one QR code and your iPhone reaches your Go Max node from anywhere, privately over Tor, without extra apps or accounts.</p>
@@ -151,23 +152,23 @@
     <ul class="timeline">
       <li class="done"><span class="when">October 2026</span><span class="what">Lock it for iPhone in TestFlight</span><p>First testers. Rock it on Umbrel through the Zecky store.</p></li>
       <li class="done"><span class="when">November 2026</span><span class="what">Ready for NU7</span><p>Zcash's NU7 upgrade went live. Lock it runs on an engine built from the official Zcash code, and your 24 words moved behind the Secure Enclave.</p></li>
-      <li class="now"><span class="when">Now</span><span class="what">Lock it for Mac and Go Max</span><p>Lock it for Mac in testing, with Go Max: your own Zcash node on your Mac. Our own security review runs alongside.</p></li>
+      <li class="now"><span class="when">Now</span><span class="what">Lock it for Mac, Go Max and Flip it</span><p>Lock it for Mac in testing, with Go Max: your own Zcash node on your Mac. Flip it for iPhone in TestFlight. Our own security review runs alongside.</p></li>
       <li><span class="when">Next</span><span class="what">Phone to your own node, from anywhere</span><p>One QR code, privately over Tor. The Rock it iPhone app in TestFlight.</p></li>
       <li><span class="when">Before go-live</span><span class="what">An independent security audit</span><p>Outside experts check the apps and the engine before anyone is asked to trust Zecky with real savings.</p></li>
-      <li><span class="when">Then</span><span class="what">The App Store</span><p>Lock it for everyone. Pocket follows.</p></li>
+      <li><span class="when">Then</span><span class="what">The App Store</span><p>Lock it and Flip it for everyone.</p></li>
     </ul>
     <p class="note">No dates for the later steps on purpose: safety comes before speed.</p>
   </section>
 
   <div class="cta">
     <b>Want to help test?</b>
-    <span class="muted">Lock it for iPhone and Mac, and Rock it on Umbrel. No rewards or tokens, just a calm Zcash wallet and your honest feedback.</span><br>
+    <span class="muted">Lock it for iPhone and Mac, Flip it, and Rock it on Umbrel. No rewards or tokens, just a calm Zcash wallet and your honest feedback.</span><br>
     <a class="btn" href="/#waitlist">Sign up to test</a>
   </div>
 
   <section id="faq">
     <h2>Questions</h2>
-    <details><summary>Does Zecky take a fee?</summary><p>No. Every Zcash payment pays a small network fee to the Zcash network, shown before you confirm. Zecky adds nothing on top.</p></details>
+    <details><summary>Does Zecky take a fee?</summary><p>No. Every Zcash payment pays a small network fee to the Zcash network, shown before you confirm. Zecky adds nothing on top. For a flip, the swap service charges its own fee; Zecky adds nothing there either.</p></details>
     <details><summary>What if I lose my phone or Mac?</summary><p>Install Lock it on a new device and restore with your 24 words. Your Zcash is on the blockchain, not on the device.</p></details>
     <details><summary>What if Zecky stops?</summary><p>Your Zcash stays yours. Your 24 words work in other Zcash wallets too, so you can always move on.</p></details>
     <details><summary>Is there a Zecky token or airdrop?</summary><p>No, and there never will be. Anyone offering one is not us. Zecky will never DM you first or ask for your 24 words.</p></details>
