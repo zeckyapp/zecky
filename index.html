@@ -101,6 +101,25 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 .pick input:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .pick .later{font-size:13px;color:var(--faint);margin:2px 0 0}
 @media (max-width:420px){.wait-form{flex-direction:column}.wait-form input[type=email]{flex:none;width:100%}.wait-form button{width:100%}.wait-form .captcha{flex-basis:auto;width:100%}}
+.support{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:26rem;padding-top:32px;border-top:1px solid var(--line)}
+.support h2{margin:0 0 2px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:20px;color:var(--paper)}
+.support p{margin:0;font-size:13px;line-height:1.6;color:var(--faint)}
+.support details{display:block;text-align:center;margin-top:6px}
+.support summary{display:inline-block;list-style:none;cursor:pointer;font-size:13px;color:var(--gold);border-bottom:1px solid rgba(212,166,87,.4)}
+.support summary::-webkit-details-marker{display:none}
+.support summary:hover{color:var(--gold-hi)}
+.support summary:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.support details[open] summary{margin-bottom:8px}
+.support .give{display:flex;flex-direction:column;align-items:center;gap:10px}
+.support .qr{width:168px;height:168px;margin:4px 0 0;border-radius:14px;overflow:hidden;background:var(--paper)}
+.support .qr svg{display:block}
+.support .addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--paper);letter-spacing:.02em}
+.support .copy-addr{height:34px;padding:0 16px;border:1px solid rgba(212,166,87,.5);border-radius:999px;background:transparent;color:var(--gold);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.support .copy-addr:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+.support .copy-addr:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.support .addr-note{font-size:12px;color:var(--faint)}
+footer a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5)}
+footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 </style>
 </head>
 <body>
@@ -156,11 +175,24 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
     <div class="contact">
       <p class="reach">For partners and press: <a href="mailto:hello@zecky.app">hello@zecky.app</a></p>
     </div>
+
+    <section class="support" id="support" aria-labelledby="support-h">
+      <h2 id="support-h">Support Zecky</h2>
+      <details>
+        <summary>Show the donation address</summary>
+        <div class="give">
+      <div class="qr" role="img" aria-label="QR code of the Zecky shielded Zcash address"><svg width="100%" height="100%" aria-hidden="true" focusable="false" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 59 59"><path fill="#ece8df" d="M0 0h59v59h-59z"/><path stroke="#14161c" d="M3 3.5h7m2 0h1m2 0h3m7 0h1m1 0h1m1 0h1m1 0h1m1 0h2m5 0h1m3 0h2m3 0h7m-53 1h1m5 0h1m5 0h2m1 0h1m10 0h1m2 0h1m2 0h3m1 0h1m1 0h1m2 0h3m2 0h1m5 0h1m-53 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m3 0h3m2 0h1m1 0h3m5 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-53 1h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m1 0h3m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-53 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m3 0h13m1 0h1m1 0h3m1 0h4m3 0h1m1 0h3m1 0h1m-53 1h1m5 0h1m1 0h1m2 0h1m3 0h4m5 0h1m3 0h2m1 0h1m2 0h1m3 0h3m1 0h1m3 0h1m5 0h1m-53 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-45 1h2m3 0h1m1 0h1m2 0h1m2 0h2m1 0h1m3 0h3m1 0h1m1 0h2m1 0h1m2 0h2m-42 1h1m1 0h5m3 0h3m3 0h1m1 0h1m2 0h1m1 0h6m2 0h1m4 0h2m6 0h1m1 0h5m-48 1h2m2 0h4m1 0h2m4 0h1m1 0h1m1 0h3m1 0h5m1 0h1m3 0h2m1 0h1m1 0h3m3 0h3m2 0h1m-51 1h6m2 0h1m1 0h4m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h3m1 0h4m1 0h9m-51 1h2m4 0h2m3 0h1m1 0h1m1 0h2m1 0h3m1 0h2m3 0h5m7 0h1m2 0h1m5 0h1m-50 1h2m3 0h5m1 0h1m1 0h2m1 0h1m8 0h4m1 0h2m1 0h5m1 0h1m2 0h4m1 0h2m1 0h1m-51 1h1m1 0h3m2 0h3m3 0h1m5 0h2m1 0h4m1 0h2m1 0h1m4 0h2m2 0h1m1 0h3m8 0h1m-52 1h6m3 0h1m2 0h3m3 0h2m2 0h1m2 0h1m2 0h1m1 0h2m1 0h6m1 0h1m1 0h6m-42 1h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h3m2 0h5m7 0h4m5 0h1m-50 1h1m3 0h1m1 0h1m3 0h1m2 0h2m4 0h1m3 0h2m1 0h2m1 0h2m3 0h6m2 0h3m2 0h2m1 0h1m-48 1h3m1 0h2m2 0h2m1 0h1m4 0h1m1 0h2m3 0h3m1 0h3m2 0h2m2 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m-52 1h1m4 0h3m2 0h5m1 0h1m2 0h2m1 0h1m5 0h1m1 0h1m2 0h1m2 0h2m1 0h1m5 0h2m1 0h1m-47 1h1m1 0h1m1 0h2m2 0h2m1 0h1m4 0h1m2 0h3m6 0h2m2 0h1m1 0h1m2 0h1m3 0h2m3 0h1m2 0h1m-51 1h16m2 0h2m3 0h2m2 0h2m2 0h2m1 0h1m1 0h1m3 0h1m1 0h1m2 0h4m-51 1h1m1 0h1m2 0h1m1 0h6m1 0h1m1 0h1m1 0h4m2 0h1m2 0h4m11 0h2m3 0h1m1 0h1m2 0h1m-53 1h3m3 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h2m1 0h1m2 0h2m5 0h1m1 0h8m3 0h2m1 0h1m1 0h1m-51 1h1m3 0h1m5 0h3m2 0h1m2 0h1m2 0h1m1 0h3m1 0h4m1 0h1m2 0h1m1 0h1m2 0h1m3 0h4m1 0h1m-50 1h2m1 0h6m4 0h1m2 0h3m4 0h6m2 0h1m1 0h1m1 0h3m4 0h9m-50 1h1m1 0h2m3 0h4m1 0h5m2 0h3m1 0h1m3 0h3m6 0h1m4 0h3m3 0h1m2 0h2m-50 1h2m1 0h1m1 0h1m1 0h2m2 0h5m4 0h2m1 0h1m1 0h2m2 0h4m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m-46 1h1m3 0h1m1 0h2m1 0h2m1 0h1m3 0h1m3 0h1m3 0h1m1 0h4m1 0h1m1 0h1m2 0h3m1 0h1m3 0h2m-50 1h1m2 0h6m1 0h2m1 0h1m2 0h2m3 0h1m2 0h6m1 0h1m1 0h1m1 0h2m1 0h2m3 0h8m1 0h1m-53 1h1m1 0h4m1 0h2m3 0h1m1 0h3m3 0h1m1 0h2m1 0h2m2 0h5m1 0h1m1 0h1m2 0h5m1 0h1m1 0h3m1 0h1m-52 1h4m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m2 0h5m2 0h1m1 0h1m1 0h1m1 0h1m8 0h2m1 0h1m-51 1h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m2 0h5m1 0h1m2 0h2m1 0h2m1 0h1m4 0h1m2 0h4m2 0h1m1 0h2m-53 1h4m1 0h4m1 0h2m4 0h2m1 0h1m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m5 0h1m4 0h2m-51 1h3m1 0h1m1 0h1m1 0h5m1 0h2m4 0h6m2 0h5m3 0h1m3 0h2m1 0h1m1 0h3m1 0h3m-53 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h2m4 0h1m2 0h2m5 0h1m2 0h2m4 0h1m3 0h1m1 0h2m-51 1h1m2 0h1m1 0h1m1 0h4m3 0h4m2 0h2m1 0h1m1 0h2m3 0h1m1 0h4m2 0h4m1 0h4m1 0h2m1 0h1m-52 1h1m1 0h1m2 0h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h3m6 0h1m2 0h1m1 0h2m1 0h1m5 0h1m4 0h1m1 0h3m-51 1h1m1 0h2m5 0h1m1 0h3m2 0h2m1 0h1m1 0h6m1 0h2m1 0h1m3 0h2m3 0h2m2 0h1m2 0h1m1 0h3m-51 1h1m2 0h2m2 0h4m1 0h1m4 0h1m1 0h1m3 0h5m1 0h1m1 0h2m1 0h1m1 0h4m1 0h3m3 0h1m-47 1h1m1 0h1m1 0h1m1 0h1m3 0h2m4 0h3m2 0h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h2m-50 1h1m1 0h5m2 0h1m1 0h1m1 0h1m2 0h1m3 0h2m3 0h1m1 0h2m2 0h1m4 0h1m1 0h1m3 0h1m1 0h3m2 0h2m-51 1h6m1 0h1m2 0h2m1 0h9m1 0h2m1 0h1m2 0h3m3 0h3m3 0h5m1 0h3m2 0h1m-53 1h2m1 0h4m1 0h3m2 0h2m1 0h1m1 0h1m2 0h2m2 0h1m1 0h2m2 0h2m1 0h3m1 0h1m2 0h1m2 0h1m-44 1h2m6 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m2 0h4m4 0h1m1 0h5m2 0h1m1 0h1m-46 1h1m2 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h3m2 0h6m4 0h5m2 0h2m1 0h7m-43 1h2m2 0h1m1 0h3m1 0h1m1 0h1m1 0h3m3 0h4m5 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h3m-53 1h7m2 0h5m2 0h1m5 0h3m1 0h1m1 0h2m2 0h4m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-51 1h1m5 0h1m1 0h5m1 0h2m1 0h1m3 0h2m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m3 0h1m2 0h2m-53 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m4 0h1m1 0h1m1 0h5m2 0h1m2 0h3m1 0h1m2 0h10m1 0h1m-53 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h2m1 0h4m5 0h1m1 0h4m2 0h1m3 0h1m1 0h7m1 0h1m2 0h1m-53 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h5m6 0h5m2 0h1m1 0h1m2 0h1m1 0h2m1 0h2m-53 1h1m5 0h1m4 0h1m3 0h2m1 0h5m2 0h1m2 0h3m1 0h3m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m3 0h1m-52 1h7m1 0h1m3 0h3m2 0h1m1 0h1m1 0h1m1 0h4m2 0h3m1 0h1m1 0h2m1 0h1m2 0h3m1 0h6"/></svg></div>
+      <p class="addr" aria-label="Shielded Zcash address, shortened">u1z3ecj8 … jnv5f3</p>
+      <button type="button" class="copy-addr" data-address="u1z3ecj8nvmyl9ewe62fqy8e52pek332ulnmgne94d788zae05fj09d4gmh99nfcfna9v55upkw3e8xgtltw8q2vjump3vg3vwskh666lzegyyrlaklgh0sazs8gst6p8clvsvfcswkftd90evt26kfwsh55yuf6nnygzckvd6evjnv5f3">Copy address</button>
+      <p class="addr-note">Every donation goes toward an independent security audit.</p>
+        </div>
+      </details>
+    </section>
   </main>
 
   <footer>
     <span class="vals">Savings · Safety · Dignity · Quiet</span>
-    <span>© 2026 Zecky</span>
+    <span><a href="#support">Support Zecky</a> · © 2026 Zecky</span>
   </footer>
 </div>
 
@@ -214,6 +246,20 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
     });
   });
   document.addEventListener('click',function(){tiles.forEach(function(o){o.classList.remove('open');});});
+})();
+// Copy the full donation address.
+(function(){
+  var b=document.querySelector('.copy-addr');if(!b)return;
+  var full=b.getAttribute('data-address');
+  function done(ok){b.textContent=ok?'Copied':'Copy failed, please try again';setTimeout(function(){b.textContent='Copy address';},2000);}
+  b.addEventListener('click',function(){
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(full).then(function(){done(true);},fallback);}
+    else fallback();
+  });
+  function fallback(){
+    var t=document.createElement('textarea');t.value=full;t.setAttribute('readonly','');t.style.position='absolute';t.style.left='-9999px';
+    document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(_){}document.body.removeChild(t);done(ok);
+  }
 })();
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
