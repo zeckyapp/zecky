@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zecky Lock it for Mac</title>
-<meta name="description" content="Zecky Lock it for Mac: a calm Zcash wallet with your keys in the Secure Enclave and your own Zcash node, one click away.">
+<title>Zecky Lock it</title>
+<meta name="description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free. Mac in testing, Windows next.">
 <meta name="theme-color" content="#14161C">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="Zecky Lock it for Mac">
-<meta property="og:description" content="Zecky Lock it for Mac: a calm Zcash wallet with your keys in the Secure Enclave and your own Zcash node, one click away.">
+<meta property="og:title" content="Zecky Lock it">
+<meta property="og:description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free. Mac in testing, Windows next.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zecky.app/">
 <meta property="og:site_name" content="Zecky">
@@ -17,8 +17,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zecky: a gold Z on a dark background with the words Quiet money.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zecky Lock it for Mac">
-<meta name="twitter:description" content="Zecky Lock it for Mac: a calm Zcash wallet with your keys in the Secure Enclave and your own Zcash node, one click away.">
+<meta name="twitter:title" content="Zecky Lock it">
+<meta name="twitter:description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free. Mac in testing, Windows next.">
 <meta name="twitter:image" content="https://zecky.app/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,6 +55,9 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 .btn-gold:hover{background:var(--gold-hi)}
 .btn-gold:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .cta-note{font-size:13px;color:var(--faint)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn-off{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;border:1px solid var(--line);color:var(--faint);font-size:16px;font-weight:600;cursor:default;user-select:none}
+.btn-off small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);opacity:.8}
 .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:60rem;text-align:left}
 .feat article{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-radius:16px}
 .feat article.gomax{grid-column:1/-1;border-color:rgba(212,166,87,.32);background:rgba(212,166,87,.03)}
@@ -150,21 +153,24 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
       <svg width="22" height="28" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>
       Zecky
     </div>
-    <span class="tag">Lock it for Mac · in testing</span>
+    <span class="tag">Lock it · in testing</span>
   </header>
 
   <main>
     <div class="copy">
-      <p class="eyebrow">Zecky Lock it for Mac</p>
+      <p class="eyebrow">Zecky Lock it</p>
       <h1>Quiet money<span>.</span></h1>
-      <p class="lede">A calm Zcash wallet for your Mac. Your keys sealed in its Secure Enclave. Your own Zcash node, one click away.</p>
+      <p class="lede">A calm Zcash wallet, with your own Zcash node one click away. Optional, and free.</p>
       <div class="cta">
-        <a class="btn-gold" href="https://testflight.apple.com/join/qjn4ZU1T" rel="noopener">Test it on your Mac</a>
-        <span class="cta-note">Free · TestFlight · Mac with Apple silicon</span>
+        <div class="cta-row">
+          <a class="btn-gold" href="https://testflight.apple.com/join/qjn4ZU1T" rel="noopener">Test on Mac</a>
+          <span class="btn-off" aria-disabled="true">Windows <small>soon</small></span>
+        </div>
+        <span class="cta-note">Free · Mac with Apple silicon · TestFlight</span>
       </div>
     </div>
 
-    <section class="feat" aria-label="What is in Lock it for Mac">
+    <section class="feat" aria-label="What is in Lock it">
       <article class="gomax"><span class="k">Go Max</span><h2>Your own Zcash node, inside the wallet.</h2><p>One click, about 15 GB. Every new block checked on your own Mac, with no server in between. Optional: the wallet works the same without it.</p></article>
       <article><span class="k">Secure Enclave</span><h2>Keys sealed in your Mac.</h2><p>Kept in your Mac's own security chip.</p></article>
       <article><span class="k">Security key</span><h2>A YubiKey as second lock.</h2><p>One, two or three keys to send. You choose.</p></article>
@@ -185,7 +191,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
         <div class="captcha h-captcha" data-captcha="true" data-theme="dark"></div>
       </form>
       <fieldset class="pick" id="pick">
-        <label><input type="checkbox" name="test_lockitmac" value="yes" form="wait-form"><span>Email me the Lock it for Mac test link <small>With a short how-to for Go Max</small></span></label>
+        <label><input type="checkbox" name="notify_windows" value="yes" form="wait-form"><span>Tell me when Lock it for Windows is ready</span></label>
       </fieldset>
       <p class="wait-msg" role="status" aria-live="polite"></p>
       <p class="wait-note"><a href="how.html">How it works</a> · Only your email. Unsubscribe anytime. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
@@ -211,7 +217,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 
   <footer>
     <span class="vals">Savings · Safety · Dignity · Quiet</span>
-    <span><a href="more.html">More from Zecky</a> · <a href="live.html">Live</a> · <a href="#support">Support Zecky</a> · © 2026 Zecky</span>
+    <span><a href="official.html">Official links</a> · <a href="more.html">More from Zecky</a> · <a href="live.html">Live</a> · <a href="#support">Support Zecky</a> · © 2026 Zecky</span>
   </footer>
 </div>
 
@@ -221,7 +227,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
   var form=document.querySelector('.wait-form');
   if(!form||!window.fetch)return;
   var msg=document.querySelector('.wait-msg'),btn=form.querySelector('button'),field=form.querySelector('#wait-email');
-  var pick=document.getElementById('pick'),none={checked:false},lockit=none,flipit=none,rockit=none,lockitmac=pick.querySelector('[name=test_lockitmac]');
+  var pick=document.getElementById('pick'),none={checked:false},lockit=none,flipit=none,rockit=none,lockitmac=none,windows=pick.querySelector('[name=notify_windows]');
   form.addEventListener('submit',function(e){
     e.preventDefault();
     msg.className='wait-msg';
@@ -230,7 +236,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
     if(Date.now()-started<3000){msg.textContent='One moment, please try again.';msg.classList.add('err');return;}
     var cap=form.querySelector('[name="h-captcha-response"]');
     if(!cap||!cap.value){msg.textContent='Please tick the “I am human” box first.';msg.classList.add('err');return;}
-    var wants=[];if(lockit.checked)wants.push('Lock it');if(lockitmac.checked)wants.push('Lock it Mac');if(flipit.checked)wants.push('Flip it');if(rockit.checked)wants.push('Rock it (Umbrel)');
+    var wants=[];if(lockit.checked)wants.push('Lock it');if(lockitmac.checked)wants.push('Lock it Mac');if(flipit.checked)wants.push('Flip it');if(rockit.checked)wants.push('Rock it (Umbrel)');if(windows.checked)wants.push('Windows');
     var data=new FormData(form);
     btn.disabled=true;btn.textContent='Joining…';
     data.set('tester',wants.length?'yes':'no');
@@ -238,12 +244,13 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
     data.set('test_lockitmac',lockitmac.checked?'yes':'no');
     data.set('test_flipit',flipit.checked?'yes':'no');
     data.set('test_rockit',rockit.checked?'yes':'no');
+    data.set('notify_windows',windows.checked?'yes':'no');
     if(wants.length)data.set('subject','New Zecky signup (tester: '+wants.join(', ')+')');
     fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:data})
       .then(function(r){return r.json();})
       .then(function(d){
         if(d&&d.success){form.style.display='none';pick.hidden=true;
-          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(flipit.checked)parts.push('your TestFlight invite for Flip it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');
+          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(flipit.checked)parts.push('your TestFlight invite for Flip it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');if(windows.checked)parts.push('a note when Lock it for Windows is ready');
           msg.textContent=parts.length?'You’re on the list. We’ll send you '+parts.join(' and ')+'.':'You’re on the list. We’ll be in touch, quietly.';}
         else{throw new Error((d&&d.message)||'');}
       })
