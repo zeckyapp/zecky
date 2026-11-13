@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zecky Lock it for Windows</title>
+<meta name="description" content="Zecky Lock it for Windows: a quiet, private Zcash wallet with your own node, optional. Free and open source. Beta.">
+<meta name="theme-color" content="#14161C">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Zecky Lock it for Windows">
+<meta property="og:description" content="A quiet, private Zcash wallet with your own node, optional. Free and open source. Beta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zecky.app/windows.html">
+<meta property="og:site_name" content="Zecky">
+<meta property="og:image" content="https://zecky.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--ink:#14161C;--gold:#D4A657;--gold-hi:#E6C07E;--paper:#ECE8DF;--muted:#9A9DA6;--faint:#8A8D96;--line:#262932}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:32px 24px}
+/* Lock it itself, far in the background: depth, not decoration. */
+.depth{position:fixed;inset:0;z-index:0;pointer-events:none;background:url("lockit-windows.webp") center 46%/min(620px,82vw) auto no-repeat;opacity:.11;filter:blur(1.2px) saturate(.8);-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%)}
+@media (prefers-reduced-transparency:reduce){.depth{display:none}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1120px;width:100%;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-family:Newsreader,Georgia,serif;font-size:22px;letter-spacing:.01em;color:var(--paper);text-decoration:none}
+.tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:88px 0 72px}
+h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(48px,8.5vw,108px);line-height:.95;letter-spacing:-.02em}
+h1 span{color:var(--gold)}
+.lede{margin:0;max-width:32rem;font-size:17px;line-height:1.6;color:var(--muted)}
+.btn-gold{display:inline-flex;align-items:center;height:52px;margin-top:14px;padding:0 28px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}
+.btn-gold:hover{background:var(--gold-hi)}
+.note{margin:0;max-width:34rem;font-size:13px;line-height:1.6;color:var(--faint)}
+.note b{color:var(--muted);font-weight:500}
+.check{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;max-width:34rem;font-size:12px;line-height:1.5;color:var(--faint);text-align:left}
+.check .h{grid-column:1/-1;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-bottom:2px}
+.check code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--muted);word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
+.check code.fp{word-break:normal}
+.quiet{margin:18px 0 0;font-size:13px;color:var(--faint)}
+a.u,footer a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);padding-bottom:1px}
+a.u:hover,footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.btn-gold:focus-visible,a.u:focus-visible,footer a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+footer{max-width:1120px;width:100%;margin:0 auto;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px;color:var(--faint)}
+footer .vals{letter-spacing:.12em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="depth" aria-hidden="true"></div>
+<div class="page">
+  <header class="bar">
+    <a class="brand" href="./">
+      <svg width="22" height="28" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"></path><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"></path></svg>
+      Zecky
+    </a>
+    <span class="tag">Lock it · Windows beta</span>
+  </header>
+
+  <main>
+    <h1>Lock it<br><span>for Windows.</span></h1>
+    <p class="lede">A quiet, private Zcash wallet, with your own node if you want it. Free and open source.</p>
+    <a class="btn-gold" href="https://github.com/zecky-app/zecky-lock-it-windows/releases/download/v0.1.0-beta.1/ZeckyLockIt-0.1.0-beta.1-setup.exe">Download for Windows</a>
+    <p class="note">Beta 0.1.0 · Windows 10 and 11 · small amounts only, please.</p>
+    <p class="note">New and not yet code-signed, so Windows may ask you to confirm the first time.</p>
+    <div class="check" aria-label="Check your download">
+      <span class="h">Check your download</span>
+      <span>SHA-256</span><code>afa66541e95d9d4903e8567064445e85dfdb47b96e817a1e6b27e171766461e8</code>
+      <span>Signing key</span><code class="fp">5FAF 9FC6 6F04 5B5F 7148 4960 77EB 552B C4BF DDD8</code>
+    </div>
+    <p class="quiet">Experienced? <a class="u" href="https://github.com/zecky-app/zecky-lock-it-windows/releases/tag/v0.1.0-beta.1">Verify on GitHub</a></p>
+  </main>
+
+  <footer>
+    <span class="vals">Savings · Safety · Dignity · Quiet</span>
+    <span><a href="./">Zecky Lock it</a> · <a href="official.html">Official links</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · © 2026 Zecky</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zecky Lock it</title>
-<meta name="description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free. Mac in testing, Windows next.">
+<meta name="description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free. Mac in testing, Windows beta out now.">
 <meta name="theme-color" content="#14161C">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="Zecky Lock it">
-<meta property="og:description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free. Mac in testing, Windows next.">
+<meta property="og:description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free. Mac in testing, Windows beta out now.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zecky.app/">
 <meta property="og:site_name" content="Zecky">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Zecky: a gold Z on a dark background with the words Quiet money.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Zecky Lock it">
-<meta name="twitter:description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free. Mac in testing, Windows next.">
+<meta name="twitter:description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free. Mac in testing, Windows beta out now.">
 <meta name="twitter:image" content="https://zecky.app/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +31,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--ink);color:var(--paper)}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:32px 24px}
+.page{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:32px 24px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1120px;width:100%;margin:0 auto}
 .brand{display:flex;align-items:center;gap:12px;font-family:Newsreader,Georgia,serif;font-size:22px;letter-spacing:.01em}
 .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -145,11 +145,17 @@ html{scroll-behavior:smooth}
 .support .copy-addr:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
 .support .copy-addr:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .support .addr-note{font-size:12px;color:var(--faint)}
+.depth{position:fixed;inset:0;z-index:0;pointer-events:none;background:url("lockit-windows.webp") center 46%/min(620px,82vw) auto no-repeat;opacity:.11;filter:blur(1.2px) saturate(.8);-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%)}
+@media (prefers-reduced-transparency:reduce){.depth{display:none}}
+.btn-line{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;border:1px solid rgba(212,166,87,.5);color:var(--paper);font-size:16px;font-weight:600;text-decoration:none}
+.btn-line:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+.btn-line:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 footer a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5)}
 footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 </style>
 </head>
 <body>
+<div class="depth" aria-hidden="true"></div>
 <div class="page">
   <header class="bar">
     <div class="brand">
@@ -161,21 +167,21 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 
   <main>
     <div class="copy">
-      <p class="eyebrow">Zecky Lock it</p>
-      <h1>Quiet money<span>.</span></h1>
-      <p class="lede">A calm Zcash wallet, with your own Zcash node one click away. Optional, and free.</p>
+      <p class="eyebrow">Zecky · Zcash wallet</p>
+      <h1>Lock it<span>.</span></h1>
+      <p class="lede">Put your Zcash away in a calm, private wallet, locked by your computer and, if you like, a security key. Your own Zcash node is one click away. Optional, and free.</p>
       <div class="cta">
         <div class="cta-row">
           <a class="btn-gold" href="#waitlist" data-test="mac">Test on Mac</a>
-          <span class="btn-off" aria-disabled="true">Windows <small>soon</small></span>
+          <a class="btn-line" href="windows.html">Get it for Windows</a>
         </div>
-        <span class="cta-note">Free · Mac with Apple silicon · Sign up below for your invite</span>
+        <span class="cta-note">Free · Mac with Apple silicon by invite · Windows 10 and 11 beta</span>
       </div>
     </div>
 
     <section class="feat" aria-label="What is in Lock it">
-      <article class="gomax"><span class="k">Go Max</span><h2>Your own Zcash node, inside the wallet.</h2><p>One click, about 15 GB. Every new block checked on your own Mac, with no server in between. Optional: the wallet works the same without it.</p></article>
-      <article><span class="k">Secure Enclave</span><h2>Keys sealed in your Mac.</h2><p>Kept in your Mac's own security chip.</p></article>
+      <article class="gomax"><span class="k">Go Max</span><h2>Your own Zcash node, inside the wallet.</h2><p>One click, about 15 GB. Every new block checked on your own computer, with no server in between. Optional: the wallet works the same without it.</p></article>
+      <article><span class="k">Security chip</span><h2>Keys sealed in your computer.</h2><p>The Secure Enclave on Mac, Windows Hello and the TPM on Windows.</p></article>
       <article><span class="k">Security key</span><h2>A YubiKey as second lock.</h2><p>One, two or three keys to send. You choose.</p></article>
       <article><span class="k">Key ring</span><h2>Several wallets, one lock.</h2><p>Side by side, or out of sight.</p></article>
     </section>
@@ -188,7 +194,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
         <label hidden><input type="checkbox" name="test_lockit" value="yes" form="wait-form"><span>Test Lock it on my iPhone</span></label>
         <label hidden><input type="checkbox" name="test_rockit" value="yes" form="wait-form"><span>Test Rock it on my Umbrel</span></label>
         <label hidden><input type="checkbox" name="test_flipit" value="yes" form="wait-form"><span>Test Flip it on my iPhone</span></label>
-        <label><input type="checkbox" name="notify_windows" value="yes" form="wait-form"><span>Tell me when Lock it for Windows is ready</span></label>
+        <label><input type="checkbox" name="notify_windows" value="yes" form="wait-form"><span>Tell me about new Lock it for Windows versions</span></label>
       </fieldset>
       <form class="wait-form" id="wait-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <input type="hidden" name="access_key" value="21876fe5-aaf6-492a-b74e-4919b3548aa0">
@@ -262,7 +268,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
       .then(function(r){return r.json();})
       .then(function(d){
         if(d&&d.success){form.style.display='none';pick.hidden=true;
-          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(flipit.checked)parts.push('your TestFlight invite for Flip it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');if(windows.checked)parts.push('a note when Lock it for Windows is ready');
+          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(flipit.checked)parts.push('your TestFlight invite for Flip it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');if(windows.checked)parts.push('news about Lock it for Windows');
           msg.textContent=parts.length?'Thank you, you’re signed up. We’ll email you '+parts.join(' and ')+' soon.':'Thank you, you’re signed up. We’ll be in touch, quietly.';}
         else{throw new Error((d&&d.message)||'');}
       })
