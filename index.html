@@ -118,6 +118,9 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 .wait-note a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 .pick{display:flex;flex-direction:column;gap:8px;width:100%;margin:0;padding:0 4px;border:0;text-align:left}
 .pick[hidden]{display:none}
+.pick label[hidden]{display:none}
+html{scroll-behavior:smooth}
+#waitlist{scroll-margin-top:24px}
 .pick legend{padding:0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .pick label{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--paper);cursor:pointer;line-height:1.4}
 .pick label small{display:block;color:var(--faint);font-size:13px}
@@ -163,10 +166,10 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
       <p class="lede">A calm Zcash wallet, with your own Zcash node one click away. Optional, and free.</p>
       <div class="cta">
         <div class="cta-row">
-          <a class="btn-gold" href="https://testflight.apple.com/join/qjn4ZU1T" rel="noopener">Test on Mac</a>
+          <a class="btn-gold" href="#waitlist" data-test="mac">Test on Mac</a>
           <span class="btn-off" aria-disabled="true">Windows <small>soon</small></span>
         </div>
-        <span class="cta-note">Free · Mac with Apple silicon · TestFlight</span>
+        <span class="cta-note">Free · Mac with Apple silicon · Sign up below for your invite</span>
       </div>
     </div>
 
@@ -180,19 +183,23 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
     <p class="more">Also in testing: Lock it for iPhone, Rock it for Umbrel and Flip it. <a href="more.html">More from Zecky</a></p>
 
     <div class="wait" id="waitlist">
+      <fieldset class="pick" id="pick">
+        <label><input type="checkbox" name="test_lockitmac" value="yes" form="wait-form"><span>Test Lock it on my Mac <small>We email you the TestFlight invite.</small></span></label>
+        <label hidden><input type="checkbox" name="test_lockit" value="yes" form="wait-form"><span>Test Lock it on my iPhone</span></label>
+        <label hidden><input type="checkbox" name="test_rockit" value="yes" form="wait-form"><span>Test Rock it on my Umbrel</span></label>
+        <label hidden><input type="checkbox" name="test_flipit" value="yes" form="wait-form"><span>Test Flip it on my iPhone</span></label>
+        <label><input type="checkbox" name="notify_windows" value="yes" form="wait-form"><span>Tell me when Lock it for Windows is ready</span></label>
+      </fieldset>
       <form class="wait-form" id="wait-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <input type="hidden" name="access_key" value="21876fe5-aaf6-492a-b74e-4919b3548aa0">
-        <input type="hidden" name="subject" value="New Zecky waitlist signup">
-        <input type="hidden" name="from_name" value="Zecky waitlist">
+        <input type="hidden" name="subject" value="New Zecky signup">
+        <input type="hidden" name="from_name" value="Zecky signup">
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="wait-email" class="hp">Email address</label>
         <input id="wait-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-        <button type="submit">Get updates</button>
+        <button type="submit">Sign up</button>
         <div class="captcha h-captcha" data-captcha="true" data-theme="dark"></div>
       </form>
-      <fieldset class="pick" id="pick">
-        <label><input type="checkbox" name="notify_windows" value="yes" form="wait-form"><span>Tell me when Lock it for Windows is ready</span></label>
-      </fieldset>
       <p class="wait-msg" role="status" aria-live="polite"></p>
       <p class="wait-note"><a href="how.html">How it works</a> · Only your email. Unsubscribe anytime. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
     </div>
@@ -227,7 +234,12 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
   var form=document.querySelector('.wait-form');
   if(!form||!window.fetch)return;
   var msg=document.querySelector('.wait-msg'),btn=form.querySelector('button'),field=form.querySelector('#wait-email');
-  var pick=document.getElementById('pick'),none={checked:false},lockit=none,flipit=none,rockit=none,lockitmac=none,windows=pick.querySelector('[name=notify_windows]');
+  var pick=document.getElementById('pick'),box=function(n){return pick.querySelector('[name='+n+']');};
+  var lockit=box('test_lockit'),flipit=box('test_flipit'),rockit=box('test_rockit'),lockitmac=box('test_lockitmac'),windows=box('notify_windows');
+  var want=function(k){var b={mac:lockitmac,iphone:lockit,rockit:rockit,flipit:flipit,windows:windows}[k];if(b){b.checked=true;b.closest('label').hidden=false;}};
+  // Links from the More page arrive as ?test=iphone (or rockit, flipit) and open the matching tick.
+  var q=/[?&]test=([a-z,]+)/.exec(location.search);if(q)q[1].split(',').forEach(want);
+  [].forEach.call(document.querySelectorAll('[data-test]'),function(a){a.addEventListener('click',function(){want(a.getAttribute('data-test'));setTimeout(function(){field.focus({preventScroll:true});},350);});});
   form.addEventListener('submit',function(e){
     e.preventDefault();
     msg.className='wait-msg';
@@ -238,7 +250,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
     if(!cap||!cap.value){msg.textContent='Please tick the “I am human” box first.';msg.classList.add('err');return;}
     var wants=[];if(lockit.checked)wants.push('Lock it');if(lockitmac.checked)wants.push('Lock it Mac');if(flipit.checked)wants.push('Flip it');if(rockit.checked)wants.push('Rock it (Umbrel)');if(windows.checked)wants.push('Windows');
     var data=new FormData(form);
-    btn.disabled=true;btn.textContent='Joining…';
+    btn.disabled=true;btn.textContent='Signing up…';
     data.set('tester',wants.length?'yes':'no');
     data.set('test_lockit',lockit.checked?'yes':'no');
     data.set('test_lockitmac',lockitmac.checked?'yes':'no');
@@ -251,10 +263,10 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
       .then(function(d){
         if(d&&d.success){form.style.display='none';pick.hidden=true;
           var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(flipit.checked)parts.push('your TestFlight invite for Flip it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');if(windows.checked)parts.push('a note when Lock it for Windows is ready');
-          msg.textContent=parts.length?'You’re on the list. We’ll send you '+parts.join(' and ')+'.':'You’re on the list. We’ll be in touch, quietly.';}
+          msg.textContent=parts.length?'Thank you, you’re signed up. We’ll email you '+parts.join(' and ')+' soon.':'Thank you, you’re signed up. We’ll be in touch, quietly.';}
         else{throw new Error((d&&d.message)||'');}
       })
-      .catch(function(err){msg.textContent='Something went wrong'+(err&&err.message?' ('+err.message+')':'')+'. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Get updates';if(window.hcaptcha)try{hcaptcha.reset();}catch(_){}});
+      .catch(function(err){msg.textContent='Something went wrong'+(err&&err.message?' ('+err.message+')':'')+'. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Sign up';if(window.hcaptcha)try{hcaptcha.reset();}catch(_){}});
   });
 })();
 
