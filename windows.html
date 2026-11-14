@@ -39,11 +39,16 @@ h1 span{color:var(--gold)}
 .btn-gold:hover{background:var(--gold-hi)}
 .note{margin:0;max-width:34rem;font-size:13px;line-height:1.6;color:var(--faint)}
 .note b{color:var(--muted);font-weight:500}
-.check{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;max-width:34rem;font-size:12px;line-height:1.5;color:var(--faint);text-align:left}
-.check .h{grid-column:1/-1;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-bottom:2px}
-.check code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--muted);word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
-.check code.fp{word-break:normal}
-.quiet{margin:18px 0 0;font-size:13px;color:var(--faint)}
+.facts{display:flex;flex-direction:column;gap:22px;width:100%;max-width:41rem;margin-top:18px;padding-top:24px;border-top:1px solid var(--line);text-align:left}
+.block .h{margin:0 0 10px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.block dl{margin:0;display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:8px 16px;font-size:13px;line-height:1.55}
+.block dt{color:var(--faint)}
+.block dd{margin:0;min-width:0;color:var(--muted)}
+.block code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
+.block code.fp{word-break:normal}
+@media (max-width:480px){.block dl{grid-template-columns:1fr;gap:2px}.block dd{margin-bottom:8px}}
+.quiet{margin:8px 0 0;font-size:13px;color:var(--faint)}
+.quiet .sep{margin:0 10px}
 a.u,footer a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);padding-bottom:1px}
 a.u:hover,footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 .btn-gold:focus-visible,a.u:focus-visible,footer a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
@@ -66,16 +71,24 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
     <h1>Lock it<br><span>for Windows.</span></h1>
     <p class="lede">A quiet, private Zcash wallet, with your own node if you want it. Free and open source.</p>
     <a class="btn-gold" href="https://github.com/zecky-app/zecky-lock-it-windows/releases/download/v0.1.0-beta.1/ZeckyLockIt-0.1.0-beta.1-setup.exe">Download for Windows</a>
-    <p class="note">Beta 0.1.0 · Windows 10 and 11 · small amounts only, please.</p>
-    <p class="note">New and not yet code-signed, so Windows may ask you to confirm the first time.</p>
-    <p class="note"><b>Go Max, your own node, is optional.</b> It works best with an SSD, 8 GB of memory and 30 GB free. The first sync can take from about 14 hours to a few days, longer on older PCs. The wallet works fine without it.</p>
-    <div class="check" aria-label="Check your download">
-      <span class="h">Check your download</span>
-      <span>SHA-256</span><code>afa66541e95d9d4903e8567064445e85dfdb47b96e817a1e6b27e171766461e8</code>
-      <span>Signing key</span><code class="fp">5FAF 9FC6 6F04 5B5F 7148 4960 77EB 552B C4BF DDD8</code>
+    <p class="note">Beta 0.1.0 · Windows 10 or 11 · small amounts only, please</p>
+    <div class="facts">
+      <section class="block" aria-labelledby="h-know">
+        <h2 class="h" id="h-know">Good to know</h2>
+        <dl>
+          <dt>First start</dt><dd>Not code-signed yet, so Windows may ask you to confirm.</dd>
+          <dt>Go Max</dt><dd>Optional. Best with an SSD, 8 GB memory and 30 GB free. The first sync takes about 14 hours to a few days.</dd>
+        </dl>
+      </section>
+      <section class="block" aria-labelledby="h-check">
+        <h2 class="h" id="h-check">Check your download</h2>
+        <dl>
+          <dt>SHA-256</dt><dd><code>afa66541e95d9d4903e8567064445e85dfdb47b96e817a1e6b27e171766461e8</code></dd>
+          <dt>Signing key</dt><dd><code class="fp">5FAF 9FC6 6F04 5B5F 7148 4960 77EB 552B C4BF DDD8</code></dd>
+        </dl>
+      </section>
     </div>
-    <p class="quiet">Experienced? <a class="u" href="https://github.com/zecky-app/zecky-lock-it-windows/releases/tag/v0.1.0-beta.1">Verify on GitHub</a></p>
-    <p class="quiet">Tried it? <a class="u" href="feedback.html">Tell us how it went</a></p>
+    <p class="quiet"><a class="u" href="https://github.com/zecky-app/zecky-lock-it-windows/releases/tag/v0.1.0-beta.1">Verify on GitHub</a><span class="sep">·</span><a class="u" href="feedback.html">Tell us how it went</a></p>
   </main>
 
   <footer>
