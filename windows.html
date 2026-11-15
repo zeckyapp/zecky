@@ -47,6 +47,9 @@ h1 span{color:var(--gold)}
 .block code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
 .block code.fp{word-break:normal}
 @media (max-width:480px){.block dl{grid-template-columns:1fr;gap:2px}.block dd{margin-bottom:8px}}
+.beta{padding:16px 18px;border:1px solid rgba(212,166,87,.35);border-radius:14px;background:rgba(212,166,87,.05)}
+.beta p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+.beta p+p{margin-top:8px}
 .quiet{margin:8px 0 0;font-size:13px;color:var(--faint)}
 .quiet .sep{margin:0 10px}
 a.u,footer a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);padding-bottom:1px}
@@ -70,9 +73,14 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
   <main>
     <h1>Lock it<br><span>for Windows.</span></h1>
     <p class="lede">A quiet, private Zcash wallet, with your own node if you want it. Free and open source.</p>
-    <a class="btn-gold" href="https://github.com/zecky-app/zecky-lock-it-windows/releases/download/v0.1.0-beta.1/ZeckyLockIt-0.1.0-beta.1-setup.exe">Download for Windows</a>
-    <p class="note">Beta 0.1.0 · Windows 10 or 11 · small amounts only, please</p>
+    <a class="btn-gold" href="https://github.com/zecky-app/zecky-lock-it-windows/releases/download/v0.1.0-beta.1/ZeckyLockIt-0.1.0-beta.1-setup.exe">Download the beta</a>
+    <p class="note">Version 0.1.0 beta · Windows 10 or 11</p>
     <div class="facts">
+      <section class="block beta" aria-labelledby="h-beta">
+        <h2 class="h" id="h-beta">This is a beta</h2>
+        <p>An early version, built in the open. Things can still go wrong. Keep only small amounts in it, and write down your recovery phrase before you add anything.</p>
+        <p>Every report helps, good or bad. It decides what gets fixed first. <a class="u" href="feedback.html">Tell us how it went</a></p>
+      </section>
       <section class="block" aria-labelledby="h-know">
         <h2 class="h" id="h-know">Good to know</h2>
         <dl>
