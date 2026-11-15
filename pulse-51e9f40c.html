@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zecky Pulse</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14161C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulse">
+<link rel="apple-touch-icon" href="pulse-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#14161C;--card:#1A1C23;--gold:#D4A657;--paper:#ECE8DF;--muted:#9A9DA6;--faint:#8A8D96;--line:#262932;--up:#8FBF8F;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(36px,9vw,56px);letter-spacing:-.01em}
+h1 span{color:var(--gold)}
+.when{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--faint)}
+button{font:inherit;cursor:pointer}
+.refresh{height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(212,166,87,.5);background:transparent;color:var(--gold);font-size:15px}
+.refresh:focus-visible,.sig input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{border:1px solid rgba(212,166,87,.32);border-radius:18px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:16px}
+.k{margin:0;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.num{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(64px,18vw,104px);line-height:.9;font-variant-numeric:tabular-nums}
+.delta{font-size:15px;color:var(--up)}
+.delta.flat{color:var(--faint)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:400;color:var(--faint);padding:0 0 8px;font-size:12px}
+td{padding:10px 0;border-top:1px solid var(--line);color:var(--muted)}
+td:first-child{color:var(--paper);word-break:break-all;padding-right:10px}
+th:last-child,td:last-child{text-align:right;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.tile b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
+.tile span{font-size:12px;color:var(--faint)}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}}
+.tw{overflow-x:auto}
+.sig{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.sig input{width:120px;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
+.note{margin:0;font-size:12px;color:var(--faint);line-height:1.6}
+.err{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Zecky Pulse<span>.</span></h1>
+    <div class="when"><span id="checked">Loading…</span><button class="refresh" id="refresh" type="button">Refresh</button></div>
+  </header>
+
+  <section class="hero" aria-labelledby="h-win">
+    <p class="k" id="h-win">Lock it for Windows · downloads</p>
+    <div class="big"><span class="num" id="total">—</span><span class="delta flat" id="delta"></span></div>
+    <div class="tw"><table><thead><tr><th>File</th><th>Downloads</th></tr></thead><tbody id="files"></tbody></table></div>
+  </section>
+
+  <section aria-labelledby="h-repo" style="display:flex;flex-direction:column;gap:12px">
+    <p class="k" id="h-repo">Open code on GitHub · stars</p>
+    <div class="grid" id="repos"></div>
+  </section>
+
+  <section aria-labelledby="h-sig" style="display:flex;flex-direction:column;gap:12px">
+    <p class="k" id="h-sig">Sign-ups on zecky.app</p>
+    <div class="sig"><label for="signups">From your latest list</label><input id="signups" inputmode="numeric" placeholder="0"><span id="sigdelta"></span></div>
+    <p class="note">Typed by you and kept only on this device. Download counts and stars come live from GitHub's public API.</p>
+  </section>
+</div>
+<script>
+(function(){
+  var REL='https://api.github.com/repos/zecky-app/zecky-lock-it-windows/releases?per_page=50';
+  var REPOS=[['Windows','zecky-app/zecky-lock-it-windows'],['Mac','zecky-app/zecky-lock-it-mac'],['iPhone','zecky-app/zecky-lock-it'],['Rock it','zeckyapp/rock-it']];
+  var $=function(id){return document.getElementById(id)};
+  function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  // Keeps the first number seen each day; the change is measured against the latest earlier day.
+  function delta(key,val){
+    var h=get(key)||{},t=today();if(!(t in h))h[t]=val;
+    var days=Object.keys(h).filter(function(d){return d!==t}).sort(function(a,b){return new Date(a)-new Date(b)});
+    var keep={};days.slice(-30).forEach(function(d){keep[d]=h[d]});keep[t]=h[t];put(key,keep);
+    if(!days.length)return null;return val-h[days[days.length-1]];
+  }
+  function showDelta(el,d,unit){
+    if(d===null){el.textContent='';return}
+    el.textContent=(d>0?'+':'')+d+' since yesterday';el.className=(el.id==='delta'?'delta':'')+(d>0?'':' flat');
+  }
+  function load(){
+    $('checked').textContent='Checking…';
+    fetch(REL,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw new Error(r.status===403?'GitHub limit reached, try again in an hour':'GitHub answered '+r.status);return r.json()}).then(function(rels){
+      var rows=[],total=0;
+      rels.forEach(function(rel){(rel.assets||[]).forEach(function(a){if(/\.(exe|zip)$/i.test(a.name)){var v=(a.name.match(/beta\.(\d+)/)||[])[1];rows.push([(v?'Beta '+v:rel.tag_name)+' · '+(/\.exe$/i.test(a.name)?'installer':'portable zip'),a.download_count]);total+=a.download_count}})});
+      $('total').textContent=total;showDelta($('delta'),delta('pulse-total',total));
+      var tb=$('files');tb.textContent='';
+      rows.forEach(function(r){var tr=document.createElement('tr');r.forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td)});tb.appendChild(tr)});
+      $('checked').textContent='Checked '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+    }).catch(function(e){$('checked').textContent='';$('checked').className='err';$('checked').textContent=e.message||'Could not reach GitHub'});
+    var box=$('repos');box.textContent='';
+    REPOS.forEach(function(p){
+      var a=document.createElement('a');a.className='tile';a.href='https://github.com/'+p[1];a.target='_blank';a.rel='noopener';a.style.color='inherit';a.style.textDecoration='none';
+      var b=document.createElement('b');b.textContent='—';var s=document.createElement('span');s.textContent=p[0];a.appendChild(b);a.appendChild(s);box.appendChild(a);
+      fetch('https://api.github.com/repos/'+p[1]).then(function(r){return r.ok?r.json():null}).then(function(j){b.textContent=j?j.stargazers_count:'—'}).catch(function(){});
+    });
+  }
+  var sig=$('signups');var saved=get('pulse-signups');if(saved!==null)sig.value=saved;
+  function sigShow(){var n=parseInt(sig.value,10);if(isNaN(n)){$('sigdelta').textContent='';return}put('pulse-signups',n);showDelta($('sigdelta'),delta('pulse-sig',n))}
+  sig.addEventListener('change',sigShow);sigShow();
+  $('refresh').addEventListener('click',load);load();
+})();
+</script>
+</body>
+</html>
