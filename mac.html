@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zecky Lock it for Mac</title>
+<meta name="description" content="Zecky Lock it for Mac: a quiet, private Zcash wallet with your own node, optional. Free and open source. Beta.">
+<meta name="theme-color" content="#14161C">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Zecky Lock it for Mac">
+<meta property="og:description" content="A quiet, private Zcash wallet with your own node, optional. Free and open source. Beta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zecky.app/mac.html">
+<meta property="og:site_name" content="Zecky">
+<meta property="og:image" content="https://zecky.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--ink:#14161C;--gold:#D4A657;--gold-hi:#E6C07E;--paper:#ECE8DF;--muted:#9A9DA6;--faint:#8A8D96;--line:#262932}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:32px 24px}
+/* Lock it itself, far in the background: depth, not decoration. */
+.depth{position:fixed;inset:0;z-index:0;pointer-events:none;background:url("lockit-windows.webp") center 46%/min(620px,82vw) auto no-repeat;opacity:.11;filter:blur(1.2px) saturate(.8);-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%)}
+@media (prefers-reduced-transparency:reduce){.depth{display:none}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1120px;width:100%;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-family:Newsreader,Georgia,serif;font-size:22px;letter-spacing:.01em;color:var(--paper);text-decoration:none}
+.tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:88px 0 72px}
+h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(48px,8.5vw,108px);line-height:.95;letter-spacing:-.02em}
+h1 span{color:var(--gold)}
+.lede{margin:0;max-width:32rem;font-size:17px;line-height:1.6;color:var(--muted)}
+.btn-gold{display:inline-flex;align-items:center;height:52px;margin-top:14px;padding:0 28px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}
+.btn-gold:hover{background:var(--gold-hi)}
+.note{margin:0;max-width:34rem;font-size:13px;line-height:1.6;color:var(--faint)}
+.note b{color:var(--muted);font-weight:500}
+.facts{display:flex;flex-direction:column;gap:22px;width:100%;max-width:41rem;margin-top:18px;padding-top:24px;border-top:1px solid var(--line);text-align:left}
+.block .h{margin:0 0 10px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.block dl{margin:0;display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:8px 16px;font-size:13px;line-height:1.55}
+.block dt{color:var(--faint)}
+.block dd{margin:0;min-width:0;color:var(--muted)}
+.block code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
+.block code.fp{word-break:normal}
+@media (max-width:480px){.block dl{grid-template-columns:1fr;gap:2px}.block dd{margin-bottom:8px}}
+.beta{padding:16px 18px;border:1px solid rgba(212,166,87,.35);border-radius:14px;background:rgba(212,166,87,.05)}
+.beta p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+.beta p+p{margin-top:8px}
+.quiet{margin:8px 0 0;font-size:13px;color:var(--faint)}
+.quiet .sep{margin:0 10px}
+a.u,footer a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);padding-bottom:1px}
+a.u:hover,footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.btn-gold:focus-visible,a.u:focus-visible,footer a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+footer{max-width:1120px;width:100%;margin:0 auto;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px;color:var(--faint)}
+footer .vals{letter-spacing:.12em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="depth" aria-hidden="true"></div>
+<div class="page">
+  <header class="bar">
+    <a class="brand" href="./">
+      <svg width="22" height="28" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"></path><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"></path></svg>
+      Zecky
+    </a>
+    <span class="tag">Lock it · Mac beta</span>
+  </header>
+
+  <main>
+    <h1>Lock it<br><span>for Mac.</span></h1>
+    <p class="lede">A quiet, private Zcash wallet, with your own node if you want it. Free and open source.</p>
+    <a class="btn-gold" href="https://testflight.apple.com/join/qjn4ZU1T" rel="noopener">Get the beta on TestFlight</a>
+    <p class="note">Beta · Mac with Apple silicon · macOS 13 or later</p>
+    <div class="facts">
+      <section class="block beta" aria-labelledby="h-beta">
+        <h2 class="h" id="h-beta">This is a beta</h2>
+        <p>An early version, built in the open. Things can still go wrong. Keep only small amounts in it, and write down your recovery phrase before you add anything.</p>
+        <p>Every report helps, good or bad. It decides what gets fixed first. <a class="u" href="feedback.html">Tell us how it went</a></p>
+      </section>
+      <section class="block" aria-labelledby="h-know">
+        <h2 class="h" id="h-know">Good to know</h2>
+        <dl>
+          <dt>TestFlight</dt><dd>Apple's free app for test versions. The link above opens it, or asks you to install it first. New versions arrive there too.</dd>
+          <dt>Go Max</dt><dd>Optional. Best with an SSD, 8 GB memory and 30 GB free. The first sync takes about 14 hours to a few days.</dd>
+        </dl>
+      </section>
+      <section class="block" aria-labelledby="h-check">
+        <h2 class="h" id="h-check">Check the link</h2>
+        <dl>
+          <dt>Real link</dt><dd>Always starts with <code class="fp">testflight.apple.com/join/</code>. Get it only from this page.</dd>
+          <dt>Source</dt><dd>The full code is open on <a class="u" href="https://github.com/zecky-app/zecky-lock-it-mac" rel="noopener">GitHub</a>.</dd>
+        </dl>
+      </section>
+    </div>
+    <p class="quiet"><a class="u" href="https://github.com/zecky-app/zecky-lock-it-mac" rel="noopener">Code on GitHub</a><span class="sep">·</span><a class="u" href="feedback.html">Tell us how it went</a></p>
+  </main>
+
+  <footer>
+    <span class="vals">Savings · Safety · Dignity · Quiet</span>
+    <span><a href="./">Zecky Lock it</a> · <a href="official.html">Official links</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · © 2026 Zecky</span>
+  </footer>
+</div>
+</body>
+</html>
