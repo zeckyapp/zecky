@@ -40,16 +40,30 @@ th{text-align:left;font-weight:400;color:var(--faint);padding:0 0 8px;font-size:
 td{padding:10px 0;border-top:1px solid var(--line);color:var(--muted)}
 td:first-child{color:var(--paper);word-break:break-all;padding-right:10px}
 th:last-child,td:last-child{text-align:right;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 .tile{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .tile b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
 .tile span{font-size:12px;color:var(--faint)}
-@media (max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}}
+
 .tw{overflow-x:auto}
 .sig{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 .sig input{width:120px;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
 .note{margin:0;font-size:12px;color:var(--faint);line-height:1.6}
 .err{color:var(--gold)}
+.sub{margin:-6px 0 0;font-size:14px;color:var(--muted)}
+details.older{border-top:1px solid var(--line);padding-top:10px}
+details.older summary{cursor:pointer;font-size:13px;color:var(--gold);list-style:none}
+details.older summary::-webkit-details-marker{display:none}
+details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tile em{font-style:normal;font-size:12px;color:var(--faint)}
+.tile i{font-style:normal;font-size:12px;color:var(--up)}
+.tile i.has{color:var(--gold)}
+.issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.issues li{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:3px}
+.issues a{color:var(--paper);text-decoration:none;font-size:14px;line-height:1.45}
+.issues a:hover{color:var(--gold)}
+.issues small{font-size:12px;color:var(--faint)}
+.empty{font-size:14px;color:var(--faint);margin:0}
 </style>
 </head>
 <body>
@@ -62,24 +76,39 @@ th:last-child,td:last-child{text-align:right;white-space:nowrap}
   <section class="hero" aria-labelledby="h-win">
     <p class="k" id="h-win">Lock it for Windows · downloads</p>
     <div class="big"><span class="num" id="total">—</span><span class="delta flat" id="delta"></span></div>
-    <div class="tw"><table><thead><tr><th>File</th><th>Downloads</th></tr></thead><tbody id="files"></tbody></table></div>
+    <p class="sub" id="split"></p>
+    <div class="tw"><table><thead><tr><th id="latest-h">Latest version</th><th>Downloads</th></tr></thead><tbody id="files"></tbody></table></div>
+    <details class="older" id="older-box" hidden><summary id="older-sum">Older versions</summary>
+      <div class="tw"><table><tbody id="older"></tbody></table></div>
+    </details>
   </section>
 
   <section aria-labelledby="h-repo" style="display:flex;flex-direction:column;gap:12px">
-    <p class="k" id="h-repo">Open code on GitHub · stars</p>
+    <p class="k" id="h-repo">Open code on GitHub</p>
     <div class="grid" id="repos"></div>
+  </section>
+
+  <section aria-labelledby="h-iss" style="display:flex;flex-direction:column;gap:12px">
+    <p class="k" id="h-iss">Open issues and pull requests</p>
+    <ul class="issues" id="issues"><li><small>Loading…</small></li></ul>
+  </section>
+
+  <section aria-labelledby="h-watch" style="display:flex;flex-direction:column;gap:12px">
+    <p class="k" id="h-watch">Watching</p>
+    <ul class="issues" id="watch"><li><small>Loading…</small></li></ul>
   </section>
 
   <section aria-labelledby="h-sig" style="display:flex;flex-direction:column;gap:12px">
     <p class="k" id="h-sig">Sign-ups on zecky.app</p>
     <div class="sig"><label for="signups">From your latest list</label><input id="signups" inputmode="numeric" placeholder="0"><span id="sigdelta"></span></div>
-    <p class="note">Typed by you and kept only on this device. Download counts and stars come live from GitHub's public API.</p>
+    <p class="note">Typed by you and kept only on this device. Downloads, stars and issues come live from GitHub's public API.</p>
   </section>
 </div>
 <script>
 (function(){
   var REL='https://api.github.com/repos/zecky-app/zecky-lock-it-windows/releases?per_page=50';
-  var REPOS=[['Windows','zecky-app/zecky-lock-it-windows'],['Mac','zecky-app/zecky-lock-it-mac'],['iPhone','zecky-app/zecky-lock-it'],['Rock it','zeckyapp/rock-it']];
+  var REPOS=[['Windows','zecky-app/zecky-lock-it-windows'],['Mac','zecky-app/zecky-lock-it-mac'],['iPhone','zecky-app/zecky-lock-it'],['Engine','zecky-app/zecky-engine'],['Rock it','zeckyapp/rock-it']];
+  var WATCH=['Zakura #2516','zakura-core/zakura/issues/2516'];
   var $=function(id){return document.getElementById(id)};
   function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -98,19 +127,41 @@ th:last-child,td:last-child{text-align:right;white-space:nowrap}
   function load(){
     $('checked').textContent='Checking…';
     fetch(REL,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw new Error(r.status===403?'GitHub limit reached, try again in an hour':'GitHub answered '+r.status);return r.json()}).then(function(rels){
-      var rows=[],total=0;
-      rels.forEach(function(rel){(rel.assets||[]).forEach(function(a){if(/\.(exe|zip)$/i.test(a.name)){var v=(a.name.match(/beta\.(\d+)/)||[])[1];rows.push([(v?'Beta '+v:rel.tag_name)+' · '+(/\.exe$/i.test(a.name)?'installer':'portable zip'),a.download_count]);total+=a.download_count}})});
+      rels=rels.filter(function(r){return !r.draft}).sort(function(a,b){return new Date(b.published_at)-new Date(a.published_at)});
+      function label(rel){var v=(rel.tag_name.match(/beta\.(\d+)/)||[])[1];return v?'Beta '+v:rel.tag_name}
+      function files(rel){return (rel.assets||[]).filter(function(a){return /\.(exe|zip)$/i.test(a.name)}).map(function(a){return [(/\.exe$/i.test(a.name)?'Installer':'Portable zip'),a.download_count]})}
+      function fill(tb,rows){tb.textContent='';rows.forEach(function(r){var tr=document.createElement('tr');r.forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td)});tb.appendChild(tr)})}
+      function sum(rows){return rows.reduce(function(n,r){return n+r[1]},0)}
+      var latest=rels[0],older=rels.slice(1);
+      var lrows=latest?files(latest):[],lsum=sum(lrows);
+      var orows=[],osum=0;older.forEach(function(rel){files(rel).forEach(function(r){orows.push([label(rel)+' · '+r[0].toLowerCase(),r[1]]);osum+=r[1]})});
+      var total=lsum+osum;
       $('total').textContent=total;showDelta($('delta'),delta('pulse-total',total));
-      var tb=$('files');tb.textContent='';
-      rows.forEach(function(r){var tr=document.createElement('tr');r.forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td)});tb.appendChild(tr)});
+      $('split').textContent=latest?(label(latest)+': '+lsum+'  ('+osum+' from older versions)'):'';
+      $('latest-h').textContent=latest?label(latest)+' (latest)':'Latest version';
+      fill($('files'),lrows);
+      if(orows.length){$('older-box').hidden=false;$('older-sum').textContent='Older versions ('+osum+')';fill($('older'),orows)}
       $('checked').textContent='Checked '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
     }).catch(function(e){$('checked').textContent='';$('checked').className='err';$('checked').textContent=e.message||'Could not reach GitHub'});
-    var box=$('repos');box.textContent='';
+    function ago(t){var m=Math.round((Date.now()-new Date(t))/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
+    function li(list,title,href,meta){var l=document.createElement('li');var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=title;var sm=document.createElement('small');sm.textContent=meta;l.appendChild(a);l.appendChild(sm);list.appendChild(l)}
+    var box=$('repos');box.textContent='';var iss=$('issues');iss.textContent='';var found=[],pending=REPOS.length;
+    function doneRepo(){if(--pending)return;iss.textContent='';found.sort(function(a,b){return new Date(b.updated_at)-new Date(a.updated_at)});
+      if(!found.length){var e=document.createElement('p');e.className='empty';e.textContent='Nothing open.';iss.appendChild(e);return}
+      found.forEach(function(i){li(iss,i.title,i.html_url,(i.pull_request?'Pull request':'Issue')+' · '+i._repo+' · by '+i.user.login+' · '+i.comments+' comment'+(i.comments===1?'':'s')+' · updated '+ago(i.updated_at))})}
     REPOS.forEach(function(p){
       var a=document.createElement('a');a.className='tile';a.href='https://github.com/'+p[1];a.target='_blank';a.rel='noopener';a.style.color='inherit';a.style.textDecoration='none';
-      var b=document.createElement('b');b.textContent='—';var s=document.createElement('span');s.textContent=p[0];a.appendChild(b);a.appendChild(s);box.appendChild(a);
-      fetch('https://api.github.com/repos/'+p[1]).then(function(r){return r.ok?r.json():null}).then(function(j){b.textContent=j?j.stargazers_count:'—'}).catch(function(){});
+      var b=document.createElement('b');b.textContent='—';var s=document.createElement('span');s.textContent=p[0]+' · stars';var i=document.createElement('i');var em=document.createElement('em');
+      a.appendChild(b);a.appendChild(s);a.appendChild(i);a.appendChild(em);box.appendChild(a);
+      fetch('https://api.github.com/repos/'+p[1]).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;b.textContent=j.stargazers_count;em.textContent='changed '+ago(j.pushed_at)}).catch(function(){});
+      fetch('https://api.github.com/repos/'+p[1]+'/issues?state=open&per_page=30').then(function(r){return r.ok?r.json():[]}).then(function(list){
+        i.textContent=list.length?list.length+' open':'none open';i.className=list.length?'has':'';
+        list.forEach(function(x){x._repo=p[0];found.push(x)});doneRepo()}).catch(function(){doneRepo()});
     });
+    var w=$('watch');
+    fetch('https://api.github.com/repos/'+WATCH[1]).then(function(r){return r.ok?r.json():null}).then(function(j){w.textContent='';
+      if(!j){li(w,WATCH[0],'https://github.com/'+WATCH[1].replace('/issues/','/issues/'),'Could not load');return}
+      li(w,WATCH[0]+': '+j.title,j.html_url,(j.state==='open'?'Open':'Closed')+' · '+j.comments+' comment'+(j.comments===1?'':'s')+' · updated '+ago(j.updated_at))}).catch(function(){});
   }
   var sig=$('signups');var saved=get('pulse-signups');if(saved!==null)sig.value=saved;
   function sigShow(){var n=parseInt(sig.value,10);if(isNaN(n)){$('sigdelta').textContent='';return}put('pulse-signups',n);showDelta($('sigdelta'),delta('pulse-sig',n))}
