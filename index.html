@@ -153,6 +153,17 @@ html{scroll-behavior:smooth}
 .btn-line:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 footer a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5)}
 footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.split{display:flex;flex-direction:column;gap:12px;width:100%;max-width:60rem;text-align:left}
+.split h2.k{margin:0;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.split-tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.split table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.split th,.split td{text-align:left;padding:12px 14px 12px 0;vertical-align:top}
+.split thead th{color:var(--faint);font-weight:400;font-size:12px}
+.split tbody td{border-top:1px solid var(--line);color:var(--muted)}
+.split tbody td:first-child{color:var(--paper);font-weight:500}
+.split td.y{color:var(--gold)}
+.split-note{margin:0;font-size:13px;color:var(--faint)}
+@media (max-width:560px){.split table{font-size:13px}.split th,.split td{padding-right:10px}}
 </style>
 </head>
 <body>
@@ -170,7 +181,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
     <div class="copy">
       <p class="eyebrow">Zecky · Zcash wallet</p>
       <h1>Lock it<span>.</span></h1>
-      <p class="lede">Put your Zcash away in a calm, private wallet, locked by your computer and, if you like, a security key. Your own Zcash node is one click away. Optional, and free.</p>
+      <p class="lede">A calm, private Zcash wallet for savings, locked by your computer and, if you like, a security key. On Mac and Windows, your own Zcash node is one click away. Free and open source.</p>
       <div class="cta">
         <div class="cta-row">
           <a class="btn-gold" href="mac.html">Try the Mac beta</a>
@@ -182,13 +193,25 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
     </div>
 
     <section class="feat" aria-label="What is in Lock it">
-      <article class="gomax"><span class="k">Go Max</span><h2>Your own Zcash node, inside the wallet.</h2><p>One click. Every new block checked on your own computer, with no server in between. Optional: the wallet works the same without it.</p><p class="req">Best with an SSD, 8 GB memory and 30 GB free. The first sync takes about 14 hours to a few days, then it keeps 15 to 22 GB.</p></article>
+      <article class="gomax"><span class="k">Go Max</span><h2>Your own Zcash node, inside the wallet.</h2><p>One click. Every new block checked on your own computer, with no server in between. Optional: the wallet works the same without it.</p><p class="req">Mac and Windows only. The first sync downloads about 350 GB once, then keeps 15 to 22 GB.</p></article>
       <article><span class="k">Security chip</span><h2>Keys sealed in your computer.</h2><p>The Secure Enclave on Mac, Windows Hello and the TPM on Windows.</p></article>
       <article><span class="k">Security key</span><h2>A YubiKey as second lock.</h2><p>One, two or three keys to send. You choose.</p></article>
       <article><span class="k">Key ring</span><h2>Several wallets, one lock.</h2><p>Side by side, or out of sight.</p></article>
     </section>
 
-    <p class="more">Also in testing: Lock it for iPhone and Rock it for Umbrel. <a href="more.html">More from Zecky</a></p>
+    <section class="split" aria-labelledby="split-h">
+      <h2 id="split-h" class="k">Computer or phone</h2>
+      <div class="split-tw"><table>
+        <thead><tr><th></th><th>Holds your Zcash</th><th>Runs a node</th><th>Can use your own node</th></tr></thead>
+        <tbody>
+          <tr><td>Lock it on Mac and Windows</td><td class="y">Yes</td><td class="y">Yes, Go Max</td><td>It is your node</td></tr>
+          <tr><td>Lock it on iPhone and Android</td><td class="y">Yes</td><td>No</td><td class="y">Yes, later</td></tr>
+        </tbody>
+      </table></div>
+      <p class="split-note">A phone doesn't run a node. It uses a public server by default, or your own node if you have one.</p>
+    </section>
+
+    <p class="more">Mission, the road ahead and what to expect. <a href="more.html">About Zecky</a></p>
 
     <div class="wait" id="waitlist">
       <fieldset class="pick" id="pick">
@@ -232,7 +255,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 
   <footer>
     <span class="vals">Savings · Safety · Dignity · Quiet</span>
-    <span><a href="official.html">Official links</a> · <a href="more.html">More from Zecky</a> · <a href="live.html">Live</a> · <a href="#support">Support Zecky</a> · © 2026 Zecky</span>
+    <span><a href="official.html">Official links</a> · <a href="more.html">About Zecky</a> · <a href="live.html">Live</a> · <a href="#support">Support Zecky</a> · © 2026 Zecky</span>
   </footer>
 </div>
 

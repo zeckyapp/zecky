@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Zecky</title>
+<meta name="description" content="Zecky makes Zcash wallets for keeping, with your own node by choice. Mission, the apps, the road ahead and what to expect. Free and open source.">
+<meta name="theme-color" content="#14161C">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--ink:#14161C;--gold:#D4A657;--gold-hi:#E6C07E;--paper:#ECE8DF;--muted:#9A9DA6;--faint:#8A8D96;--line:#262932}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:40px 24px 80px}
+a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5)}
+a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.back{display:inline-flex;align-items:center;gap:10px;border:0;font-family:Newsreader,Georgia,serif;font-size:20px}
+h1{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(44px,8vw,64px);line-height:1;letter-spacing:-.02em;margin:48px 0 10px}
+h1 span{color:var(--gold)}
+.updated{color:var(--faint);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 36px}
+.lead{font-size:18px;color:var(--muted);border-left:2px solid var(--gold);padding-left:16px;margin:0 0 40px}
+h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:26px;margin:40px 0 8px;color:var(--gold)}
+p,li{color:var(--muted)}
+strong{color:var(--paper);font-weight:500}
+ul{padding-left:20px}
+li{margin:6px 0}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:12px;color:var(--paper)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
+
+.lead a{border-bottom-color:rgba(212,166,87,.5)}
+.tw{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;color:var(--faint);font-weight:400;font-size:13px}
+td:first-child{color:var(--paper)}
+td{color:var(--muted)}
+.yes{color:var(--gold)}
+.note{font-size:14px;color:var(--faint);margin-top:10px}
+.road{list-style:none;padding:0;margin:12px 0 0}
+.road li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line);margin:0}
+.road b{color:var(--paper);font-weight:500}
+@media (max-width:480px){.road li{grid-template-columns:1fr}}
+.status{display:inline-block;font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,166,87,.35);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.family h3{margin:22px 0 2px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:21px;color:var(--paper)}
+.family p{margin:0}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./"><svg width="18" height="23" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>Zecky</a>
+  <h1>About Zecky<span>.</span></h1>
+  <p class="lead">Zecky makes Zcash wallets for keeping, with your own node by choice. Built independently, in the open. Free and open source.</p>
+
+  <h2>Mission</h2>
+  <p>Make running your own Zcash simple: a calm wallet and your own node, on hardware you already have.</p>
+
+  <h2>Vision</h2>
+  <p>Everyone can hold Zcash privately and check the chain for themselves, with no company in between. Not even Zecky.</p>
+
+  <h2>What Zecky stands for</h2>
+  <ul>
+    <li><strong>Savings.</strong> For keeping and building, not trading.</li>
+    <li><strong>Safety.</strong> Protect people at the moment of risk, not only their keys.</li>
+    <li><strong>Dignity.</strong> Plain words, your choices, nothing hidden.</li>
+    <li><strong>Quiet.</strong> No noise, no nagging, nothing you don't need.</li>
+  </ul>
+
+  <h2>What you get</h2>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Holds your Zcash</th><th>Runs a node</th><th>Can use your own node</th></tr></thead>
+    <tbody>
+      <tr><td>Lock it on Mac and Windows</td><td class="yes">Yes</td><td class="yes">Yes: Go Max, optional</td><td>It is your node</td></tr>
+      <tr><td>Lock it on iPhone and Android</td><td class="yes">Yes</td><td>No</td><td class="yes">Yes: Rock it on Umbrel now, Go Max on your computer later</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">A phone doesn't run a node. It uses a public server by default, or your own node if you have one.</p>
+
+  <h2>The apps</h2>
+  <div class="family">
+    <h3>Lock it <span class="status">Mac · Windows beta</span></h3>
+    <p>The Zcash wallet for savings. Your keys stay on your device, sealed by its security chip, with a security key as an optional second lock. <a href="mac.html">Mac</a> · <a href="windows.html">Windows</a></p>
+    <h3>Go Max <span class="status">Mac · Windows beta</span></h3>
+    <p>Your own Zcash node, inside Lock it on your computer. One click, optional. Every block is checked on your own computer.</p>
+    <h3>Lock it for iPhone and Android <span class="status">iPhone testing · Android started</span></h3>
+    <p>The same calm wallet on your phone. It doesn't run a node; it can use yours.</p>
+    <h3>Rock it <span class="status">Testing</span></h3>
+    <p>A full Zcash node on an Umbrel at home, plus an iPhone app that watches it: is it running, is it up to date. Rock it holds no Zcash.</p>
+    <h3>Seal it <span class="status">In development</span></h3>
+    <p>An old iPhone as your offline signer. It never goes online; Lock it shows it a payment, and it signs.</p>
+  </div>
+
+  <h2>The road ahead</h2>
+  <ul class="road">
+    <li><b>Now</b><span>Lock it betas on Mac and Windows. Node update before 5 December.</span></li>
+    <li><b>Next</b><span>Your phone to your own node: pair any phone with your Go Max, privately over Tor.</span></li>
+    <li><b>Later</b><span>Lock it for Android. Seal it.</span></li>
+    <li><b>Before release</b><span>An independent security audit, and builds anyone can reproduce.</span></li>
+    <li><b>Then</b><span>Full release.</span></li>
+  </ul>
+  <p class="note">No dates for the later steps, on purpose: safety comes before speed.</p>
+
+  <h2>What to expect</h2>
+  <ul>
+    <li><strong>Free and open source,</strong> now and later. No account, no token, no tracking.</li>
+    <li><strong>A beta.</strong> Things can go wrong. Keep only small amounts, and write down your recovery phrase first.</li>
+    <li><strong>Go Max is optional</strong> (Mac and Windows). The first sync downloads about 350 GB once, keeps 15 to 22 GB, and takes 14 hours to a few days.</li>
+    <li><strong>New versions:</strong> on Mac, TestFlight updates by itself. On Windows, check in Settings › About.</li>
+    <li><strong>Your feedback decides what gets fixed first.</strong> Every note is read.</li>
+  </ul>
+
+  <h2>What we're looking for</h2>
+  <ul>
+    <li><strong>Testers</strong> on Mac and Windows: <a href="mac.html">Mac</a>, <a href="windows.html">Windows</a>, then <a href="feedback.html">tell us how it went</a>.</li>
+    <li><strong>Reviewers</strong> who read the code, and <strong>developers</strong> who want to help. Write to hello@zecky.app.</li>
+    <li><strong>Support for the independent audit:</strong> <a href="./#support">Support Zecky</a>.</li>
+  </ul>
+
+  <footer>Questions? <a href="mailto:hello@zecky.app">hello@zecky.app</a> · <a href="how.html">How it works</a> · <a href="official.html">Official links</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+</main>
+</body>
+</html>
