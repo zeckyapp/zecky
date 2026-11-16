@@ -124,9 +124,22 @@ details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset
     if(d===null){el.textContent='';return}
     el.textContent=(d>0?'+':'')+d+' since yesterday';el.className=(el.id==='delta'?'delta':'')+(d>0?'':' flat');
   }
+  // Asks GitHub at most once per 10 minutes per address; falls back to the last answer when GitHub's hourly limit is reached.
+  var limited=null;
+  function gh(url,force){
+    var key='pulse-cache:'+url,c=get(key);
+    if(c&&!force&&Date.now()-c.t<600000)return Promise.resolve(c.d);
+    return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){
+      if(r.ok)return r.json().then(function(d){put(key,{t:Date.now(),d:d});return d});
+      if((r.status===403||r.status===429)&&c){limited=limited?Math.min(limited,c.t):c.t;return c.d}
+      throw new Error(r.status===403||r.status===429?'GitHub limit reached, try again within the hour':'GitHub answered '+r.status);
+    }).catch(function(e){if(c){limited=limited?Math.min(limited,c.t):c.t;return c.d}throw e});
+  }
+  var force=false;
   function load(){
+    limited=null;
     $('checked').textContent='Checking…';
-    fetch(REL,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){if(!r.ok)throw new Error(r.status===403?'GitHub limit reached, try again in an hour':'GitHub answered '+r.status);return r.json()}).then(function(rels){
+    gh(REL,force).then(function(rels){
       rels=rels.filter(function(r){return !r.draft}).sort(function(a,b){return new Date(b.published_at)-new Date(a.published_at)});
       function label(rel){var v=(rel.tag_name.match(/beta\.(\d+)/)||[])[1];return v?'Beta '+v:rel.tag_name}
       function files(rel){return (rel.assets||[]).filter(function(a){return /\.(exe|zip)$/i.test(a.name)}).map(function(a){return [(/\.exe$/i.test(a.name)?'Installer':'Portable zip'),a.download_count]})}
@@ -141,7 +154,8 @@ details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset
       $('latest-h').textContent=latest?label(latest)+' (latest)':'Latest version';
       fill($('files'),lrows);
       if(orows.length){$('older-box').hidden=false;$('older-sum').textContent='Older versions ('+osum+')';fill($('older'),orows)}
-      $('checked').textContent='Checked '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+      var tm=function(t){return new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})};$('checked').className='';
+      $('checked').textContent=limited?'GitHub limit reached · numbers from '+tm(limited):'Checked '+tm(Date.now());
     }).catch(function(e){$('checked').textContent='';$('checked').className='err';$('checked').textContent=e.message||'Could not reach GitHub'});
     function ago(t){var m=Math.round((Date.now()-new Date(t))/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
     function li(list,title,href,meta){var l=document.createElement('li');var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=title;var sm=document.createElement('small');sm.textContent=meta;l.appendChild(a);l.appendChild(sm);list.appendChild(l)}
@@ -153,20 +167,20 @@ details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset
       var a=document.createElement('a');a.className='tile';a.href='https://github.com/'+p[1];a.target='_blank';a.rel='noopener';a.style.color='inherit';a.style.textDecoration='none';
       var b=document.createElement('b');b.textContent='—';var s=document.createElement('span');s.textContent=p[0]+' · stars';var i=document.createElement('i');var em=document.createElement('em');
       a.appendChild(b);a.appendChild(s);a.appendChild(i);a.appendChild(em);box.appendChild(a);
-      fetch('https://api.github.com/repos/'+p[1]).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;b.textContent=j.stargazers_count;em.textContent='changed '+ago(j.pushed_at)}).catch(function(){});
-      fetch('https://api.github.com/repos/'+p[1]+'/issues?state=open&per_page=30').then(function(r){return r.ok?r.json():[]}).then(function(list){
+      gh('https://api.github.com/repos/'+p[1],force).catch(function(){return null}).then(function(j){if(!j)return;b.textContent=j.stargazers_count;em.textContent='changed '+ago(j.pushed_at)}).catch(function(){});
+      gh('https://api.github.com/repos/'+p[1]+'/issues?state=open&per_page=30',force).catch(function(){return []}).then(function(list){
         i.textContent=list.length?list.length+' open':'none open';i.className=list.length?'has':'';
         list.forEach(function(x){x._repo=p[0];found.push(x)});doneRepo()}).catch(function(){doneRepo()});
     });
     var w=$('watch');
-    fetch('https://api.github.com/repos/'+WATCH[1]).then(function(r){return r.ok?r.json():null}).then(function(j){w.textContent='';
+    gh('https://api.github.com/repos/'+WATCH[1],force).catch(function(){return null}).then(function(j){w.textContent='';
       if(!j){li(w,WATCH[0],'https://github.com/'+WATCH[1].replace('/issues/','/issues/'),'Could not load');return}
       li(w,WATCH[0]+': '+j.title,j.html_url,(j.state==='open'?'Open':'Closed')+' · '+j.comments+' comment'+(j.comments===1?'':'s')+' · updated '+ago(j.updated_at))}).catch(function(){});
   }
   var sig=$('signups');var saved=get('pulse-signups');if(saved!==null)sig.value=saved;
   function sigShow(){var n=parseInt(sig.value,10);if(isNaN(n)){$('sigdelta').textContent='';return}put('pulse-signups',n);showDelta($('sigdelta'),delta('pulse-sig',n))}
   sig.addEventListener('change',sigShow);sigShow();
-  $('refresh').addEventListener('click',load);load();
+  $('refresh').addEventListener('click',function(){force=true;load();force=false});load();
 })();
 </script>
 </body>
