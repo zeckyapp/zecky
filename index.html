@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-DwgbwdDX+HXTfbcQBfhnUNcZ6MWkaeNV0bW6qK+gTjg='; connect-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zecky Lock it</title>
 <meta name="description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free and open source. Mac and Windows betas out now.">
@@ -213,27 +214,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 
     <p class="more">Mission, the road ahead and what to expect. <a href="more.html">About Zecky</a></p>
 
-    <div class="wait" id="waitlist">
-      <fieldset class="pick" id="pick">
-        <label hidden><input type="checkbox" name="test_lockitmac" value="yes" form="wait-form"><span>Test Lock it on my Mac <small>We email you the TestFlight invite.</small></span></label>
-        <label hidden><input type="checkbox" name="test_lockit" value="yes" form="wait-form"><span>Test Lock it on my iPhone</span></label>
-        <label hidden><input type="checkbox" name="test_rockit" value="yes" form="wait-form"><span>Test Rock it on my Umbrel</span></label>
-        <label hidden><input type="checkbox" name="test_flipit" value="yes" form="wait-form"><span>Test Flip it on my iPhone</span></label>
-        <label><input type="checkbox" name="notify_windows" value="yes" form="wait-form"><span>Tell me about new Lock it for Windows versions</span></label>
-      </fieldset>
-      <form class="wait-form" id="wait-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-        <input type="hidden" name="access_key" value="21876fe5-aaf6-492a-b74e-4919b3548aa0">
-        <input type="hidden" name="subject" value="New Zecky signup">
-        <input type="hidden" name="from_name" value="Zecky signup">
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label for="wait-email" class="hp">Email address</label>
-        <input id="wait-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-        <button type="submit">Sign up</button>
-        <div class="captcha h-captcha" data-captcha="true" data-theme="dark"></div>
-      </form>
-      <p class="wait-msg" role="status" aria-live="polite"></p>
-      <p class="wait-note"><a href="how.html">How it works</a> · Only your email. Unsubscribe anytime. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
-    </div>
+    <p class="more" id="waitlist">New Lock it versions by email, if you like. <a href="signup.html">Sign up</a></p>
 
     <div class="contact">
       <p class="reach">For partners and press: <a href="mailto:hello@zecky.app">hello@zecky.app</a></p>
@@ -260,47 +241,6 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 </div>
 
 <script>
-(function(){
-  var started=Date.now();
-  var form=document.querySelector('.wait-form');
-  if(!form||!window.fetch)return;
-  var msg=document.querySelector('.wait-msg'),btn=form.querySelector('button'),field=form.querySelector('#wait-email');
-  var pick=document.getElementById('pick'),box=function(n){return pick.querySelector('[name='+n+']');};
-  var lockit=box('test_lockit'),flipit=box('test_flipit'),rockit=box('test_rockit'),lockitmac=box('test_lockitmac'),windows=box('notify_windows');
-  var want=function(k){var b={mac:lockitmac,iphone:lockit,rockit:rockit,flipit:flipit,windows:windows}[k];if(b){b.checked=true;b.closest('label').hidden=false;}};
-  // Links from the More page arrive as ?test=iphone (or rockit, flipit) and open the matching tick.
-  var q=/[?&]test=([a-z,]+)/.exec(location.search);if(q)q[1].split(',').forEach(want);
-  [].forEach.call(document.querySelectorAll('[data-test]'),function(a){a.addEventListener('click',function(){want(a.getAttribute('data-test'));setTimeout(function(){field.focus({preventScroll:true});},350);});});
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    msg.className='wait-msg';
-    var email=field.value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter a valid email address.';msg.classList.add('err');field.focus();return;}
-    if(Date.now()-started<3000){msg.textContent='One moment, please try again.';msg.classList.add('err');return;}
-    var cap=form.querySelector('[name="h-captcha-response"]');
-    if(!cap||!cap.value){msg.textContent='Please tick the “I am human” box first.';msg.classList.add('err');return;}
-    var wants=[];if(lockit.checked)wants.push('Lock it');if(lockitmac.checked)wants.push('Lock it Mac');if(flipit.checked)wants.push('Flip it');if(rockit.checked)wants.push('Rock it (Umbrel)');if(windows.checked)wants.push('Windows');
-    var data=new FormData(form);
-    btn.disabled=true;btn.textContent='Signing up…';
-    data.set('tester',wants.length?'yes':'no');
-    data.set('test_lockit',lockit.checked?'yes':'no');
-    data.set('test_lockitmac',lockitmac.checked?'yes':'no');
-    data.set('test_flipit',flipit.checked?'yes':'no');
-    data.set('test_rockit',rockit.checked?'yes':'no');
-    data.set('notify_windows',windows.checked?'yes':'no');
-    if(wants.length)data.set('subject','New Zecky signup (tester: '+wants.join(', ')+')');
-    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:data})
-      .then(function(r){return r.json();})
-      .then(function(d){
-        if(d&&d.success){form.style.display='none';pick.hidden=true;
-          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(flipit.checked)parts.push('your TestFlight invite for Flip it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');if(windows.checked)parts.push('news about Lock it for Windows');
-          msg.textContent=parts.length?'Thank you, you’re signed up. We’ll email you '+parts.join(' and ')+' soon.':'Thank you, you’re signed up. We’ll be in touch, quietly.';}
-        else{throw new Error((d&&d.message)||'');}
-      })
-      .catch(function(err){msg.textContent='Something went wrong'+(err&&err.message?' ('+err.message+')':'')+'. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Sign up';if(window.hcaptcha)try{hcaptcha.reset();}catch(_){}});
-  });
-})();
-
 // Touch screens have no hover: a tap reveals a tile, a tap elsewhere hides it again.
 (function(){
   if(!window.matchMedia||!matchMedia('(hover: none)').matches)return;
@@ -330,6 +270,5 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
   }
 })();
 </script>
-<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>

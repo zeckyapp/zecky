@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src https://hcaptcha.com https://*.hcaptcha.com; form-action https://api.web3forms.com; script-src 'self' 'sha256-vEmO3jVd403WsK8u7ctcnaAYVog5XHMT3IRL8rA03eg=' https://web3forms.com https://hcaptcha.com https://*.hcaptcha.com; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up · Zecky</title>
+<meta name="description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free and open source. Mac and Windows betas out now.">
+<meta name="theme-color" content="#14161C">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Zecky Lock it">
+<meta property="og:description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free and open source. Mac and Windows betas out now.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zecky.app/">
+<meta property="og:site_name" content="Zecky">
+<meta property="og:image" content="https://zecky.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zecky Lock it: a gold Z and the words Lock it on a dark background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zecky Lock it">
+<meta name="twitter:description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free and open source. Mac and Windows betas out now.">
+<meta name="twitter:image" content="https://zecky.app/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{--ink:#14161C;--gold:#D4A657;--gold-hi:#E6C07E;--paper:#ECE8DF;--muted:#9A9DA6;--faint:#8A8D96;--line:#262932;--field:#3A3D46}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.page{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:32px 24px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1120px;width:100%;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-family:Newsreader,Georgia,serif;font-size:22px;letter-spacing:.01em}
+.tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:48px;padding:88px 0 72px}
+.copy{display:flex;flex-direction:column;align-items:center;gap:20px}
+h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(48px,8.5vw,108px);line-height:.95;letter-spacing:-.02em}
+h1 span{color:var(--gold)}
+.lede{margin:0;max-width:36rem;font-size:17px;line-height:1.6;color:var(--muted)}
+.contact{display:flex;flex-direction:column;align-items:center;gap:10px}
+.when{margin:0;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:22px;color:var(--gold)}
+.reach{margin:0;font-size:14px;color:var(--faint)}
+.reach a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);padding-bottom:1px}
+.reach a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.reach a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+footer{max-width:1120px;width:100%;margin:0 auto;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px;color:var(--faint)}
+footer .vals{letter-spacing:.12em;text-transform:uppercase}
+
+.eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px}
+.btn-gold{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}
+.btn-gold:hover{background:var(--gold-hi)}
+.btn-gold:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.cta-note{font-size:13px;color:var(--faint)}
+.feat p.req{font-size:13px;color:var(--faint)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn-off{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;border:1px solid var(--line);color:var(--faint);font-size:16px;font-weight:600;cursor:default;user-select:none}
+.btn-off small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);opacity:.8}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:60rem;text-align:left}
+.feat article{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-radius:16px}
+.feat article.gomax{grid-column:1/-1;border-color:rgba(212,166,87,.32);background:rgba(212,166,87,.03)}
+.feat .k,.next .k{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.feat h2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:24px;line-height:1.2;color:var(--paper);text-wrap:balance}
+.feat article.gomax h2{font-size:clamp(26px,3.4vw,36px)}
+.feat p{margin:0;font-size:15px;line-height:1.6;color:var(--muted);max-width:60ch}
+.more{margin:0;font-size:14px;color:var(--faint)}
+.more a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);margin-left:6px}
+.more a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.more a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.next{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:40rem}
+.next p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+.next b{color:var(--paper);font-weight:500}
+@media (max-width:820px){.feat{grid-template-columns:1fr;max-width:30rem}}
+.trio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:56rem}
+.trio li{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:16px;text-align:left;cursor:default;transition:border-color .3s ease,background-color .3s ease;-webkit-tap-highlight-color:transparent}
+.trio li:focus{outline:none}
+.trio li:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.trio .name{font-family:Newsreader,Georgia,serif;font-size:24px;color:var(--gold)}
+.trio .face{display:grid;padding-top:6px;min-height:52px}
+.trio .what,.trio .reveal{grid-area:1/1;transition:opacity .35s ease,transform .35s ease}
+.trio .what{display:flex;flex-direction:column;gap:8px}
+.trio .what i{display:block;height:10px;border-radius:99px;background:var(--line)}
+.trio .what i:last-child{width:60%}
+.trio .reveal{display:flex;flex-direction:column;gap:4px;opacity:0;transform:translateY(6px)}
+.trio .prod{font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.2;color:var(--paper)}
+.trio .line{font-size:14px;line-height:1.45;color:var(--muted)}
+.trio li:hover,.trio li:focus-visible,.trio li.open{border-color:rgba(212,166,87,.45);background-color:rgba(212,166,87,.04)}
+.trio li:hover .what,.trio li:focus-visible .what,.trio li.open .what{opacity:0;transform:translateY(-6px)}
+.trio li:hover .reveal,.trio li:focus-visible .reveal,.trio li.open .reveal{opacity:1;transform:none}
+.trio .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.trio .badge{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,166,87,.35);background:rgba(212,166,87,.08);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.trio li.live{border-color:rgba(212,166,87,.45);background-color:rgba(212,166,87,.04)}
+.trio li.live .what{opacity:0;transform:translateY(-6px)}
+.trio li.live .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.trio li,.trio .what,.trio .reveal{transition:none}}
+@media (max-width:720px){.trio{grid-template-columns:1fr;max-width:26rem}}
+.wait{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:26rem}
+.wait-form{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.wait-form .captcha{flex-basis:100%;display:flex;justify-content:center;min-height:78px;margin-top:4px}
+.wait-form input[type=email]{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--field);background:transparent;color:var(--paper);font:inherit;font-size:16px}
+.wait-form input[type=email]::placeholder{color:var(--faint)}
+.wait-form input[type=email]:focus{outline:none;border-color:var(--gold)}
+.wait-form button{height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.wait-form button:hover{background:var(--gold-hi)}
+.wait-form button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.wait-form button:disabled{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wait-note{margin:0;font-size:13px;color:var(--faint)}
+.wait-msg{margin:0;font-size:15px;color:var(--paper)}
+.wait-msg:empty{display:none}
+.wait-msg.err{color:var(--gold-hi)}
+.tester{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--paper);cursor:pointer}
+.tester input{width:18px;height:18px;margin:0;accent-color:var(--gold)}
+.tester input:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.wait-note a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5)}
+.wait-note a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.pick{display:flex;flex-direction:column;gap:8px;width:100%;margin:0;padding:0 4px;border:0;text-align:left}
+.pick[hidden]{display:none}
+.pick label[hidden]{display:none}
+html{scroll-behavior:smooth}
+#waitlist{scroll-margin-top:24px}
+.pick legend{padding:0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pick label{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--paper);cursor:pointer;line-height:1.4}
+.pick label small{display:block;color:var(--faint);font-size:13px}
+.pick input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--gold)}
+.pick input:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.pick .later{font-size:13px;color:var(--faint);margin:2px 0 0}
+@media (max-width:420px){.wait-form{flex-direction:column}.wait-form input[type=email]{flex:none;width:100%}.wait-form button{width:100%}.wait-form .captcha{flex-basis:auto;width:100%}}
+.support{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:26rem;padding-top:32px;border-top:1px solid var(--line)}
+.support h2{margin:0 0 2px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:20px;color:var(--paper)}
+.support p{margin:0;font-size:13px;line-height:1.6;color:var(--faint)}
+.support details{display:block;text-align:center;margin-top:6px}
+.support summary{display:inline-block;list-style:none;cursor:pointer;font-size:13px;color:var(--gold);border-bottom:1px solid rgba(212,166,87,.4)}
+.support summary::-webkit-details-marker{display:none}
+.support summary:hover{color:var(--gold-hi)}
+.support summary:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.support details[open] summary{margin-bottom:8px}
+.support .give{display:flex;flex-direction:column;align-items:center;gap:10px}
+.support .qr{width:168px;height:168px;margin:4px 0 0;border-radius:14px;overflow:hidden;background:var(--paper)}
+.support .qr svg{display:block}
+.support .addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--paper);letter-spacing:.02em}
+.support .copy-addr{height:34px;padding:0 16px;border:1px solid rgba(212,166,87,.5);border-radius:999px;background:transparent;color:var(--gold);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.support .copy-addr:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+.support .copy-addr:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.support .addr-note{font-size:12px;color:var(--faint)}
+.depth{position:fixed;inset:0;z-index:0;pointer-events:none;background:url("lockit-windows.webp") center 46%/min(620px,82vw) auto no-repeat;opacity:.11;filter:blur(1.2px) saturate(.8);-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%)}
+@media (prefers-reduced-transparency:reduce){.depth{display:none}}
+.btn-line{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;border:1px solid rgba(212,166,87,.5);color:var(--paper);font-size:16px;font-weight:600;text-decoration:none}
+.btn-line:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+.btn-line:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+footer a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5)}
+footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
+.split{display:flex;flex-direction:column;gap:12px;width:100%;max-width:60rem;text-align:left}
+.split h2.k{margin:0;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.split-tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.split table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.split th,.split td{text-align:left;padding:12px 14px 12px 0;vertical-align:top}
+.split thead th{color:var(--faint);font-weight:400;font-size:12px}
+.split tbody td{border-top:1px solid var(--line);color:var(--muted)}
+.split tbody td:first-child{color:var(--paper);font-weight:500}
+.split td.y{color:var(--gold)}
+.split-note{margin:0;font-size:13px;color:var(--faint)}
+@media (max-width:560px){.split table{font-size:13px}.split th,.split td{padding-right:10px}}
+</style>
+</head>
+<body>
+<div class="depth" aria-hidden="true"></div>
+<div class="page">
+  <header class="bar">
+    <div class="brand">
+      <svg width="22" height="28" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>
+      Zecky
+    </div>
+    <span class="tag">Lock it · beta</span>
+  </header>
+
+  <main>
+    <div class="copy">
+      <p class="eyebrow">Zecky · Zcash wallet</p>
+      <h1>Sign up<span>.</span></h1>
+      <p class="lede">New Lock it for Windows versions by email. Nothing else, and you can leave anytime.</p>
+    </div>
+
+    <div class="wait" id="waitlist">
+      <fieldset class="pick" id="pick">
+        <label hidden><input type="checkbox" name="test_lockitmac" value="yes" form="wait-form"><span>Test Lock it on my Mac <small>We email you the TestFlight invite.</small></span></label>
+        <label hidden><input type="checkbox" name="test_lockit" value="yes" form="wait-form"><span>Test Lock it on my iPhone</span></label>
+        <label hidden><input type="checkbox" name="test_rockit" value="yes" form="wait-form"><span>Test Rock it on my Umbrel</span></label>
+        <label hidden><input type="checkbox" name="test_flipit" value="yes" form="wait-form"><span>Test Flip it on my iPhone</span></label>
+        <label><input type="checkbox" name="notify_windows" value="yes" form="wait-form"><span>Tell me about new Lock it for Windows versions</span></label>
+      </fieldset>
+      <form class="wait-form" id="wait-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="21876fe5-aaf6-492a-b74e-4919b3548aa0">
+        <input type="hidden" name="subject" value="New Zecky signup">
+        <input type="hidden" name="from_name" value="Zecky signup">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="wait-email" class="hp">Email address</label>
+        <input id="wait-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button type="submit">Sign up</button>
+        <div class="captcha h-captcha" data-captcha="true" data-theme="dark"></div>
+      </form>
+      <p class="wait-msg" role="status" aria-live="polite"></p>
+      <p class="wait-note"><a href="./">Back to Zecky</a> · Only your email. Unsubscribe anytime. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    </div>
+
+  </main>
+
+  <footer>
+    <span class="vals">Savings · Safety · Dignity · Quiet</span>
+    <span><a href="official.html">Official links</a> · <a href="more.html">About Zecky</a> · <a href="live.html">Live</a> · <a href="./#support">Support Zecky</a> · © 2026 Zecky</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var started=Date.now();
+  var form=document.querySelector('.wait-form');
+  if(!form||!window.fetch)return;
+  var msg=document.querySelector('.wait-msg'),btn=form.querySelector('button'),field=form.querySelector('#wait-email');
+  var pick=document.getElementById('pick'),box=function(n){return pick.querySelector('[name='+n+']');};
+  var lockit=box('test_lockit'),flipit=box('test_flipit'),rockit=box('test_rockit'),lockitmac=box('test_lockitmac'),windows=box('notify_windows');
+  var want=function(k){var b={mac:lockitmac,iphone:lockit,rockit:rockit,flipit:flipit,windows:windows}[k];if(b){b.checked=true;b.closest('label').hidden=false;}};
+  // Links from the More page arrive as ?test=iphone (or rockit, flipit) and open the matching tick.
+  var q=/[?&]test=([a-z,]+)/.exec(location.search);if(q)q[1].split(',').forEach(want);
+  [].forEach.call(document.querySelectorAll('[data-test]'),function(a){a.addEventListener('click',function(){want(a.getAttribute('data-test'));setTimeout(function(){field.focus({preventScroll:true});},350);});});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    msg.className='wait-msg';
+    var email=field.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter a valid email address.';msg.classList.add('err');field.focus();return;}
+    if(Date.now()-started<3000){msg.textContent='One moment, please try again.';msg.classList.add('err');return;}
+    var cap=form.querySelector('[name="h-captcha-response"]');
+    if(!cap||!cap.value){msg.textContent='Please tick the “I am human” box first.';msg.classList.add('err');return;}
+    var wants=[];if(lockit.checked)wants.push('Lock it');if(lockitmac.checked)wants.push('Lock it Mac');if(flipit.checked)wants.push('Flip it');if(rockit.checked)wants.push('Rock it (Umbrel)');if(windows.checked)wants.push('Windows');
+    var data=new FormData(form);
+    btn.disabled=true;btn.textContent='Signing up…';
+    data.set('tester',wants.length?'yes':'no');
+    data.set('test_lockit',lockit.checked?'yes':'no');
+    data.set('test_lockitmac',lockitmac.checked?'yes':'no');
+    data.set('test_flipit',flipit.checked?'yes':'no');
+    data.set('test_rockit',rockit.checked?'yes':'no');
+    data.set('notify_windows',windows.checked?'yes':'no');
+    if(wants.length)data.set('subject','New Zecky signup (tester: '+wants.join(', ')+')');
+    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:data})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d&&d.success){form.style.display='none';pick.hidden=true;
+          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(flipit.checked)parts.push('your TestFlight invite for Flip it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');if(windows.checked)parts.push('news about Lock it for Windows');
+          msg.textContent=parts.length?'Thank you, you’re signed up. We’ll email you '+parts.join(' and ')+' soon.':'Thank you, you’re signed up. We’ll be in touch, quietly.';}
+        else{throw new Error((d&&d.message)||'');}
+      })
+      .catch(function(err){msg.textContent='Something went wrong'+(err&&err.message?' ('+err.message+')':'')+'. Please try again, or mail hello@zecky.app.';msg.classList.add('err');btn.disabled=false;btn.textContent='Sign up';if(window.hcaptcha)try{hcaptcha.reset();}catch(_){}});
+  });
+})();
+
+</script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+</body>
+</html>
