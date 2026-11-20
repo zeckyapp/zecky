@@ -20,7 +20,8 @@ body {
   gap: 10px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 10px;
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
   box-sizing: border-box;
   overflow: hidden;
   -webkit-user-select: none; user-select: none;

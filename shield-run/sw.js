@@ -1,5 +1,5 @@
 // Keeps the game playable offline. Bump VERSION after changing any file.
-const VERSION = 'shield-run-1';
+const VERSION = 'shield-run-2';
 const FILES = ['./', 'index.html', 'style.css', 'game.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
