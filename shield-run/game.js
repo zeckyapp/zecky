@@ -1,6 +1,8 @@
 (() => {
   const W = 360; let H = 640;
-  const GROUND = 64;
+  // Stream mode (live.html): live Zcash price behind the game and a Zecky line under the blocks.
+  const LIVE = document.documentElement.hasAttribute('data-live');
+  const GROUND = LIVE ? 94 : 64;
   const stage = document.getElementById('stage');
   const cv = document.getElementById('c');
   const ctx = cv.getContext('2d');
@@ -48,6 +50,32 @@
     readyBar.hidden = false; overBar.hidden = true; hint.hidden = true;
   }
   reset();
+
+  // Live price: only in stream mode. No number is shown unless a fresh one arrived.
+  let price = 0, priceAt = 0;
+  const PRICE_SOURCES = [
+    ['https://api.coinbase.com/v2/prices/ZEC-USD/spot', j => +j.data.amount],
+    ['https://api.coingecko.com/api/v3/simple/price?ids=zcash&vs_currencies=usd', j => +j.zcash.usd]
+  ];
+  async function getPrice() {
+    for (const [url, pick] of PRICE_SOURCES) {
+      try {
+        const r = await fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+        if (!r.ok) continue;
+        const v = pick(await r.json());
+        if (v > 0 && isFinite(v)) { price = v; priceAt = performance.now(); return; }
+      } catch (e) {}
+    }
+  }
+  if (LIVE) { getPrice(); setInterval(getPrice, 60000); }
+  const PROMO = [
+    'zecky.app',
+    'Zecky Lock it · a quiet, private Zcash wallet',
+    'Your own Zcash node, optional · Go Max',
+    'Free and open source',
+    'Mac and Windows betas out now · zecky.app',
+    'Your keys. Your node. Your Zcash.'
+  ];
 
   const GRAV = 1500, FLAP = -430;
   function pop(text, x, y, color, size) { pops.push({ text, x, y, color: color || C.goldHi, size: size || 16, life: 1 }); }
@@ -236,6 +264,14 @@
       ctx.beginPath(); ctx.arc(x, y, i % 3 === 0 ? 1.3 : 0.8, 0, Math.PI * 2); ctx.fill();
     }
     drawPlanet(zone.planet, Math.min(1, zoneT * 1.5) * 0.9);
+    if (LIVE && price && performance.now() - priceAt < 300000) {
+      const y = H * 0.56;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.font = '600 68px ' + DISPLAY; ctx.fillStyle = 'rgba(241,215,154,0.2)';
+      ctx.fillText('$' + price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), W / 2, y);
+      ctx.font = '600 11px ' + UI; ctx.fillStyle = 'rgba(214,176,98,0.42)';
+      ctx.fillText('ZCASH · LIVE PRICE IN USD', W / 2, y + 22);
+    }
   }
 
   function drawChain() {
@@ -249,6 +285,14 @@
       ctx.strokeStyle = '#2f2b24'; ctx.lineWidth = 1; roundRect(x, y + 14, bw - 16, 30, 6); ctx.stroke();
       ctx.fillStyle = C.muted; ctx.fillText((START_BLOCK + n).toLocaleString('en-US'), x + (bw - 16) / 2, y + 29);
       ctx.strokeStyle = '#3a342a'; ctx.beginPath(); ctx.moveTo(x + bw - 16, y + 29); ctx.lineTo(x + bw - 8, y + 29); ctx.stroke();
+    }
+    if (LIVE) {
+      const clock = performance.now() / 1000, slot = 4.5, k = clock % slot;
+      const a = reduce ? 1 : Math.min(1, k * 2.5, (slot - k) * 2.5);
+      ctx.globalAlpha = Math.max(0, a);
+      ctx.font = '600 13px ' + UI; ctx.fillStyle = C.goldHi; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(PROMO[Math.floor(clock / slot) % PROMO.length], W / 2, y + 70);
+      ctx.globalAlpha = 1;
     }
   }
 

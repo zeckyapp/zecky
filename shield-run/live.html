@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-live>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.coinbase.com https://api.coingecko.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Zecky Shield Run · Live</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A tiny game by Zecky: slip past the watchers, catch shields, stack zats.">
+<meta name="theme-color" content="#0d0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shield Run">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" tabindex="0" role="application" aria-label="Zecky Shield Run. Press space or tap to fly.">
+  <canvas id="c"></canvas>
+  <div class="bar" id="readyBar">
+    <button class="btn ghost" id="installBtn" type="button" hidden>Add to home screen</button>
+  </div>
+  <div class="bar" id="overBar" hidden>
+    <button class="btn" id="againBtn" type="button">Play again</button>
+    <button class="btn ghost" id="copyBtn" type="button">Copy my score</button>
+  </div>
+  <p class="hint" id="hint" hidden></p>
+</div>
+<p class="caption">A tiny game by <b>Zecky</b> · free and open-source Zcash wallets</p>
+<script src="game.js"></script>
+</body>
+</html>
