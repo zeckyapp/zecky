@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-5lhDJpL12/5Zyr9XIWyg8sqQmgNn7KkvvL3ofu3ZPAs='; connect-src 'self' https://api.coingecko.com https://api.coinbase.com https://api.blockchair.com wss://ws.kraken.com; media-src 'self' https://ice2.somafm.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-kG2FUHt2YEPFVXDDx+nvS2cCdIhOnCShSsbEofdIYrY='; connect-src 'self' https://api.coingecko.com https://api.coinbase.com https://api.blockchair.com wss://ws.kraken.com; media-src 'self' https://ice2.somafm.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Live</title>
 <meta name="description" content="Zcash mainnet, live: every new block about every 25 seconds since NU7, the shielded supply and the latest network news, with Zecky Radio.">
@@ -250,7 +250,7 @@ body.stream .hide-stream{display:none!important}
   var PRICE_EVERY = 30, BLOCK_EVERY = 15, BLOCK_SLOW = 60, BLOCK_TARGET = 25;
   var PRICE_URL = "https://api.coingecko.com/api/v3/simple/price?ids=zcash&vs_currencies=usd&include_24hr_change=true&include_market_cap=true&include_24hr_vol=true";
   var PRICE_FALLBACK = "https://api.coinbase.com/v2/prices/ZEC-USD/spot";
-  var BLOCK_URL = "https://api.blockchair.com/zcash/stats";
+  var BLOCK_URL = "https://api.blockchair.com/zcash/blocks?limit=2";
   var CARD_EVERY = 40, CARD_SHOW = 14;                  // seconds
   var q = new URLSearchParams(location.search);
   var INTER_MIN = parseFloat(q.get("intermission") || "12");   // minutes between promo breaks, 0 = off
@@ -430,16 +430,19 @@ body.stream .hide-stream{display:none!important}
     if (document.hidden){ scheduleBlock(BLOCK_EVERY); return; }
     getJSON(BLOCK_URL).then(function(j){
       scheduleBlock(BLOCK_EVERY);
-      var d = j && j.data; if (!d || typeof d.best_block_height!=="number") return;
-      var h = d.best_block_height, t = d.best_block_time ? Date.parse(String(d.best_block_time).replace(" ","T")+"Z") : NaN;
+      var d = j && j.data; if (!d || !d[0] || typeof d[0].id!=="number") return;
+      var utc = function(x){ return x && x.time ? Date.parse(String(x.time).replace(" ","T")+"Z") : NaN; };
+      var h = d[0].id, t = utc(d[0]), tPrev = utc(d[1]);
       var first = height===null, changed = height!==null && h>height;
       height = h;
       if (isFinite(t)) blockTime = t; else if (changed || !blockTime) blockTime = Date.now();
       if (firstHeight===null){ firstHeight = h; firstBlockTime = blockTime; }
       var b = $("block"); b.textContent = whole.format(h);
-      // Blockchair refreshes about once a minute, so a running "seconds ago" counter would look wrong.
-      // Show the time the block was mined instead (UTC, so it reads the same for every viewer).
-      if (isFinite(t)) $("ago").textContent = "mined "+new Date(t).toISOString().slice(11,19)+" UTC";
+      // Time between the two newest blocks, from their own timestamps. Blockchair refreshes about once
+      // a minute, so a running "seconds ago" counter would look wrong. Miners set the timestamps, so an
+      // odd gap (zero, negative or very long) is not shown.
+      var gap = Math.round((t-tPrev)/1000);
+      $("ago").textContent = isFinite(gap) && gap>0 && gap<1800 ? fmtAge(gap)+" after the block before" : "a new block about every 25 s";
       if (changed){ b.classList.remove("flip"); void b.offsetWidth; b.classList.add("flip"); }
       $("s-blocks").textContent = whole.format(h-firstHeight);
       // Average time between the blocks seen on this stream (needs a few blocks to mean anything).
