@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-zeKocrkSDZVqyPONkS2eutZMd4Nl0CsACKvs2BZ7iLI='; connect-src 'self' https://api.coingecko.com https://api.coinbase.com https://api.blockchair.com wss://ws.kraken.com; media-src 'self' https://ice2.somafm.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-5lhDJpL12/5Zyr9XIWyg8sqQmgNn7KkvvL3ofu3ZPAs='; connect-src 'self' https://api.coingecko.com https://api.coinbase.com https://api.blockchair.com wss://ws.kraken.com; media-src 'self' https://ice2.somafm.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Live</title>
 <meta name="description" content="Zcash mainnet, live: every new block about every 25 seconds since NU7, the shielded supply and the latest network news, with Zecky Radio.">
@@ -235,7 +235,7 @@ body.stream .hide-stream{display:none!important}
   </div>
 
   <div class="bottom">
-    <div class="foot">Blocks from Blockchair · Price from Kraken and CoinGecko</div>
+    <div class="foot">Blocks from Blockchair, updated about once a minute · Price from Kraken and CoinGecko</div>
     <div class="card" id="card" aria-live="polite"><span class="k" id="card-k"></span><span class="col"><span class="t" id="card-t"></span><span class="s" id="card-s"></span></span></div>
     <div class="foot r"><button class="btn hide-stream" type="button" id="fs">Full screen</button> <a href="./">zecky.app</a></div>
   </div>
@@ -366,7 +366,6 @@ body.stream .hide-stream{display:none!important}
   function frame(now){
     var on = Math.floor((Date.now()-startedAt)/1000);
     $("s-time").textContent = Math.floor(on/3600) ? Math.floor(on/3600)+":"+pad(Math.floor(on/60)%60)+":"+pad(on%60) : Math.floor(on/60)+":"+pad(on%60);
-    if (blockTime) $("ago").textContent = "new block "+fmtAge((Date.now()-blockTime)/1000)+" ago";
     drawEq(now);
     requestAnimationFrame(frame);
   }
@@ -438,6 +437,9 @@ body.stream .hide-stream{display:none!important}
       if (isFinite(t)) blockTime = t; else if (changed || !blockTime) blockTime = Date.now();
       if (firstHeight===null){ firstHeight = h; firstBlockTime = blockTime; }
       var b = $("block"); b.textContent = whole.format(h);
+      // Blockchair refreshes about once a minute, so a running "seconds ago" counter would look wrong.
+      // Show the time the block was mined instead (UTC, so it reads the same for every viewer).
+      if (isFinite(t)) $("ago").textContent = "mined "+new Date(t).toISOString().slice(11,19)+" UTC";
       if (changed){ b.classList.remove("flip"); void b.offsetWidth; b.classList.add("flip"); }
       $("s-blocks").textContent = whole.format(h-firstHeight);
       // Average time between the blocks seen on this stream (needs a few blocks to mean anything).
