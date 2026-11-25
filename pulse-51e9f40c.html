@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-l+1GC8qvx+cDTQc83JJnMq2rQx/lBr0tp2xfzc/TtGQ='; connect-src 'self' https://api.github.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-w6vadEc4SfIWbW02s25rM5caXJ5iMKkHnEzxKCcuIvc='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -65,6 +65,13 @@ details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset
 .issues a:hover{color:var(--gold)}
 .issues small{font-size:12px;color:var(--faint)}
 .empty{font-size:14px;color:var(--faint);margin:0}
+.newb{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.08em;vertical-align:middle}
+.net{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.net .tile b{font-size:24px}
+.alert{border:1px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--gold);margin:0}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--paper);text-decoration:none}
+.links a:hover{border-color:var(--gold);color:var(--gold)}
 </style>
 </head>
 <body>
@@ -84,6 +91,12 @@ details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset
     </details>
   </section>
 
+  <section aria-labelledby="h-net" style="display:flex;flex-direction:column;gap:12px">
+    <p class="k" id="h-net">Zcash network · Zakura and Zaino</p>
+    <p class="alert" id="net-alert" hidden></p>
+    <div class="net" id="net"></div>
+  </section>
+
   <section aria-labelledby="h-repo" style="display:flex;flex-direction:column;gap:12px">
     <p class="k" id="h-repo">Open code on GitHub</p>
     <div class="grid" id="repos"></div>
@@ -99,6 +112,23 @@ details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset
     <ul class="issues" id="watch"><li><small>Loading…</small></li></ul>
   </section>
 
+  <section aria-labelledby="h-rep" style="display:flex;flex-direction:column;gap:12px">
+    <p class="k" id="h-rep">Replies from others · last 7 days</p>
+    <ul class="issues" id="replies"><li><small>Loading…</small></li></ul>
+  </section>
+
+  <section aria-labelledby="h-soc" style="display:flex;flex-direction:column;gap:12px">
+    <p class="k" id="h-soc">Forum and mentions</p>
+    <div class="links">
+      <a href="https://forum.zcashcommunity.com/latest" target="_blank" rel="noopener">Forum · latest</a>
+      <a href="https://forum.zcashcommunity.com/search?q=zecky%20order%3Alatest" target="_blank" rel="noopener">Forum · “Zecky”</a>
+      <a href="https://forum.zcashcommunity.com/u/zecky-app/notifications" target="_blank" rel="noopener">Forum · my notifications</a>
+      <a href="https://x.com/search?q=zecky&amp;f=live" target="_blank" rel="noopener">X · “Zecky”</a>
+      <a href="https://zechub.substack.com/" target="_blank" rel="noopener">ZecHub digest</a>
+    </div>
+    <p class="note">The forum and X can't be read from this page, so these open them directly.</p>
+  </section>
+
   <section aria-labelledby="h-sig" style="display:flex;flex-direction:column;gap:12px">
     <p class="k" id="h-sig">Sign-ups on zecky.app</p>
     <div class="sig"><label for="signups">From your latest list</label><input id="signups" inputmode="numeric" placeholder="0"><span id="sigdelta"></span></div>
@@ -109,7 +139,9 @@ details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset
 (function(){
   var REL='https://api.github.com/repos/zecky-app/zecky-lock-it-windows/releases?per_page=50';
   var REPOS=[['Windows','zecky-app/zecky-lock-it-windows'],['Mac','zecky-app/zecky-lock-it-mac'],['iPhone','zecky-app/zecky-lock-it'],['Engine','zecky-app/zecky-engine'],['Rock it','zeckyapp/rock-it']];
-  var WATCH=['Zakura #2516','zakura-core/zakura/issues/2516'];
+  var WATCH=[['ZecHub wallets page #2828','ZecHub/zechub/pulls/2828'],['ZecHub logo #1263','ZecHub/zechub-wiki/pulls/1263'],['Trezor shielded Zcash #2472','trezor/trezor-firmware/pulls/2472'],['Zakura #2516','zakura-core/zakura/issues/2516']];
+  var KNOWN_EOS=3643309, ZAINO_NU7='aaf8122', SHIPPED_ZAKURA='v1.8.9';
+  var prevVisit=get('pulse-last-visit')||0; put('pulse-last-visit',Date.now());
   var $=function(id){return document.getElementById(id)};
   function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -173,10 +205,49 @@ details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset
         i.textContent=list.length?list.length+' open':'none open';i.className=list.length?'has':'';
         list.forEach(function(x){x._repo=p[0];found.push(x)});doneRepo()}).catch(function(){doneRepo()});
     });
-    var w=$('watch');
-    gh('https://api.github.com/repos/'+WATCH[1],force).catch(function(){return null}).then(function(j){w.textContent='';
-      if(!j){li(w,WATCH[0],'https://github.com/'+WATCH[1].replace('/issues/','/issues/'),'Could not load');return}
-      li(w,WATCH[0]+': '+j.title,j.html_url,(j.state==='open'?'Open':'Closed')+' · '+j.comments+' comment'+(j.comments===1?'':'s')+' · updated '+ago(j.updated_at))}).catch(function(){});
+    function liNew(list,title,href,meta,updated){li(list,title,href,meta);if(prevVisit&&new Date(updated).getTime()>prevVisit){var n=document.createElement('span');n.className='newb';n.textContent='NEW';list.lastChild.firstChild.appendChild(n)}}
+    var w=$('watch');w.textContent='';
+    WATCH.forEach(function(x){
+      var api='https://api.github.com/repos/'+x[1].replace('/pulls/','/issues/');
+      gh(api,force).catch(function(){return null}).then(function(j){
+        if(!j){li(w,x[0],'https://github.com/'+x[1].replace('/pulls/','/pull/'),'Could not load');return}
+        var st=j.state==='open'?'Open':(j.pull_request&&j.pull_request.merged_at?'Merged':'Closed');
+        liNew(w,x[0]+': '+j.title,j.html_url,st+' · '+j.comments+' comment'+(j.comments===1?'':'s')+' · updated '+ago(j.updated_at),j.updated_at)}).catch(function(){});
+    });
+    // Replies from others on Zecky's repos in the last 7 days.
+    var rp=$('replies'),since=new Date(Date.now()-7*864e5).toISOString().slice(0,10)+'T00:00:00Z',got=[],left=REPOS.length;
+    REPOS.forEach(function(p){
+      gh('https://api.github.com/repos/'+p[1]+'/issues/comments?since='+since+'&per_page=50',force).catch(function(){return []}).then(function(list){
+        (list||[]).forEach(function(c){if(!/zecky-app|\[bot\]$/.test(c.user.login)){c._repo=p[0];got.push(c)}});
+        if(--left)return;rp.textContent='';got.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
+        if(!got.length){var e=document.createElement('p');e.className='empty';e.textContent='No replies from others this week.';rp.appendChild(e);return}
+        got.slice(0,10).forEach(function(c){liNew(rp,c.user.login+': '+c.body.replace(/\s+/g,' ').slice(0,140),c.html_url,c._repo+' · '+ago(c.created_at),c.created_at)});
+      });
+    });
+    // Zakura: releases and the Mainnet stop height. Zaino: newest tag and the NU7 branch.
+    var net=$('net');net.textContent='';
+    function tile(val,label,sub,warn){var t=document.createElement('div');t.className='tile';var b=document.createElement('b');b.textContent=val;var sp=document.createElement('span');sp.textContent=label;var i=document.createElement('i');i.textContent=sub||'';if(warn)i.className='has';t.appendChild(b);t.appendChild(sp);t.appendChild(i);net.appendChild(t);return t}
+    var EOS_FILE='crates/zakurad/src/components/sync/end_of_support.rs';
+    function eosOf(ref){return fetch('https://raw.githubusercontent.com/zakura-core/zakura/'+ref+'/'+EOS_FILE).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/MAINNET_EOS_HEIGHT: Height = Height\(([0-9_]+)\)/);return m?parseInt(m[1].replace(/_/g,''),10):null}).catch(function(){return null})}
+    Promise.all([
+      gh('https://api.github.com/repos/zakura-core/zakura/releases?per_page=10',force).catch(function(){return []}),
+      eosOf('main'),
+      fetch('https://api.blockchair.com/zcash/stats').then(function(r){return r.json()}).then(function(j){return j.data.best_block_height}).catch(function(){return null})
+    ]).then(function(r){
+      var rels=r[0]||[],stable=rels.filter(function(x){return !x.prerelease&&!x.draft})[0],pre=rels.filter(function(x){return x.prerelease})[0];
+      var height=r[2];
+      function when(stop){if(!height||!stop)return '';var d=new Date(Date.now()+(stop-height)*25000);return 'about '+d.toLocaleDateString([], {day:'numeric',month:'short'})}
+      tile(stable?stable.tag_name:'—','Zakura stable',stable?'released '+ago(stable.published_at):'');
+      if(pre&&(!stable||new Date(pre.published_at)>new Date(stable.published_at)))tile(pre.tag_name,'Zakura test release','released '+ago(pre.published_at));
+      var stop=r[1];tile(stop?stop.toLocaleString('en-US'):'—','Stop height on main',when(stop),stop&&stop!==KNOWN_EOS);
+      if(stable){eosOf(stable.tag_name).then(function(se){
+        var a=$('net-alert');
+        if(stable.tag_name!==SHIPPED_ZAKURA){a.hidden=false;a.textContent='New stable Zakura '+stable.tag_name+(se?' (stops at '+se.toLocaleString('en-US')+(when(se)?', '+when(se):'')+')':'')+'. Ship it in Mac, Windows and Rock it today.'}
+        else if(se&&height&&(se-height)*25<14*86400){a.hidden=false;a.textContent='Zakura '+stable.tag_name+' stops '+when(se)+'. No newer stable release yet.'}
+      })}
+    });
+    gh('https://api.github.com/repos/zingolabs/zaino/tags?per_page=1',force).catch(function(){return []}).then(function(t){tile(t[0]?t[0].name:'—','Zaino newest tag','')});
+    gh('https://api.github.com/repos/zingolabs/zaino/branches/feat/nu7',force).catch(function(){return null}).then(function(b){if(!b)return;var sha=b.commit.sha.slice(0,7);tile(sha,'Zaino NU7 branch',sha===ZAINO_NU7?'unchanged':'moved · '+ago(b.commit.commit.committer.date),sha!==ZAINO_NU7)});
   }
   var sig=$('signups');var saved=get('pulse-signups');if(saved!==null)sig.value=saved;
   function sigShow(){var n=parseInt(sig.value,10);if(isNaN(n)){$('sigdelta').textContent='';return}put('pulse-signups',n);showDelta($('sigdelta'),delta('pulse-sig',n))}
