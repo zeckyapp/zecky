@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-w6vadEc4SfIWbW02s25rM5caXJ5iMKkHnEzxKCcuIvc='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-PNe+12Ompp9n6E4RrsuFvhbRhimXZGra75P0/7NqY3U='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -17,134 +17,185 @@
 <style>
 @font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{--ink:#14161C;--card:#1A1C23;--gold:#D4A657;--paper:#ECE8DF;--muted:#9A9DA6;--faint:#8A8D96;--line:#262932;--up:#8FBF8F;color-scheme:dark}
+/* Layout: one column of brass-edged plates on ink, like the Lock it app. The network clock leads, because a Zakura stop is the only thing that can break the wallets. */
+:root{--ink:#14161C;--card:#1A1C23;--card2:#1F222A;--gold:#D4A657;--gold-soft:rgba(212,166,87,.32);--paper:#ECE8DF;--muted:#9A9DA6;--faint:#8A8D96;--line:#262932;--ok:#8FBF8F;--warn:#E0A84F;--hot:#E07B5F;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--ink);color:var(--paper)}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
-  padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(36px,9vw,56px);letter-spacing:-.01em}
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background-image:radial-gradient(ellipse 900px 520px at 50% -120px,rgba(212,166,87,.10),transparent 70%);background-repeat:no-repeat}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:4px 2px 6px}
+h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(34px,8vw,52px);letter-spacing:-.01em;line-height:1}
 h1 span{color:var(--gold)}
-.when{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--faint)}
+.status{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(143,191,143,.14);flex:none}
+.dot.warn{background:var(--warn);box-shadow:0 0 0 4px rgba(224,168,79,.16)}
+.dot.hot{background:var(--hot);box-shadow:0 0 0 4px rgba(224,123,95,.16)}
+.when{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--faint)}
 button{font:inherit;cursor:pointer}
-.refresh{height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(212,166,87,.5);background:transparent;color:var(--gold);font-size:15px}
-.refresh:focus-visible,.sig input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.hero{border:1px solid rgba(212,166,87,.32);border-radius:18px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:16px}
+.refresh{height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(212,166,87,.5);background:transparent;color:var(--gold);font-size:14px}
+.refresh:focus-visible,.sig input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.plate{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.plate.brass{border-color:var(--gold-soft);background:linear-gradient(180deg,var(--card2),var(--card))}
 .k{margin:0;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.num{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(64px,18vw,104px);line-height:.9;font-variant-numeric:tabular-nums}
-.delta{font-size:15px;color:var(--up)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:620px){.row2{grid-template-columns:1fr}}
+.clock{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+@media (max-width:520px){.clock{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{display:block;width:200px;height:200px}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ring .days{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:64px;line-height:.9;font-variant-numeric:tabular-nums}
+.ring .unit{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.clock h2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:22px;line-height:1.25}
+.clock p{margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.alert{margin:12px 0 0;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;background:rgba(212,166,87,.10);color:var(--gold)}
+.alert.go{background:rgba(143,191,143,.12);color:var(--ok)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.chip{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.chip b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:21px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip span{font-size:12px;color:var(--faint)}
+.chip i{font-style:normal;font-size:12px;color:var(--ok)}
+.chip i.has{color:var(--warn)}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(56px,15vw,84px);line-height:.9;font-variant-numeric:tabular-nums}
+.delta{font-size:14px;color:var(--ok)}
 .delta.flat{color:var(--faint)}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-th{text-align:left;font-weight:400;color:var(--faint);padding:0 0 8px;font-size:12px}
-td{padding:10px 0;border-top:1px solid var(--line);color:var(--muted)}
-td:first-child{color:var(--paper);word-break:break-all;padding-right:10px}
-th:last-child,td:last-child{text-align:right;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.tile{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.tile b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
-.tile span{font-size:12px;color:var(--faint)}
-
-.tw{overflow-x:auto}
+.spark{width:100%;height:64px;display:block}
+.spark-note{display:flex;justify-content:space-between;font-size:11px;color:var(--faint)}
+.split{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--line)}
+.split .a{background:var(--gold)}
+.split .b{background:rgba(212,166,87,.35)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+details.older summary{cursor:pointer;font-size:12px;color:var(--gold);list-style:none}
+details.older summary::-webkit-details-marker{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:8px}
+td{padding:8px 0;border-top:1px solid var(--line);color:var(--muted)}
+td:last-child{text-align:right;color:var(--paper)}
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.repo{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;min-width:0}
+.repo:hover{border-color:var(--gold-soft)}
+.repo .name{font-size:13px;font-weight:600}
+.repo .stats{display:flex;gap:4px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.repo .stats b{color:var(--paper);font-weight:600}
+.repo .age{font-size:11px;color:var(--faint)}
+.repo .bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.repo .bar span{display:block;height:100%;width:0;background:var(--gold)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.item{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:none;padding-top:0}
+.pill{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 8px;margin-top:2px;white-space:nowrap}
+.pill.open{color:var(--warn);background:rgba(224,168,79,.12)}
+.pill.merged{color:var(--ok);background:rgba(143,191,143,.14)}
+.pill.closed{color:var(--faint);background:rgba(138,141,150,.14)}
+.pill.reply{color:var(--paper);background:rgba(236,232,223,.08)}
+.item a{color:var(--paper);text-decoration:none;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.item a:hover{color:var(--gold)}
+.item small{display:block;font-size:12px;color:var(--faint);margin-top:3px}
+.newb{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.08em;vertical-align:1px}
+.empty{font-size:14px;color:var(--faint);margin:0}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13px;color:var(--paper);text-decoration:none}
+.links a:hover{border-color:var(--gold);color:var(--gold)}
 .sig{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.sig input{width:120px;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
+.sig input{width:110px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
 .note{margin:0;font-size:12px;color:var(--faint);line-height:1.6}
 .err{color:var(--gold)}
-.sub{margin:-6px 0 0;font-size:14px;color:var(--muted)}
-details.older{border-top:1px solid var(--line);padding-top:10px}
-details.older summary{cursor:pointer;font-size:13px;color:var(--gold);list-style:none}
-details.older summary::-webkit-details-marker{display:none}
-details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.tile em{font-style:normal;font-size:12px;color:var(--faint)}
-.tile i{font-style:normal;font-size:12px;color:var(--up)}
-.tile i.has{color:var(--gold)}
-.issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.issues li{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:3px}
-.issues a{color:var(--paper);text-decoration:none;font-size:14px;line-height:1.45}
-.issues a:hover{color:var(--gold)}
-.issues small{font-size:12px;color:var(--faint)}
-.empty{font-size:14px;color:var(--faint);margin:0}
-.newb{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.08em;vertical-align:middle}
-.net{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.net .tile b{font-size:24px}
-.alert{border:1px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--gold);margin:0}
-.links{display:flex;flex-wrap:wrap;gap:8px}
-.links a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--paper);text-decoration:none}
-.links a:hover{border-color:var(--gold);color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){.ring .arc{transition:stroke-dashoffset 1.2s ease}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Zecky Pulse<span>.</span></h1>
-    <div class="when"><span id="checked">Loading…</span><button class="refresh" id="refresh" type="button">Refresh</button></div>
+    <div>
+      <h1>Zecky Pulse<span>.</span></h1>
+      <div class="status"><span class="dot" id="sdot"></span><span id="stext">Checking…</span></div>
+    </div>
+    <div class="when"><span id="checked"></span><button class="refresh" id="refresh" type="button">Refresh</button></div>
   </header>
 
-  <section class="hero" aria-labelledby="h-win">
-    <p class="k" id="h-win">Lock it for Windows · downloads</p>
-    <div class="big"><span class="num" id="total">—</span><span class="delta flat" id="delta"></span></div>
-    <p class="sub" id="split"></p>
-    <div class="tw"><table><thead><tr><th id="latest-h">Latest version</th><th>Downloads</th></tr></thead><tbody id="files"></tbody></table></div>
-    <details class="older" id="older-box" hidden><summary id="older-sum">Older versions</summary>
-      <div class="tw"><table><tbody id="older"></tbody></table></div>
-    </details>
+  <section class="plate brass" aria-labelledby="h-net">
+    <p class="k" id="h-net">Network clock · Zakura and Zaino</p>
+    <div class="clock">
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="86" fill="none" stroke="#262932" stroke-width="10"/>
+          <circle class="arc" id="arc" cx="100" cy="100" r="86" fill="none" stroke="#D4A657" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="540.35" stroke-dashoffset="540.35"/>
+          <g id="ticks"></g>
+        </svg>
+        <div class="mid"><span class="days" id="days">—</span><span class="unit" id="dunit">days left</span></div>
+      </div>
+      <div>
+        <h2 id="clock-h">Reading the network…</h2>
+        <p id="clock-p"></p>
+        <p class="alert" id="net-alert" hidden></p>
+      </div>
+    </div>
+    <div class="chips" id="net"></div>
   </section>
 
-  <section aria-labelledby="h-net" style="display:flex;flex-direction:column;gap:12px">
-    <p class="k" id="h-net">Zcash network · Zakura and Zaino</p>
-    <p class="alert" id="net-alert" hidden></p>
-    <div class="net" id="net"></div>
-  </section>
+  <div class="row2">
+    <section class="plate" aria-labelledby="h-win">
+      <p class="k" id="h-win">Windows downloads</p>
+      <div class="big"><span class="num" id="total">—</span><span class="delta flat" id="delta"></span></div>
+      <div>
+        <svg class="spark" id="spark" viewBox="0 0 300 64" preserveAspectRatio="none" aria-label="Downloads per day"></svg>
+        <div class="spark-note"><span id="spark-from"></span><span>today</span></div>
+      </div>
+      <div class="split" aria-hidden="true"><span class="a" id="split-a"></span><span class="b" id="split-b"></span></div>
+      <div class="legend"><span><i style="background:#D4A657"></i><span id="leg-a">Latest</span></span><span><i style="background:rgba(212,166,87,.35)"></i><span id="leg-b">Older</span></span></div>
+      <details class="older"><summary>Per version</summary><table><tbody id="files"></tbody></table></details>
+    </section>
 
-  <section aria-labelledby="h-repo" style="display:flex;flex-direction:column;gap:12px">
+    <section class="plate" aria-labelledby="h-sig">
+      <p class="k" id="h-sig">Testers · sign-ups</p>
+      <div class="big"><span class="num" id="signum">—</span><span class="delta flat" id="sigdelta"></span></div>
+      <div class="sig"><label for="signups">From your latest list</label><input id="signups" inputmode="numeric" placeholder="0"></div>
+      <p class="note">Typed by you, kept only on this phone.</p>
+    </section>
+  </div>
+
+  <section class="plate" aria-labelledby="h-repo">
     <p class="k" id="h-repo">Open code on GitHub</p>
-    <div class="grid" id="repos"></div>
+    <div class="repos" id="repos"></div>
   </section>
 
-  <section aria-labelledby="h-iss" style="display:flex;flex-direction:column;gap:12px">
-    <p class="k" id="h-iss">Open issues and pull requests</p>
-    <ul class="issues" id="issues"><li><small>Loading…</small></li></ul>
-  </section>
-
-  <section aria-labelledby="h-watch" style="display:flex;flex-direction:column;gap:12px">
+  <section class="plate" aria-labelledby="h-watch">
     <p class="k" id="h-watch">Watching</p>
-    <ul class="issues" id="watch"><li><small>Loading…</small></li></ul>
+    <ul class="list" id="watch"><li class="empty">Loading…</li></ul>
   </section>
 
-  <section aria-labelledby="h-rep" style="display:flex;flex-direction:column;gap:12px">
-    <p class="k" id="h-rep">Replies from others · last 7 days</p>
-    <ul class="issues" id="replies"><li><small>Loading…</small></li></ul>
+  <section class="plate" aria-labelledby="h-rep">
+    <p class="k" id="h-rep">Replies and open items</p>
+    <ul class="list" id="replies"><li class="empty">Loading…</li></ul>
   </section>
 
-  <section aria-labelledby="h-soc" style="display:flex;flex-direction:column;gap:12px">
+  <section class="plate" aria-labelledby="h-soc">
     <p class="k" id="h-soc">Forum and mentions</p>
     <div class="links">
       <a href="https://forum.zcashcommunity.com/latest" target="_blank" rel="noopener">Forum · latest</a>
       <a href="https://forum.zcashcommunity.com/search?q=zecky%20order%3Alatest" target="_blank" rel="noopener">Forum · “Zecky”</a>
-      <a href="https://forum.zcashcommunity.com/u/zecky-app/notifications" target="_blank" rel="noopener">Forum · my notifications</a>
+      <a href="https://forum.zcashcommunity.com/u/zecky-app/notifications" target="_blank" rel="noopener">My notifications</a>
       <a href="https://x.com/search?q=zecky&amp;f=live" target="_blank" rel="noopener">X · “Zecky”</a>
       <a href="https://zechub.substack.com/" target="_blank" rel="noopener">ZecHub digest</a>
     </div>
-    <p class="note">The forum and X can't be read from this page, so these open them directly.</p>
-  </section>
-
-  <section aria-labelledby="h-sig" style="display:flex;flex-direction:column;gap:12px">
-    <p class="k" id="h-sig">Sign-ups on zecky.app</p>
-    <div class="sig"><label for="signups">From your latest list</label><input id="signups" inputmode="numeric" placeholder="0"><span id="sigdelta"></span></div>
-    <p class="note">Typed by you and kept only on this device. Downloads, stars and issues come live from GitHub's public API.</p>
+    <p class="note">The forum and X can't be read from this page, so these open them directly. Everything else comes live from GitHub and Blockchair.</p>
   </section>
 </div>
 <script>
 (function(){
   var REL='https://api.github.com/repos/zecky-app/zecky-lock-it-windows/releases?per_page=50';
-  var REPOS=[['Windows','zecky-app/zecky-lock-it-windows'],['Mac','zecky-app/zecky-lock-it-mac'],['iPhone','zecky-app/zecky-lock-it'],['Engine','zecky-app/zecky-engine'],['Rock it','zeckyapp/rock-it']];
-  var WATCH=[['ZecHub wallets page #2828','ZecHub/zechub/pulls/2828'],['ZecHub logo #1263','ZecHub/zechub-wiki/pulls/1263'],['Trezor shielded Zcash #2472','trezor/trezor-firmware/pulls/2472'],['Zakura #2516','zakura-core/zakura/issues/2516']];
-  var KNOWN_EOS=3643309, ZAINO_NU7='aaf8122', SHIPPED_ZAKURA='v1.8.9';
-  var prevVisit=get('pulse-last-visit')||0; put('pulse-last-visit',Date.now());
+  var REPOS=[['Mac','zecky-app/zecky-lock-it-mac'],['Windows','zecky-app/zecky-lock-it-windows'],['Engine','zecky-app/zecky-engine'],['iPhone','zecky-app/zecky-lock-it'],['Rock it','zeckyapp/rock-it']];
+  var WATCH=[['ZecHub wallets page','ZecHub/zechub/pulls/2828'],['ZecHub logo','ZecHub/zechub-wiki/pulls/1263'],['Trezor shielded Zcash','trezor/trezor-firmware/pulls/2472'],['Zakura transparent indexes','zakura-core/zakura/issues/2516']];
+  // What Zecky ships today. Update these when a new Zakura goes into the apps.
+  var SHIPPED_ZAKURA='v1.8.9', ZAINO_NU7='aaf8122';
+  var EOS_FILE='crates/zakurad/src/components/sync/end_of_support.rs', BLOCK_SECONDS=25;
   var $=function(id){return document.getElementById(id)};
   function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  var prevVisit=get('pulse-last-visit')||0; put('pulse-last-visit',Date.now());
   function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
   // Keeps the first number seen each day; the change is measured against the latest earlier day.
   function delta(key,val){
@@ -153,10 +204,8 @@ details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset
     var keep={};days.slice(-30).forEach(function(d){keep[d]=h[d]});keep[t]=h[t];put(key,keep);
     if(!days.length)return null;return val-h[days[days.length-1]];
   }
-  function showDelta(el,d,unit){
-    if(d===null){el.textContent='';return}
-    el.textContent=(d>0?'+':'')+d+' since yesterday';el.className=(el.id==='delta'?'delta':'')+(d>0?'':' flat');
-  }
+  function history(key){var h=get(key)||{};return Object.keys(h).sort(function(a,b){return new Date(a)-new Date(b)}).map(function(d){return [d,h[d]]})}
+  function showDelta(el,d){if(d===null){el.textContent='';return}el.textContent=(d>0?'+':'')+d+' since yesterday';el.className='delta'+(d>0?'':' flat')}
   // Asks GitHub at most once per 10 minutes per address; falls back to the last answer when GitHub's hourly limit is reached.
   var limited=null;
   function gh(url,force){
@@ -168,89 +217,131 @@ details.older summary:focus-visible{outline:2px solid var(--gold);outline-offset
       throw new Error(r.status===403||r.status===429?'GitHub limit reached, try again within the hour':'GitHub answered '+r.status);
     }).catch(function(e){if(c){limited=limited?Math.min(limited,c.t):c.t;return c.d}throw e});
   }
-  var force=false;
-  function load(){
-    limited=null;
-    $('checked').textContent='Checking…';
-    gh(REL,force).then(function(rels){
+  function ago(t){var m=Math.round((Date.now()-new Date(t))/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  var news=0, urgent=0;
+  function item(list,pill,pillCls,title,href,meta,updated){
+    var li=el('li','item');li.appendChild(el('span','pill '+pillCls,pill));
+    var box=el('div');var a=el('a',null,title);a.href=href;a.target='_blank';a.rel='noopener';box.appendChild(a);
+    if(prevVisit&&updated&&new Date(updated).getTime()>prevVisit){a.appendChild(el('span','newb','NEW'));news++}
+    box.appendChild(el('small',null,meta));li.appendChild(box);list.appendChild(li);
+  }
+  // Header status: calm, or how many things need a look.
+  function status(){
+    var d=$('sdot'),t=$('stext');
+    if(urgent){d.className='dot hot';t.textContent='Zakura needs you'}
+    else if(news){d.className='dot warn';t.textContent=news+' new since your last look'}
+    else{d.className='dot';t.textContent='All calm'}
+  }
+  function eosOf(ref){return fetch('https://raw.githubusercontent.com/zakura-core/zakura/'+ref+'/'+EOS_FILE).then(function(r){return r.ok?r.text():''}).then(function(t){
+    var s=t.match(/MAINNET_EOS_HEIGHT: Height = Height\(([0-9_]+)\)/),r=t.match(/ESTIMATED_RELEASE_HEIGHT: u32 = ([0-9_]+)/);
+    return {stop:s?parseInt(s[1].replace(/_/g,''),10):null,release:r?parseInt(r[1].replace(/_/g,''),10):null}}).catch(function(){return {}})}
+  function chip(val,label,sub,warn){var c=el('div','chip');c.appendChild(el('b',null,val));c.appendChild(el('span',null,label));c.appendChild(el('i',warn?'has':null,sub||''));$('net').appendChild(c)}
+  function drawRing(frac){
+    var C=540.35,arc=$('arc');frac=Math.max(0,Math.min(1,frac));
+    arc.setAttribute('stroke-dashoffset',String(C*(1-frac)));
+    arc.setAttribute('stroke',frac<.15?'#E07B5F':frac<.35?'#E0A84F':'#D4A657');
+    var g=$('ticks');g.textContent='';
+    for(var k=0;k<60;k++){var a=k/60*2*Math.PI,r1=74,r2=k%5?71:67;var l=document.createElementNS('http://www.w3.org/2000/svg','line');
+      l.setAttribute('x1',100+r1*Math.sin(a));l.setAttribute('y1',100-r1*Math.cos(a));l.setAttribute('x2',100+r2*Math.sin(a));l.setAttribute('y2',100-r2*Math.cos(a));
+      l.setAttribute('stroke',k/60<frac?'rgba(212,166,87,.55)':'#262932');l.setAttribute('stroke-width',k%5?1:1.6);g.appendChild(l)}
+  }
+  function network(force){
+    $('net').textContent='';
+    Promise.all([
+      gh('https://api.github.com/repos/zakura-core/zakura/releases?per_page=10',force).catch(function(){return []}),
+      eosOf(SHIPPED_ZAKURA),
+      fetch('https://api.blockchair.com/zcash/stats').then(function(r){return r.json()}).then(function(j){return j.data.best_block_height}).catch(function(){return null})
+    ]).then(function(r){
+      var rels=r[0]||[],stable=rels.filter(function(x){return !x.prerelease&&!x.draft})[0],pre=rels.filter(function(x){return x.prerelease&&!x.draft})[0];
+      var ship=r[1]||{},height=r[2];
+      var left=(ship.stop&&height)?ship.stop-height:null;
+      var dayCount=left!=null?Math.max(0,left*BLOCK_SECONDS/86400):null;
+      var when=dayCount!=null?new Date(Date.now()+dayCount*86400000).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'';
+      $('days').textContent=dayCount!=null?Math.floor(dayCount):'—';
+      $('dunit').textContent=dayCount!=null&&Math.floor(dayCount)===1?'day left':'days left';
+      if(ship.stop&&ship.release&&height)drawRing((ship.stop-height)/(ship.stop-ship.release));
+      $('clock-h').textContent='Zakura '+SHIPPED_ZAKURA+' in Lock it stops '+(when?'around '+when:'soon');
+      $('clock-p').textContent=ship.stop?'At block '+ship.stop.toLocaleString('en-US')+(height?', '+left.toLocaleString('en-US')+' blocks from now (block '+height.toLocaleString('en-US')+' today).':'.'):'';
+      var a=$('net-alert');a.hidden=true;a.className='alert';
+      if(stable&&stable.tag_name!==SHIPPED_ZAKURA){eosOf(stable.tag_name).then(function(n){a.hidden=false;a.className='alert go';urgent=1;status();
+        a.textContent='New stable Zakura '+stable.tag_name+(n.stop?', stops at block '+n.stop.toLocaleString('en-US'):'')+'. Ship it in Mac, Windows and Rock it today.'})}
+      else if(dayCount!=null&&dayCount<14){a.hidden=false;a.textContent='No newer stable Zakura yet. Upgrade warnings start about three days before the stop.';if(dayCount<4){urgent=1;status()}}
+      chip(stable?stable.tag_name:'—','Zakura stable',stable?ago(stable.published_at):'');
+      if(pre&&(!stable||new Date(pre.published_at)>new Date(stable.published_at)))chip(pre.tag_name,'Zakura test release',ago(pre.published_at));
+      gh('https://api.github.com/repos/zingolabs/zaino/branches/feat/nu7',force).catch(function(){return null}).then(function(b){if(!b)return;var sha=b.commit.sha.slice(0,7);chip(sha,'Zaino NU7 branch',sha===ZAINO_NU7?'unchanged':'moved '+ago(b.commit.commit.committer.date),sha!==ZAINO_NU7)});
+      gh('https://api.github.com/repos/zingolabs/zaino/tags?per_page=1',force).catch(function(){return []}).then(function(t){chip(t[0]?t[0].name.replace('zainod-',''):'—','Zaino newest tag','')});
+    });
+  }
+  function downloads(force){
+    return gh(REL,force).then(function(rels){
       rels=rels.filter(function(r){return !r.draft}).sort(function(a,b){return new Date(b.published_at)-new Date(a.published_at)});
       function label(rel){var v=(rel.tag_name.match(/beta\.(\d+)/)||[])[1];return v?'Beta '+v:rel.tag_name}
-      function files(rel){return (rel.assets||[]).filter(function(a){return /\.(exe|zip)$/i.test(a.name)}).map(function(a){return [(/\.exe$/i.test(a.name)?'Installer':'Portable zip'),a.download_count]})}
-      function fill(tb,rows){tb.textContent='';rows.forEach(function(r){var tr=document.createElement('tr');r.forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td)});tb.appendChild(tr)})}
-      function sum(rows){return rows.reduce(function(n,r){return n+r[1]},0)}
-      var latest=rels[0],older=rels.slice(1);
-      var lrows=latest?files(latest):[],lsum=sum(lrows);
-      var orows=[],osum=0;older.forEach(function(rel){files(rel).forEach(function(r){orows.push([label(rel)+' · '+r[0].toLowerCase(),r[1]]);osum+=r[1]})});
-      var total=lsum+osum;
-      $('total').textContent=total;showDelta($('delta'),delta('pulse-total',total));
-      $('split').textContent=latest?(label(latest)+': '+lsum+'  ('+osum+' from older versions)'):'';
-      $('latest-h').textContent=latest?label(latest)+' (latest)':'Latest version';
-      fill($('files'),lrows);
-      if(orows.length){$('older-box').hidden=false;$('older-sum').textContent='Older versions ('+osum+')';fill($('older'),orows)}
-      var tm=function(t){return new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})};$('checked').className='';
-      $('checked').textContent=limited?'GitHub limit reached · numbers from '+tm(limited):'Checked '+tm(Date.now());
-    }).catch(function(e){$('checked').textContent='';$('checked').className='err';$('checked').textContent=e.message||'Could not reach GitHub'});
-    function ago(t){var m=Math.round((Date.now()-new Date(t))/60000);if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' days ago'}
-    function li(list,title,href,meta){var l=document.createElement('li');var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=title;var sm=document.createElement('small');sm.textContent=meta;l.appendChild(a);l.appendChild(sm);list.appendChild(l)}
-    var box=$('repos');box.textContent='';var iss=$('issues');iss.textContent='';var found=[],pending=REPOS.length;
-    function doneRepo(){if(--pending)return;iss.textContent='';found.sort(function(a,b){return new Date(b.updated_at)-new Date(a.updated_at)});
-      if(!found.length){var e=document.createElement('p');e.className='empty';e.textContent='Nothing open.';iss.appendChild(e);return}
-      found.forEach(function(i){li(iss,i.title,i.html_url,(i.pull_request?'Pull request':'Issue')+' · '+i._repo+' · by '+i.user.login+' · '+i.comments+' comment'+(i.comments===1?'':'s')+' · updated '+ago(i.updated_at))})}
-    REPOS.forEach(function(p){
-      var a=document.createElement('a');a.className='tile';a.href='https://github.com/'+p[1];a.target='_blank';a.rel='noopener';a.style.color='inherit';a.style.textDecoration='none';
-      var b=document.createElement('b');b.textContent='—';var s=document.createElement('span');s.textContent=p[0]+' · stars';var i=document.createElement('i');var em=document.createElement('em');
-      a.appendChild(b);a.appendChild(s);a.appendChild(i);a.appendChild(em);box.appendChild(a);
-      gh('https://api.github.com/repos/'+p[1],force).catch(function(){return null}).then(function(j){if(!j)return;b.textContent=j.stargazers_count;em.textContent='changed '+ago(j.pushed_at)}).catch(function(){});
-      gh('https://api.github.com/repos/'+p[1]+'/issues?state=open&per_page=30',force).catch(function(){return []}).then(function(list){
-        i.textContent=list.length?list.length+' open':'none open';i.className=list.length?'has':'';
-        list.forEach(function(x){x._repo=p[0];found.push(x)});doneRepo()}).catch(function(){doneRepo()});
+      function count(rel){return (rel.assets||[]).filter(function(x){return /\.(exe|zip)$/i.test(x.name)}).reduce(function(n,x){return n+x.download_count},0)}
+      var latest=rels[0],lsum=latest?count(latest):0,osum=0,tb=$('files');tb.textContent='';
+      rels.forEach(function(rel,i){var n=count(rel);if(i)osum+=n;var tr=el('tr');tr.appendChild(el('td',null,label(rel)+(i?'':' (latest)')));tr.appendChild(el('td',null,n));tb.appendChild(tr)});
+      var total=lsum+osum;$('total').textContent=total;showDelta($('delta'),delta('pulse-total',total));
+      var pa=total?lsum/total*100:0;$('split-a').style.width=pa+'%';$('split-b').style.width=(100-pa)+'%';
+      $('leg-a').textContent=(latest?label(latest):'Latest')+' · '+lsum;$('leg-b').textContent='Older · '+osum;
+      // Downloads per day, from the totals this phone has seen (up to 30 days).
+      var h=history('pulse-total'),pts=[];for(var i=1;i<h.length;i++)pts.push(Math.max(0,h[i][1]-h[i-1][1]));
+      var svg=$('spark');svg.textContent='';
+      if(pts.length<2){var t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','150');t.setAttribute('y','38');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#8A8D96');t.setAttribute('font-size','11');t.textContent='Daily bars appear after a few days of visits';svg.appendChild(t);$('spark-from').textContent='';return}
+      var max=Math.max.apply(null,pts)||1,w=300/pts.length;
+      pts.forEach(function(v,i){var r=document.createElementNS('http://www.w3.org/2000/svg','rect');var bh=Math.max(2,v/max*58);
+        r.setAttribute('x',(i*w+w*.15).toFixed(1));r.setAttribute('y',(64-bh).toFixed(1));r.setAttribute('width',(w*.7).toFixed(1));r.setAttribute('height',bh.toFixed(1));r.setAttribute('rx','2');
+        r.setAttribute('fill',i===pts.length-1?'#D4A657':'rgba(212,166,87,.45)');var ti=document.createElementNS('http://www.w3.org/2000/svg','title');ti.textContent=h[i+1][0]+': '+v;r.appendChild(ti);svg.appendChild(r)});
+      $('spark-from').textContent=h[1][0];
     });
-    function liNew(list,title,href,meta,updated){li(list,title,href,meta);if(prevVisit&&new Date(updated).getTime()>prevVisit){var n=document.createElement('span');n.className='newb';n.textContent='NEW';list.lastChild.firstChild.appendChild(n)}}
+  }
+  function code(force){
+    var box=$('repos');box.textContent='';var open=[],left=REPOS.length,maxStar=1,tiles=[];
+    REPOS.forEach(function(p){
+      var a=el('a','repo');a.href='https://github.com/'+p[1];a.target='_blank';a.rel='noopener';
+      a.appendChild(el('span','name',p[0]));var st=el('div','stats');var sb=el('b',null,'—'),ob=el('b',null,'—');
+      st.appendChild(sb);st.appendChild(document.createTextNode(' stars ·'));st.appendChild(ob);st.appendChild(document.createTextNode(' open'));
+      a.appendChild(st);var bar=el('div','bar');var fill=el('span');bar.appendChild(fill);a.appendChild(bar);var age=el('span','age','');a.appendChild(age);box.appendChild(a);
+      var t={stars:0,fill:fill};tiles.push(t);
+      gh('https://api.github.com/repos/'+p[1],force).catch(function(){return null}).then(function(j){if(!j)return;sb.textContent=j.stargazers_count;t.stars=j.stargazers_count;maxStar=Math.max(maxStar,t.stars);
+        tiles.forEach(function(x){x.fill.style.width=(x.stars/maxStar*100)+'%'});age.textContent='changed '+ago(j.pushed_at)});
+      gh('https://api.github.com/repos/'+p[1]+'/issues?state=open&per_page=30',force).catch(function(){return []}).then(function(list){
+        ob.textContent=list.length;list.forEach(function(x){x._repo=p[0];open.push(x)});if(!--left)replies(force,open)});
+    });
+  }
+  function watching(force){
     var w=$('watch');w.textContent='';
     WATCH.forEach(function(x){
-      var api='https://api.github.com/repos/'+x[1].replace('/pulls/','/issues/');
-      gh(api,force).catch(function(){return null}).then(function(j){
-        if(!j){li(w,x[0],'https://github.com/'+x[1].replace('/pulls/','/pull/'),'Could not load');return}
-        var st=j.state==='open'?'Open':(j.pull_request&&j.pull_request.merged_at?'Merged':'Closed');
-        liNew(w,x[0]+': '+j.title,j.html_url,st+' · '+j.comments+' comment'+(j.comments===1?'':'s')+' · updated '+ago(j.updated_at),j.updated_at)}).catch(function(){});
+      gh('https://api.github.com/repos/'+x[1].replace('/pulls/','/issues/'),force).catch(function(){return null}).then(function(j){
+        if(!j){item(w,'?','closed',x[0],'https://github.com/'+x[1].replace('/pulls/','/pull/'),'Could not load');return}
+        var merged=j.pull_request&&j.pull_request.merged_at,st=j.state==='open'?'Open':merged?'Merged':'Closed';
+        item(w,st,st.toLowerCase(),x[0]+': '+j.title,j.html_url,j.comments+' comment'+(j.comments===1?'':'s')+' · updated '+ago(j.updated_at),j.updated_at);status()});
     });
-    // Replies from others on Zecky's repos in the last 7 days.
+  }
+  function replies(force,open){
     var rp=$('replies'),since=new Date(Date.now()-7*864e5).toISOString().slice(0,10)+'T00:00:00Z',got=[],left=REPOS.length;
     REPOS.forEach(function(p){
       gh('https://api.github.com/repos/'+p[1]+'/issues/comments?since='+since+'&per_page=50',force).catch(function(){return []}).then(function(list){
         (list||[]).forEach(function(c){if(!/zecky-app|\[bot\]$/.test(c.user.login)){c._repo=p[0];got.push(c)}});
-        if(--left)return;rp.textContent='';got.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
-        if(!got.length){var e=document.createElement('p');e.className='empty';e.textContent='No replies from others this week.';rp.appendChild(e);return}
-        got.slice(0,10).forEach(function(c){liNew(rp,c.user.login+': '+c.body.replace(/\s+/g,' ').slice(0,140),c.html_url,c._repo+' · '+ago(c.created_at),c.created_at)});
+        if(--left)return;rp.textContent='';
+        got.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)}).slice(0,8).forEach(function(c){
+          item(rp,'Reply','reply',c.user.login+': '+c.body.replace(/\s+/g,' ').slice(0,140),c.html_url,c._repo+' · '+ago(c.created_at),c.created_at)});
+        open.filter(function(i){return i.user.login!=='zecky-app'}).forEach(function(i){
+          item(rp,i.pull_request?'PR':'Issue','open',i.title,i.html_url,i._repo+' · by '+i.user.login+' · updated '+ago(i.updated_at),i.updated_at)});
+        if(!rp.children.length)rp.appendChild(el('li','empty','No replies or open items from others this week.'));
+        status();
       });
     });
-    // Zakura: releases and the Mainnet stop height. Zaino: newest tag and the NU7 branch.
-    var net=$('net');net.textContent='';
-    function tile(val,label,sub,warn){var t=document.createElement('div');t.className='tile';var b=document.createElement('b');b.textContent=val;var sp=document.createElement('span');sp.textContent=label;var i=document.createElement('i');i.textContent=sub||'';if(warn)i.className='has';t.appendChild(b);t.appendChild(sp);t.appendChild(i);net.appendChild(t);return t}
-    var EOS_FILE='crates/zakurad/src/components/sync/end_of_support.rs';
-    function eosOf(ref){return fetch('https://raw.githubusercontent.com/zakura-core/zakura/'+ref+'/'+EOS_FILE).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/MAINNET_EOS_HEIGHT: Height = Height\(([0-9_]+)\)/);return m?parseInt(m[1].replace(/_/g,''),10):null}).catch(function(){return null})}
-    Promise.all([
-      gh('https://api.github.com/repos/zakura-core/zakura/releases?per_page=10',force).catch(function(){return []}),
-      eosOf('main'),
-      fetch('https://api.blockchair.com/zcash/stats').then(function(r){return r.json()}).then(function(j){return j.data.best_block_height}).catch(function(){return null})
-    ]).then(function(r){
-      var rels=r[0]||[],stable=rels.filter(function(x){return !x.prerelease&&!x.draft})[0],pre=rels.filter(function(x){return x.prerelease})[0];
-      var height=r[2];
-      function when(stop){if(!height||!stop)return '';var d=new Date(Date.now()+(stop-height)*25000);return 'about '+d.toLocaleDateString([], {day:'numeric',month:'short'})}
-      tile(stable?stable.tag_name:'—','Zakura stable',stable?'released '+ago(stable.published_at):'');
-      if(pre&&(!stable||new Date(pre.published_at)>new Date(stable.published_at)))tile(pre.tag_name,'Zakura test release','released '+ago(pre.published_at));
-      var stop=r[1];tile(stop?stop.toLocaleString('en-US'):'—','Stop height on main',when(stop),stop&&stop!==KNOWN_EOS);
-      if(stable){eosOf(stable.tag_name).then(function(se){
-        var a=$('net-alert');
-        if(stable.tag_name!==SHIPPED_ZAKURA){a.hidden=false;a.textContent='New stable Zakura '+stable.tag_name+(se?' (stops at '+se.toLocaleString('en-US')+(when(se)?', '+when(se):'')+')':'')+'. Ship it in Mac, Windows and Rock it today.'}
-        else if(se&&height&&(se-height)*25<14*86400){a.hidden=false;a.textContent='Zakura '+stable.tag_name+' stops '+when(se)+'. No newer stable release yet.'}
-      })}
-    });
-    gh('https://api.github.com/repos/zingolabs/zaino/tags?per_page=1',force).catch(function(){return []}).then(function(t){tile(t[0]?t[0].name:'—','Zaino newest tag','')});
-    gh('https://api.github.com/repos/zingolabs/zaino/branches/feat/nu7',force).catch(function(){return null}).then(function(b){if(!b)return;var sha=b.commit.sha.slice(0,7);tile(sha,'Zaino NU7 branch',sha===ZAINO_NU7?'unchanged':'moved · '+ago(b.commit.commit.committer.date),sha!==ZAINO_NU7)});
+  }
+  var force=false;
+  function load(){
+    limited=null;news=0;urgent=0;$('checked').textContent='Checking…';$('checked').className='';
+    network(force);watching(force);code(force);
+    downloads(force).then(function(){var tm=function(t){return new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
+      $('checked').textContent=limited?'GitHub limit · from '+tm(limited):'Checked '+tm(Date.now());status()})
+      .catch(function(e){$('checked').className='err';$('checked').textContent=e.message||'Could not reach GitHub';status()});
   }
   var sig=$('signups');var saved=get('pulse-signups');if(saved!==null)sig.value=saved;
-  function sigShow(){var n=parseInt(sig.value,10);if(isNaN(n)){$('sigdelta').textContent='';return}put('pulse-signups',n);showDelta($('sigdelta'),delta('pulse-sig',n))}
+  function sigShow(){var n=parseInt(sig.value,10);if(isNaN(n)){$('signum').textContent='—';$('sigdelta').textContent='';return}put('pulse-signups',n);$('signum').textContent=n;showDelta($('sigdelta'),delta('pulse-sig',n))}
   sig.addEventListener('change',sigShow);sigShow();
   $('refresh').addEventListener('click',function(){force=true;load();force=false});load();
 })();
