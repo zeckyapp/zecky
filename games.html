@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'none'; connect-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zecky games</title>
-<meta name="description" content="Two tiny Zcash games by Zecky. Just for fun: no wallet, no real funds, scores stay in your browser.">
+<meta name="description" content="Three tiny Zcash games by Zecky. Just for fun: no wallet, no real funds, scores stay in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zecky">
 <meta property="og:title" content="Zecky games">
-<meta property="og:description" content="Two tiny Zcash games, just for fun. Free in your browser. No wallet, no real funds.">
+<meta property="og:description" content="Three tiny Zcash games, just for fun. Free in your browser. No wallet, no real funds.">
 <meta property="og:url" content="https://zecky.app/games.html">
 <meta property="og:image" content="https://zecky.app/og-games.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Zecky games: Shield Run on a phone and Zecky Hoops on a court.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Zecky games">
-<meta name="twitter:description" content="Two tiny Zcash games, just for fun. Free in your browser. No wallet, no real funds.">
+<meta name="twitter:description" content="Three tiny Zcash games, just for fun. Free in your browser. No wallet, no real funds.">
 <meta name="twitter:image" content="https://zecky.app/og-games.jpg">
 <meta name="theme-color" content="#14161C">
 <meta name="referrer" content="no-referrer">
@@ -62,23 +62,49 @@ td{color:var(--muted)}
 .status{display:inline-block;font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,166,87,.35);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
 .family h3{margin:22px 0 2px;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:21px;color:var(--paper)}
 .family p{margin:0}
-.games{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px}
-.games li{margin:0}
-.games a{display:block;border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--paper)}
+main.wide{max-width:920px}
+.games{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.games li{margin:0;display:flex}
+.games .feature{grid-column:1/-1}
+.games a{display:flex;flex-direction:column;width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--paper);background:#101218}
 .games a:hover{border-color:rgba(212,166,87,.6);color:var(--paper)}
-.games b{display:block;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:24px;color:var(--gold)}
-.games span{color:var(--muted)}
+.games a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.shot{display:block;background:#08080b;border-bottom:1px solid var(--line)}
+.shot video,.shot img{display:block;width:100%;height:100%;object-fit:contain}
+.shot .still{display:none}
+.shot.wide{aspect-ratio:16/9}
+.shot.tall{aspect-ratio:9/14;max-height:560px}
+.info{display:block;padding:16px 20px 20px}
+.info b{display:block;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:26px;line-height:1.2;color:var(--gold)}
+.info b em{font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,166,87,.35);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:5px}
+.what{display:block;color:var(--muted);margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags i{font-style:normal;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.play{display:inline-block;margin-top:14px;font-weight:600;font-size:14px;color:var(--ink);background:var(--gold);border-radius:999px;padding:8px 18px}
+.games a:hover .play{background:var(--gold-hi)}
+@media (max-width:620px){.games{grid-template-columns:1fr}.shot.tall{max-height:72vh}}
+@media (prefers-reduced-motion:reduce){.shot video{display:none}.shot .still{display:block}}
 </style>
 </head>
 <body>
-<main>
+<main class="wide">
   <a class="back" href="./"><svg width="18" height="23" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>Zecky</a>
   <h1>Games<span>.</span></h1>
-  <p class="lead">Two tiny games, just for fun. No wallet, no real funds. Scores stay in your browser.</p>
+  <p class="lead">Three tiny games, just for fun. No wallet, no real funds. Scores stay in your browser.</p>
 
   <ul class="games">
-    <li><a href="shield-run/"><b>Shield Run</b><span>Fly a coin past the watchers. Catch shields, stack zats.</span></a></li>
-    <li><a href="hoops/"><b>Hoops</b><span>Zcash plays one-on-one against other coins. 90 seconds, most points wins.</span></a></li>
+    <li class="feature"><a href="hoops/">
+      <span class="shot wide"><video autoplay muted loop playsinline preload="metadata" poster="media/hoops.jpg" aria-label="A few seconds of Zecky Hoops: two cartoon coins playing basketball."><source src="media/hoops.mp4" type="video/mp4"></video><img class="still" src="media/hoops.jpg" alt="A few seconds of Zecky Hoops: two cartoon coins playing basketball."></span>
+      <span class="info"><b>Hoops</b><span class="what">Zcash plays one-on-one against other coins. 90 seconds, most points wins.</span><span class="tags"><i>Live commentary</i><i>Three levels</i><i>Shielded shot</i></span><span class="play">Play Hoops</span></span>
+    </a></li>
+    <li><a href="shield-run/">
+      <span class="shot tall"><video autoplay muted loop playsinline preload="metadata" poster="media/shield-run.jpg" aria-label="A few seconds of Shield Run: a gold coin flying between watcher towers."><source src="media/shield-run.mp4" type="video/mp4"></video><img class="still" src="media/shield-run.jpg" alt="A few seconds of Shield Run: a gold coin flying between watcher towers."></span>
+      <span class="info"><b>Shield Run</b><span class="what">Fly a coin past the watchers. Catch shields, stack zats, lock them in.</span><span class="tags"><i>One thumb</i><i>Close calls</i><i>Zat streaks</i></span><span class="play">Play Shield Run</span></span>
+    </a></li>
+    <li><a href="pinball/">
+      <span class="shot tall"><video autoplay muted loop playsinline preload="metadata" poster="media/pinball.jpg" aria-label="A few seconds of Zecky Pinball: a ball bouncing between coloured bumpers."><source src="media/pinball.mp4" type="video/mp4"></video><img class="still" src="media/pinball.jpg" alt="A few seconds of Zecky Pinball: a ball bouncing between coloured bumpers."></span>
+      <span class="info"><b>Pinball<em>New</em></b><span class="what">A pinball table with a shielded pool, where nobody sees the ball.</span><span class="tags"><i>Spell LOCK</i><i>Go Max</i><i>Three balls</i></span><span class="play">Play Pinball</span></span>
+    </a></li>
   </ul>
 
   <footer><a href="./">Zecky</a> · <a href="more.html">About Zecky</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>

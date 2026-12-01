@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#0d0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zecky">
+<meta property="og:title" content="Zecky Pinball">
+<meta property="og:description" content="A Zcash pinball table with a shielded pool. Free in your browser. Points only, no wallet, no real funds.">
+<meta property="og:url" content="https://zecky.app/pinball/">
+<meta property="og:image" content="https://zecky.app/pinball/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zecky Pinball: a colourful pinball table with a violet shielded pool at the top.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zecky Pinball">
+<meta name="twitter:description" content="A Zcash pinball table with a shielded pool. Free in your browser.">
+<meta name="twitter:image" content="https://zecky.app/pinball/og.jpg">
+<title>Zecky Pinball</title>
+<meta name="description" content="A tiny Zcash pinball table by Zecky. Points only, no wallet, no real funds.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" tabindex="0" role="application" aria-label="Zecky Pinball. Left and right flippers, hold and release to launch.">
+  <canvas id="c"></canvas>
+  <button class="snd" id="sndBtn" type="button" aria-pressed="true">Sound on</button>
+  <div class="bar" id="overBar" hidden>
+    <button class="btn" id="againBtn" type="button">Play again</button>
+    <button class="btn ghost" id="copyBtn" type="button">Copy my score</button>
+  </div>
+  <p class="hint" id="hint" hidden></p>
+</div>
+<p class="caption">A tiny game by <a href="../">Zecky</a> · free and open-source Zcash wallets</p>
+<script src="game.js"></script>
+</body>
+</html>
