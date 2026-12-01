@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-3FG1TtvnMmjzv64EDNYaEalUJPYwsMZjZ61vTvhl2I0='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-hJV3KnfyfQRVX5mvrkKmwE+tYXezv5tjhrA5tT37SlQ='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -103,6 +103,27 @@ td:last-child{text-align:right;color:var(--paper)}
 .sig input{width:110px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
 .note{margin:0;font-size:12px;color:var(--faint);line-height:1.6}
 .err{color:var(--gold)}
+/* Mentions and grants: the outside world, read live from GitHub. */
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tally div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tally b{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(22px,6vw,30px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tally span{font-size:12px;color:var(--faint)}
+.grants{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.g{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line)}
+.g:first-child{border-top:none;padding-top:2px}
+.g a{color:var(--paper);text-decoration:none;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.g a:hover{color:var(--gold)}
+.g .amt{font-family:Newsreader,Georgia,serif;font-size:20px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.g small{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--faint)}
+.g .gbar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.g .gbar span{display:block;height:100%;background:rgba(212,166,87,.55)}
+.g.mine .gbar span{background:var(--gold)}
+.g.mine{background:linear-gradient(90deg,rgba(212,166,87,.08),transparent 70%);margin:0 -20px;padding-left:20px;padding-right:20px}
+.pill.review{color:var(--gold);background:rgba(212,166,87,.12)}
+.pill.ok{color:var(--ok);background:rgba(143,191,143,.14)}
+.pill.no{color:var(--hot);background:rgba(224,123,95,.12)}
+.zb{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--gold);border-radius:999px;padding:2px 8px}
+.src{font-size:11px;color:var(--faint);letter-spacing:.02em}
 @media (prefers-reduced-motion:no-preference){.ring .arc{transition:stroke-dashoffset 1.2s ease}}
 </style>
 </head>
@@ -157,6 +178,23 @@ td:last-child{text-align:right;color:var(--paper)}
     </section>
   </div>
 
+  <section class="plate brass" aria-labelledby="h-men">
+    <p class="k" id="h-men">Zecky out there</p>
+    <ul class="list" id="mentions"><li class="empty">Loading…</li></ul>
+    <p class="note">Everywhere on GitHub that names Zecky, except Zecky's own accounts: grant applications, wallet lists, other projects.</p>
+  </section>
+
+  <section class="plate" aria-labelledby="h-gr">
+    <p class="k" id="h-gr">Grants · Zcash Community Grants</p>
+    <div class="tally"><div><b id="g-open">—</b><span>open</span></div><div><b id="g-ask">—</b><span>asked, open</span></div><div><b id="g-dec">—</b><span>decided lately</span></div></div>
+    <ul class="grants" id="grants"><li class="empty">Loading…</li></ul>
+    <div class="links">
+      <a href="https://github.com/ZcashCommunityGrants/zcashcommunitygrants/issues" target="_blank" rel="noopener">All applications</a>
+      <a href="https://forum.zcashcommunity.com/c/grants/" target="_blank" rel="noopener">Forum · grants</a>
+      <a href="https://forum.zcashcommunity.com/search?q=retroactive%20order%3Alatest" target="_blank" rel="noopener">Coinholder retro grants</a>
+    </div>
+  </section>
+
   <section class="plate" aria-labelledby="h-repo">
     <p class="k" id="h-repo">Open code on GitHub</p>
     <div class="repos" id="repos"></div>
@@ -181,7 +219,7 @@ td:last-child{text-align:right;color:var(--paper)}
       <a href="https://x.com/search?q=zecky&amp;f=live" target="_blank" rel="noopener">X · “Zecky”</a>
       <a href="https://zechub.substack.com/" target="_blank" rel="noopener">ZecHub digest</a>
     </div>
-    <p class="note">The forum and X can't be read from this page, so these open them directly. Everything else comes live from GitHub and Blockchair.</p>
+    <p class="note">The forum and X can't be read from this page, so these open them directly. Grants and mentions come live from GitHub; the block height from Blockchair.</p>
   </section>
 </div>
 <script>
@@ -332,10 +370,61 @@ td:last-child{text-align:right;color:var(--paper)}
       });
     });
   }
+  // Everywhere on GitHub that names Zecky, except Zecky's own accounts.
+  var ZCG='ZcashCommunityGrants/zcashcommunitygrants';
+  function mentions(force){
+    var m=$('mentions');
+    gh('https://api.github.com/search/issues?q=zecky+-user:zecky-app+-user:zeckyapp&sort=updated&order=desc&per_page=15',force).then(function(r){
+      m.textContent='';var list=(r&&r.items)||[];
+      if(!list.length){m.appendChild(el('li','empty','No mentions found right now.'));return}
+      list=list.filter(function(x){return !/^fix[:(]/i.test(x.title)});
+      list.slice(0,8).forEach(function(x){
+        var repo=x.repository_url.split('/').slice(-2).join('/'),grant=repo===ZCG;
+        var pill=grant?'Grant':x.pull_request?'PR':'Issue',cls=grant?'review':x.state==='open'?'open':'closed';
+        item(m,pill,cls,x.title.replace(/^Grant Application\s*[-:–]\s*/i,''),x.html_url,(grant?'Zcash Community Grants':repo)+' · by '+x.user.login+' · updated '+ago(x.updated_at),x.updated_at)});
+      status();
+    }).catch(function(){m.textContent='';m.appendChild(el('li','empty','GitHub search is busy, try Refresh in a minute.'))});
+  }
+  function field(b,name){var r=new RegExp('### '+name+'[^\\n]*\\n+([^\\n#]+)','i'),x=(b||'').match(r);return x?x[1].trim():''}
+  function usd(s){var n=parseFloat(String(s).replace(/[^0-9.]/g,''));return isNaN(n)?null:Math.round(n)}
+  function money(n){return n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?'$'+Math.round(n/1e3)+'k':'$'+n}
+  function grants(force){
+    var g=$('grants');
+    gh('https://api.github.com/repos/'+ZCG+'/issues?state=all&per_page=40&sort=created&direction=desc',force).then(function(all){
+      g.textContent='';
+      var apps=(all||[]).filter(function(i){var L=i.labels.map(function(l){return l.name}).join(' ');
+        return !i.pull_request&&/grant application/i.test(i.title)&&!/^fix:/i.test(i.title)&&!/V12/.test(L)});
+      var open=0,ask=0,dec=0,rows=apps.slice(0,12).map(function(i){
+        var L=i.labels.map(function(l){return l.name}).join(' '),st,cls;
+        if(/Grant Approved|Grant Complete/.test(L)){st='Approved';cls='ok'}
+        else if(/Declined|Withdrawn|Does Not Meet|Did Not Follow|Cancelled/.test(L)){st='Declined';cls='no'}
+        else if(i.state==='closed'){st='Closed';cls='closed'}
+        else if(/Ready For ZCG Review/.test(L)){st='In review';cls='review'}
+        else{st='New';cls='open'}
+        var amt=usd(field(i.body,'Requested Grant Amount'));
+        if(i.state==='open'&&cls!=='ok'){open++;if(amt)ask+=amt}
+        if((cls==='ok'||cls==='no')&&Date.now()-new Date(i.updated_at)<30*864e5)dec++;
+        return {i:i,st:st,cls:cls,amt:amt,org:field(i.body,'Organization Name'),mine:/zecky/i.test(i.body||'')}});
+      var max=Math.max.apply(null,rows.map(function(r){return r.amt||0}).concat([1]));
+      rows.forEach(function(r){
+        var li=el('li','g'+(r.mine?' mine':''));
+        var a=el('a',null,r.i.title.replace(/^Grant Application\s*[-:–]\s*/i,''));a.href=r.i.html_url;a.target='_blank';a.rel='noopener';
+        if(prevVisit&&new Date(r.i.created_at).getTime()>prevVisit){a.appendChild(el('span','newb','NEW'));news++}
+        li.appendChild(a);li.appendChild(el('span','amt',r.amt?money(r.amt):'—'));
+        var bar=el('div','gbar'),f=el('span');f.style.width=(r.amt?Math.max(2,r.amt/max*100):0)+'%';bar.appendChild(f);li.appendChild(bar);
+        var s=el('small');s.appendChild(el('span','pill '+r.cls,r.st));
+        if(r.org&&!/^_?no response_?$/i.test(r.org))s.appendChild(el('span',null,r.org));
+        s.appendChild(el('span',null,ago(r.i.created_at)+' · '+r.i.comments+' comment'+(r.i.comments===1?'':'s')));
+        if(r.mine)s.appendChild(el('span','zb','Names Zecky'));
+        li.appendChild(s);g.appendChild(li)});
+      if(!rows.length)g.appendChild(el('li','empty','No grant applications found.'));
+      $('g-open').textContent=open;$('g-ask').textContent=ask?money(ask):'—';$('g-dec').textContent=dec;status();
+    }).catch(function(){g.textContent='';g.appendChild(el('li','empty','Could not load the applications.'))});
+  }
   var force=false;
   function load(){
     limited=null;news=0;urgent=0;$('checked').textContent='Checking…';$('checked').className='';
-    network(force);watching(force);code(force);
+    network(force);watching(force);code(force);mentions(force);grants(force);
     downloads(force).then(function(){var tm=function(t){return new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
       $('checked').textContent=limited?'GitHub limit · from '+tm(limited):'Checked '+tm(Date.now());status()})
       .catch(function(e){$('checked').className='err';$('checked').textContent=e.message||'Could not reach GitHub';status()});
