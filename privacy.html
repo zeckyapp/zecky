@@ -38,7 +38,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 <main>
   <a class="back" href="./"><svg width="18" height="23" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>Zecky</a>
   <h1>Privacy<span>.</span></h1>
-  <p class="updated">Last updated: 26 November 2026</p>
+  <p class="updated">Last updated: 1 December 2026</p>
 
   <p class="lead">Zecky is built around privacy and self-custody. This site and the apps collect as little as possible. The site asks for one thing: your email address, and only if you give it to us.</p>
 
@@ -47,11 +47,12 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 
   <h2>What we collect</h2>
   <ul>
-    <li><strong>Your email address</strong>, when you sign up.</li>
-    <li><strong>What you ticked</strong>: testing Lock it on Mac or Windows, and Zecky updates by email.</li>
+    <li><strong>Sign up</strong>: your email address, and what you ticked (testing Lock it on Mac or Windows, and Zecky updates by email).</li>
+    <li><strong>Confirm your spot</strong> (confirm page): the email you signed up with, what you'd like to test and whether you have the device for it, and, only if it differs, the Apple ID email TestFlight should send the invite to. Leaving the waitlist there asks only for your email.</li>
+    <li><strong>Test feedback</strong> (feedback page): your answers about the test build and its version number, and your email only if you'd like a reply.</li>
   </ul>
   <p>That's it. No name, no phone number, no wallet addresses.</p>
-  <p>This site has no analytics or advertising trackers. Fonts are served from zecky.app itself. The only outside service on the page is the spam check on the signup form (see hCaptcha below).</p>
+  <p>This site has no analytics or advertising trackers. Fonts are served from zecky.app itself. The only outside services are on the three form pages: Web3Forms, which delivers the form, and the hCaptcha spam check (see below).</p>
 
   <h2>Why we collect it</h2>
   <ul>
@@ -62,10 +63,10 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 
   <h2>Who else handles it</h2>
   <ul>
-    <li><strong>Web3Forms</strong> receives the signup form and forwards it to our inbox.</li>
+    <li><strong>Web3Forms</strong> receives the signup, confirm and feedback forms and forwards them to our inbox. The form pages also load a small script from Web3Forms.</li>
     <li><strong>hCaptcha</strong> checks that a signup comes from a person and not a spam bot. When you tick the box, hCaptcha sees technical details such as your IP address and browser, and may use a cookie for that check. It does not receive your email address. hCaptcha's own privacy policy applies.</li>
     <li><strong>Porkbun</strong> hosts this site and our email forwarding. Like any web host, it may keep short-term technical logs (such as IP addresses) for security.</li>
-    <li><strong>Apple (TestFlight)</strong>: if you sign up to test, we send your email address to Apple so it can send you the invite. If you join through a public TestFlight link, such as the one for Mac, you join through Apple directly and we send Apple nothing. Apple's own privacy policy applies to TestFlight.</li>
+    <li><strong>Apple (TestFlight)</strong>: if you sign up to test, we send your email address (or the Apple ID email you gave on the confirm page) to Apple so it can send you the invite. If you join through a public TestFlight link, such as the one for Mac, you join through Apple directly and we send Apple nothing. Apple's own privacy policy applies to TestFlight.</li>
     <li><strong>GitHub</strong>: Lock it for Windows downloads come from GitHub, which sees your IP address when you download, like any website. We do not learn who downloads it.</li>
   </ul>
 
@@ -86,6 +87,9 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 
   <h2>Zecky Live</h2>
   <p>The live page (live.html) connects straight from your browser to Kraken for live ZEC trades, to CoinGecko for the 24h change and market data, and to Blockchair for the latest block. If Kraken cannot be reached, it asks Coinbase for the price. If you pick an internet radio station, your browser connects to SomaFM. Those services see your internet address, as with any website you open. Zecky receives nothing. The Zecky radio stations are made in your browser and connect to nothing.</p>
+
+  <h2>The games</h2>
+  <p>Zecky Shield Run and Zecky Hoops run in your browser. Your best scores, wins, chosen level and sound setting are kept only on your own device, in your browser's storage, and are sent nowhere. The Shield Run stream page (shield-run/live.html) asks Coinbase for the ZEC price, and CoinGecko if Coinbase can't be reached. Those services see your internet address, as with any website you open. Zecky receives nothing.</p>
 
   <h2>About Zecky itself</h2>
   <div class="card">
