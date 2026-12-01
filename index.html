@@ -41,7 +41,6 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(48px,8.5vw,108px);line-height:.95;letter-spacing:-.02em}
 h1 span{color:var(--gold)}
 .lede{margin:0;max-width:36rem;font-size:17px;line-height:1.6;color:var(--muted)}
-.contact{display:flex;flex-direction:column;align-items:center;gap:10px}
 .when{margin:0;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:22px;color:var(--gold)}
 .reach{margin:0;font-size:14px;color:var(--faint)}
 .reach a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);padding-bottom:1px}
@@ -49,6 +48,8 @@ h1 span{color:var(--gold)}
 .reach a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 footer{max-width:1120px;width:100%;margin:0 auto;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:13px;color:var(--faint)}
 footer .vals{letter-spacing:.12em;text-transform:uppercase}
+footer a{white-space:nowrap}
+@media (max-width:560px){footer{flex-direction:column;align-items:center;text-align:center;gap:14px;line-height:2}}
 
 .eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px}
@@ -68,7 +69,9 @@ footer .vals{letter-spacing:.12em;text-transform:uppercase}
 .feat article.gomax h2{font-size:clamp(26px,3.4vw,36px)}
 .feat p{margin:0;font-size:15px;line-height:1.6;color:var(--muted);max-width:60ch}
 .more{margin:0;font-size:14px;color:var(--faint)}
-.more a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);margin-left:6px}
+.more a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);margin-left:6px;white-space:nowrap}
+.mores{display:flex;flex-direction:column;align-items:center;gap:18px}
+@media (max-width:560px){.mores{gap:22px}.more{display:flex;flex-direction:column;align-items:center;gap:6px}.more a{margin-left:0}}
 .more a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 .more a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .next{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:40rem}
@@ -147,7 +150,7 @@ html{scroll-behavior:smooth}
 .support .copy-addr:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
 .support .copy-addr:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .support .addr-note{font-size:12px;color:var(--faint)}
-.depth{position:fixed;inset:0;z-index:0;pointer-events:none;background:url("lockit-windows.webp") center 46%/min(620px,82vw) auto no-repeat;opacity:.11;filter:blur(1.2px) saturate(.8);-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%)}
+.depth{position:absolute;top:0;left:0;right:0;height:100vh;height:100svh;z-index:0;pointer-events:none;background:url("lockit-windows.webp") center 46%/min(620px,82vw) auto no-repeat;opacity:.11;filter:blur(1.2px) saturate(.8);-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 30%,transparent 78%)}
 @media (prefers-reduced-transparency:reduce){.depth{display:none}}
 .btn-line{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;border:1px solid rgba(212,166,87,.5);color:var(--paper);font-size:16px;font-weight:600;text-decoration:none}
 .btn-line:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
@@ -203,13 +206,10 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
       <article><span class="k">Genuine node</span><h2>Checks it's really your node.</h2><p>On Mac, Lock it checks that Go Max runs unmodified code. Experimental.</p></article>
     </section>
 
-    <p class="more">Step by step, for any Zcash wallet. <a href="lock.html">How to lock Zcash</a></p>
-
-    <p class="more">Mission, the road ahead and what to expect. <a href="more.html">About Zecky</a></p>
-
-    <p class="more" id="waitlist">New Lock it versions by email, if you like. <a href="signup.html">Sign up</a></p>
-
-    <div class="contact">
+    <div class="mores">
+      <p class="more">Step by step, for any Zcash wallet. <a href="lock.html">How to lock Zcash</a></p>
+      <p class="more">Mission, the road ahead and what to expect. <a href="more.html">About Zecky</a></p>
+      <p class="more" id="waitlist">New Lock it versions by email, if you like. <a href="signup.html">Sign up</a></p>
       <p class="reach">For partners and press: <a href="mailto:hello@zecky.app">hello@zecky.app</a></p>
     </div>
 
@@ -229,7 +229,8 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
 
   <footer>
     <span class="vals">Savings · Safety · Dignity · Quiet</span>
-    <span><a href="lock.html">How to lock Zcash</a> · <a href="official.html">Official links</a> · <a href="more.html">About Zecky</a> · <a href="live.html">Live</a> · <a href="games.html">Games</a> · <a href="#support">Support Zecky</a> · © 2026 Zecky</span>
+    <span><a href="lock.html">How to lock Zcash</a> · <a href="official.html">Official links</a> · <a href="more.html">About Zecky</a> · <a href="live.html">Live</a> · <a href="games.html">Games</a> · <a href="#support">Support Zecky</a></span>
+    <span class="copy">© 2026 Zecky</span>
   </footer>
 </div>
 
