@@ -36,6 +36,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .key.big { background: var(--gold); color: var(--night); }
 .key.on { background: var(--gold-hi); color: var(--night); transform: scale(.94); }
 .key svg { width: 26px; height: 26px; }
+.snd { position: absolute; top: 8px; right: 8px; z-index: 2; font: 600 11px/1 var(--ui); padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(13,13,18,.72); color: var(--gold-hi); cursor: pointer; touch-action: manipulation; }
+.snd[aria-pressed="false"] { color: var(--muted); }
+.snd:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
 .keys { display: none; font-size: 12px; color: var(--muted); margin: 0; text-align: center; }
 .keys kbd { font: 600 11px/1 var(--ui); color: var(--gold-hi); border: 1px solid var(--line); border-radius: 5px; padding: 2px 5px; }
 @media (orientation: landscape) and (max-height: 540px) {

@@ -83,6 +83,80 @@
   let wins = {};
   try { wins = JSON.parse(localStorage.getItem('zhoops-wins') || '{}') || {}; } catch (e) {}
 
+  // ---------- sound: live commentary and a crowd, from one packed file of short clips (loaded after the first tap)
+  const Sound = (() => {
+    let ac = null, pack = null, index = null, out = null, crowdG = null, ready = false, busyUntil = 0, q = [], bedBuf = null, chantIn = 9, intro = null;
+    const cats = {}, last = {};
+    let on = true; try { on = localStorage.getItem('zhoops-sound') !== 'off'; } catch (e) {}
+    const btn = document.getElementById('sndBtn');
+    const paint = () => { btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? 'Sound on' : 'Sound off'; };
+    paint();
+    btn.addEventListener('click', () => {
+      on = !on; try { localStorage.setItem('zhoops-sound', on ? 'on' : 'off'); } catch (e) {}
+      paint(); btn.blur(); q = [];
+      if (on) init(); if (out) out.gain.value = on ? 1 : 0;
+    });
+    document.addEventListener('visibilitychange', () => { if (ac) { if (document.hidden) ac.suspend(); else if (on) ac.resume(); } });
+    function init() {
+      if (!on) return;
+      if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ac = new AC(); out = ac.createGain(); out.connect(ac.destination);
+      crowdG = ac.createGain(); crowdG.gain.value = 0.8; crowdG.connect(out);
+      Promise.all([fetch('sound.json').then(r => r.json()), fetch('sound.bin').then(r => r.arrayBuffer())]).then(([j, b]) => {
+        index = j; pack = b;
+        for (const k of Object.keys(j)) { const c = k.split('.')[0]; (cats[c] = cats[c] || []).push(k); }
+        ready = true; return decode('bed.0');
+      }).then(b => { bedBuf = b; bed(); if (intro && performance.now() - intro.at < 6000) say(intro.names, 3); }).catch(() => {});
+    }
+    const decode = name => new Promise((res, rej) => { const [o, l] = index[name]; ac.decodeAudioData(pack.slice(o, o + l), res, rej); });
+    function fire(buf, dest, vol) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; g.gain.value = vol; s.connect(g); g.connect(dest); s.start(); return s; }
+    function bed() {                               // the murmur: overlapping copies fade into each other, so there is no seam
+      if (!ac || !bedBuf) return;
+      const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime, d = bedBuf.duration;
+      s.buffer = bedBuf; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t + 2); g.gain.setValueAtTime(0.5, t + d - 2); g.gain.linearRampToValueAtTime(0, t + d);
+      s.connect(g); g.connect(crowdG); s.start(); setTimeout(bed, (d - 2) * 1000);
+    }
+    function pick(cat) { const a = cats[cat]; if (!a) return null; let n; do { n = a[Math.floor(Math.random() * a.length)]; } while (a.length > 1 && n === last[cat]); last[cat] = n; return n; }
+    function crowd(cat, vol) { if (!ready || !on) return; const n = pick(cat); if (n) decode(n).then(b => fire(b, crowdG, vol)).catch(() => {}); }
+    // One commentator line at a time. A new line waits for the current one and is dropped if it has gone stale.
+    function say(list, prio) {
+      if (!ready || !on) return;
+      const now = ac.currentTime, items = list.map(c => ({ n: c.includes('.') ? c : pick(c), prio, exp: now + 2.4 })).filter(i => i.n && index[i.n]);
+      if (busyUntil > now + 0.05) { if (prio === 0 || (q.length && q[0].prio > prio)) return; q = items; }
+      else { q = items; pump(); }
+    }
+    function pump() {
+      if (!ac) return;
+      const it = q.shift();
+      if (!it) { busyUntil = 0; crowdG.gain.setTargetAtTime(0.8, ac.currentTime, 0.25); return; }
+      if (it.exp < ac.currentTime) return pump();
+      busyUntil = ac.currentTime + 4;
+      decode(it.n).then(b => {
+        busyUntil = ac.currentTime + b.duration + 0.06; crowdG.gain.setTargetAtTime(0.42, ac.currentTime, 0.08);
+        for (const x of q) x.exp = Math.max(x.exp, busyUntil + 1);
+        fire(b, out, 1).onended = pump;
+      }).catch(() => { busyUntil = 0; pump(); });
+    }
+    const num = n => 'n.' + Math.max(0, Math.min(70, n));
+    return {
+      say, crowd,
+      start(key) { intro = { names: ['tip', 'opp_' + key + '.0'], at: performance.now() }; chantIn = 9; init(); if (ready) say(intro.names, 3); },
+      score(team, pts, kind, was, zec, opp) {
+        const mine = team === 'zec';
+        crowd(mine ? (pts === 3 || kind === 'dunk' ? 'cheer' : 'cheer_s') : 'groan', mine ? 1 : 0.8);
+        const line = mine ? (kind === 'dunk' ? 'zdunk' : pts === 3 ? 'z3' : kind === 'roll' ? 'zroll' : 'z2') : (kind === 'dunk' ? 'odunk' : pts === 3 ? 'o3' : 'o2');
+        const now = Math.sign(zec - opp), seq = [line];
+        if (now !== was) seq.push(now > 0 ? 'leadz' : now < 0 ? 'leado' : 'tied');
+        else if (zec - opp >= 10 && Math.random() < 0.3) seq.push('away');
+        else if (Math.random() < 0.45) seq.push(num(zec), num(opp));
+        say(seq, 3);
+      },
+      end(won) { crowd('buzzer', 0.8); if (won) { crowd('cheer_xl', 1); setTimeout(() => crowd('chant_win', 0.9), 1800); } else crowd('groan', 0.9); q = []; say([won ? 'win' : 'lose'], 4); },
+      tick(dt) { chantIn -= dt; if (chantIn <= 0) { chantIn = 13 + Math.random() * 10; crowd('chant', 0.75); } }
+    };
+  })();
+
   // ---------- state
   const WATCH = location.hash === '#watch';       // both sides played by the computer, for demos and testing
   let phase = 'menu', pt = 0, clock = 0, oppKey = 'btc';
@@ -101,6 +175,7 @@
     menu.hidden = true; over.hidden = true;
     setup(z); phase = 'tip'; pt = 0;
     pop('Tip-off', W / 2, 150, C.goldHi, 22);
+    Sound.start(key);
   }
   function setup(owner) {
     z.x = owner === z ? 210 : 150; c.x = owner === c ? 430 : 490;
@@ -118,15 +193,16 @@
     const b = launch(from, hp, shotError(dist, mult));
     ball = { state: 'flight', owner: null, shooter: p, pts, age: 0, shielded: armed, ghost: p.T.ghost, rest: p.T.bouncy ? 0.86 : 0.5, ...b };
     p.pending = false;
-    if (armed) { shield = 0; pop('Shielded shot', p.x, p.y - 130, C.goldHi, 18); }
-    if (p.T.bouncy) pop('Much bounce', p.x, p.y - 130, p.T.col[0], 14);
+    if (armed) { shield = 0; pop('Shielded shot', p.x, p.y - 130, C.goldHi, 18); Sound.say(['shield'], 2); }
+    if (p.T.bouncy) { pop('Much bounce', p.x, p.y - 130, p.T.col[0], 14); if (Math.random() < 0.4) Sound.say(['doge'], 0); }
+    if (p.T.ghost && Math.random() < 0.3) Sound.say(['ghost'], 0);
   }
   function dunk(p) {
     const hp = p.target;
     ball = { state: 'dead', owner: null, x: hp.cx, y: hp.y + 4, vx: 0, vy: 260, age: 0, rest: 0.5 };
     p.pending = false; p.hang = 0.35; p.vx = 0; p.vy = 0; p.x = hp.cx - hp.side * 22;
     if (p.T.gas) p.gas -= 25;
-    scored(p === z ? 'zec' : 'opp', 2, p === z ? 'Zlam!' : { btc: 'Block reward', ltc: 'Lite speed', eth: 'Gas-powered dunk', doge: 'Such dunk. Wow.', xmr: '...' }[p.key]);
+    scored(p === z ? 'zec' : 'opp', 2, p === z ? 'Zlam!' : { btc: 'Block reward', ltc: 'Lite speed', eth: 'Gas-powered dunk', doge: 'Such dunk. Wow.', xmr: '...' }[p.key], 'dunk');
   }
   function steal(p) {
     p.cd = 0.55; p.swipe = 0.25;
@@ -135,12 +211,15 @@
     if (Math.random() > (p === c ? p.T.stealP * L().stealP : p.T.stealP + L().yourSteal)) return;
     ball.owner = p; foe.pending = false; foe.wind = 0; foe.cd = 0.9; foe.mood = -1; p.mood = 1; hype = 0.8;
     pop(p === z ? 'Stolen!' : { btc: 'Fee collected', ltc: 'Quick hands', eth: 'Front-run', doge: 'Much steal', xmr: 'Never saw it' }[p.key], p.x, p.y - 120, p === z ? C.goldHi : p.T.col[0], 17);
+    Sound.crowd(p === z ? 'cheer_s' : 'groan', 0.8); Sound.say([p === z ? 'steal' : 'osteal'], 2);
     if (p === z) charge();
   }
-  function charge() { if (shield < 2) { shield++; if (shield === 2) pop('Shield charged', z.x, z.y - 145, C.gold, 13); } }
+  function charge() { if (shield < 2) { shield++; if (shield === 2) { pop('Shield charged', z.x, z.y - 145, C.gold, 13); Sound.say(['charged'], 0); } } }
 
-  function scored(team, pts, word) {
+  function scored(team, pts, word, kind) {
+    const was = Math.sign(score.zec - score.opp);
     score[team] += pts; hype = 1.4;
+    Sound.score(team, pts, kind, was, score.zec, score.opp);
     const p = team === 'zec' ? z : c, hp = p.target;
     p.mood = p.T.ghost ? 0 : 1.8; other(p).mood = -1.6;
     pop(word, hp.cx - hp.side * 70, hp.y - 40, team === 'zec' ? C.goldHi : p.T.col[0], 24);
@@ -185,7 +264,7 @@
     let k = p === c ? L().speed : 1;
     if (T.gas) {
       if (p.empty > 0) { p.empty -= dt; k *= 0.4; o.jump = false; if (p.empty <= 0) p.gas = 100; }
-      else if (p.gas <= 0) { p.empty = 2.6; pop('Out of gas', p.x, p.y - 120, '#aab0ff', 16); p.mood = -1.2; }
+      else if (p.gas <= 0) { p.empty = 2.6; pop('Out of gas', p.x, p.y - 120, '#aab0ff', 16); p.mood = -1.2; Sound.say(['gas'], 1); }
     }
     if (p.hang > 0) { p.hang -= dt; return; }
     if (p.wind > 0) {                               // Bitcoin waits for a confirmation before every shot
@@ -199,7 +278,7 @@
     if (o.act) {
       if (ball.owner === p) {
         if (!p.ground) release(p);
-        else if (T.wind > 0.3) { p.wind = T.wind; pop('Confirming...', p.x, p.y - 130, T.col[0], 13); }
+        else if (T.wind > 0.3) { p.wind = T.wind; pop('Confirming...', p.x, p.y - 130, T.col[0], 13); if (Math.random() < 0.35) Sound.say(['btcwait'], 0); }
         else jumpShot(p);
       } else if (p.cd <= 0 && ball.state === 'held') steal(p);
     }
@@ -230,6 +309,7 @@
     document.getElementById('overTitle').textContent = won ? 'Zcash wins' : c.T.name + ' wins';
     document.getElementById('overLine').textContent = `Zcash ${score.zec} · ${score.opp} ${c.T.name} · ${L().name}`;
     document.getElementById('copyOut').hidden = true;
+    Sound.end(won);
     setTimeout(() => { if (phase === 'over') { over.hidden = false; buildMenu(); } }, 900);
   }
 
@@ -253,7 +333,13 @@
     }
 
     // play
-    if (!overtime) time = Math.max(0, time - dt);
+    if (!overtime) {
+      const t0 = time; time = Math.max(0, time - dt);
+      if (t0 > 30 && time <= 30) Sound.say(['t30'], 1);
+      if (t0 > 10 && time <= 10) Sound.say(['t10'], 2);
+      if ((t0 > 64 && time <= 64) || (t0 > 22 && time <= 22)) Sound.say(['ad'], 0);          // a sponsor line, only if nobody is talking
+    }
+    Sound.tick(dt);
     const zo = WATCH ? ai(z, dt) : { mx: (inp.right ? 1 : 0) - (inp.left ? 1 : 0), jump: inp.jump, act: inp.act };
     inp.jump = inp.act = false;
     control(z, zo, dt); if (phase !== 'play') return;
@@ -284,6 +370,7 @@
               ball.vx = -ball.vx * 0.45 + rnd(-40, 40); ball.vy = -240; ball.state = 'loose'; ball.age = 0; hype = 1;
               p.mood = 1.2; ball.shooter.mood = -1;
               pop(p === z ? 'Blocked!' : (p.key === 'btc' ? 'Rejected by the big block' : 'Blocked'), ball.x, ball.y - 22, p === z ? C.goldHi : p.T.col[0], 20);
+              Sound.crowd(p === z ? 'cheer_s' : 'groan', 0.8); Sound.say([p === z ? 'block' : 'oblock'], 2);
               if (p === z) charge();
               break;
             }
@@ -295,9 +382,10 @@
           const team = e === 'R' ? 'zec' : 'opp', sh = ball.shooter, own = sh && (sh === z ? 'zec' : 'opp') === team;
           const pts = own ? ball.pts : 2, swish = !ball.touched;
           const word = team === 'zec' ? (swish ? 'Zwish!' : 'It rolls in') : { btc: '1 confirmation', ltc: 'Lite work', eth: 'Smart contract', doge: 'Wow', xmr: '...' }[c.key];
-          ball.state = 'dead'; scored(team, pts, pts === 3 ? word + ' For three' : word);
+          ball.state = 'dead'; scored(team, pts, pts === 3 ? word + ' For three' : word, swish ? 'swish' : 'roll');
           return;
         }
+        if (e === 'floor' && ball.shooter === z && !ball.called) { ball.called = true; if (Math.random() < 0.35) Sound.say(['miss'], 0); }
         if (e === 'rim' || e === 'floor') { ball.touched = true; if (ball.state === 'flight') { ball.state = 'loose'; ball.age = 0; if (e === 'floor' && ball.shielded) pop('Nobody saw that. Not even Zcash.', ball.x, ball.y - 30, C.muted, 13); ball.shielded = false; } }
       }
       if (ball.state === 'loose' && ball.age > 0.2) {
@@ -308,7 +396,7 @@
     }
     if (time <= 0 && !overtime && ball.state !== 'flight') {
       if (score.zec !== score.opp) finish();
-      else { overtime = true; pop('Tied. Next basket wins.', W / 2, 140, C.goldHi, 20); }
+      else { overtime = true; pop('Tied. Next basket wins.', W / 2, 140, C.goldHi, 20); Sound.say(['ot'], 3); }
     }
   }
 
