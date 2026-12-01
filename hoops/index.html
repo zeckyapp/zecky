@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#0d0d12">
+<title>Zecky Hoops</title>
+<meta name="description" content="A cartoon one-on-one basketball game: Zcash against other coins. Sponsored by Zecky.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stage"><canvas id="c" role="img" aria-label="Zecky Hoops basketball court"></canvas></div>
+  <div id="pad">
+    <div class="grp">
+      <button class="key" id="kL" type="button" aria-label="Move left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="key" id="kR" type="button" aria-label="Move right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="grp">
+      <button class="key" id="kJ" type="button">Jump</button>
+      <button class="key big" id="kA" type="button">Shoot</button>
+    </div>
+  </div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>↑</kbd> jump · <kbd>Space</kbd> shoot or steal · jump at the hoop with the ball to dunk</p>
+</div>
+<p class="caption">A tiny game sponsored by <b>Zecky</b> · free and open-source Zcash wallets</p>
+
+<div class="panel" id="menu">
+  <p class="kicker">Zwish!</p>
+  <h1>Zecky Hoops</h1>
+  <p>Zcash plays one-on-one. 90 seconds, most points wins. Pick who you face.</p>
+  <div id="teams"></div>
+  <p class="sponsor">Courtside sponsor: <b>Zecky</b> · Lock it. Rock it.</p>
+</div>
+<div class="panel" id="over" hidden>
+  <p class="kicker" id="overKicker"></p>
+  <h1 id="overTitle"></h1>
+  <p id="overLine"></p>
+  <div class="row">
+    <button class="btn" id="againBtn" type="button">Play again</button>
+    <button class="btn ghost" id="pickBtn" type="button">Pick opponent</button>
+    <button class="btn ghost" id="copyBtn" type="button">Copy my score</button>
+  </div>
+  <p id="copyOut" hidden></p>
+  <p class="sponsor">A fun game. Points only, no wallet, no real funds.</p>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
