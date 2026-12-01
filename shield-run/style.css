@@ -61,6 +61,8 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 .caption { font-size: 12px; letter-spacing: .04em; color: var(--muted); text-align: center; margin: 0; }
 .caption b { color: var(--gold); font-weight: 600; }
+.caption a { color: var(--gold); font-weight: 600; text-decoration: none; }
+.caption a:hover { text-decoration: underline; }
 
 /* Stream page only (live.html): the Lock it for Mac screen fills the background, always visible. The game sits on the left so the lock stays in view. */
 @media (min-width: 900px) {

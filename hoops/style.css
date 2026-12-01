@@ -84,3 +84,7 @@ canvas { display: block; width: 100%; height: 100%; }
 #copyOut { font-size: 13px; color: var(--gold-hi); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; -webkit-user-select: text; user-select: text; }
 .caption { font-size: 12px; letter-spacing: .04em; color: var(--muted); text-align: center; margin: 0; }
 .caption b { color: var(--gold); font-weight: 600; }
+.caption a { color: var(--gold); font-weight: 600; text-decoration: none; }
+.caption a:hover { text-decoration: underline; }
+.panel .sponsor a { color: var(--gold); font-weight: 600; text-decoration: none; }
+.panel .sponsor a:hover { text-decoration: underline; }

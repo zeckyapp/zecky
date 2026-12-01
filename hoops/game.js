@@ -657,7 +657,7 @@
   setInterval(() => { if (z) actBtn.textContent = ball.owner === z ? 'Shoot' : 'Steal'; }, 120);
   const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
   window.addEventListener('keydown', e => {
-    if (e.target.closest && e.target.closest('button')) return;
+    if (e.target.closest && e.target.closest('button, a')) return;
     if (KEYS[e.code]) { inp[KEYS[e.code]] = true; e.preventDefault(); }
     else if (!e.repeat && (e.code === 'ArrowUp' || e.code === 'KeyW')) { inp.jump = true; e.preventDefault(); }
     else if (!e.repeat && (e.code === 'Space' || e.code === 'KeyX' || e.code === 'Enter')) { inp.act = true; e.preventDefault(); }
