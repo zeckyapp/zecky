@@ -71,6 +71,15 @@
   function resize() { const r = stage.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 3); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); scale = cv.width / W; }
   new ResizeObserver(resize).observe(stage); resize();
 
+  // Levels change only the computer opponent, plus a little help for your own shot on the easier ones.
+  const LEVELS = {
+    easy:   { name: 'Testnet',       steal: 0.3,  stealP: 0.55, blockP: 0.4,  react: 0.16, err: 1.6,  speed: 0.82, you: 0.6,  yourSteal: 0.2 },
+    normal: { name: 'Mainnet',       steal: 0.6,  stealP: 0.8,  blockP: 0.7,  react: 0.07, err: 1.2,  speed: 0.92, you: 0.82, yourSteal: 0.1 },
+    hard:   { name: 'Diamond hands', steal: 1,    stealP: 1,    blockP: 1,    react: 0,    err: 1,    speed: 1,    you: 1,    yourSteal: 0 }
+  };
+  let level = 'easy';
+  try { const v = localStorage.getItem('zhoops-level'); if (LEVELS[v]) level = v; } catch (e) {}
+  const L = () => LEVELS[level];
   let wins = {};
   try { wins = JSON.parse(localStorage.getItem('zhoops-wins') || '{}') || {}; } catch (e) {}
 
@@ -105,7 +114,7 @@
     const from = handUp(p), hp = p.target, dist = Math.abs(hp.cx - from.x), pts = dist > 250 ? 3 : 2;
     const foe = other(p), contested = Math.abs(foe.x - p.x) < 60;
     const armed = p === z && shield >= 2;
-    let mult = p.T.err[pts - 2] * (Math.abs(p.vx) > 60 ? 1.5 : 1) * (contested ? 1.3 : 1) * (armed ? 0.5 : 1);
+    let mult = p.T.err[pts - 2] * (Math.abs(p.vx) > 60 ? 1.5 : 1) * (contested ? 1.3 : 1) * (armed ? 0.5 : 1) * (p === c ? L().err : L().you);
     const b = launch(from, hp, shotError(dist, mult));
     ball = { state: 'flight', owner: null, shooter: p, pts, age: 0, shielded: armed, ghost: p.T.ghost, rest: p.T.bouncy ? 0.86 : 0.5, ...b };
     p.pending = false;
@@ -123,7 +132,7 @@
     p.cd = 0.55; p.swipe = 0.25;
     const foe = other(p);
     if (ball.owner !== foe || Math.abs(foe.x - p.x) > 52 * S(p) || Math.abs(foe.y - p.y) > 50) return;
-    if (Math.random() > p.T.stealP) return;
+    if (Math.random() > (p === c ? p.T.stealP * L().stealP : p.T.stealP + L().yourSteal)) return;
     ball.owner = p; foe.pending = false; foe.wind = 0; foe.cd = 0.9; foe.mood = -1; p.mood = 1; hype = 0.8;
     pop(p === z ? 'Stolen!' : { btc: 'Fee collected', ltc: 'Quick hands', eth: 'Front-run', doge: 'Much steal', xmr: 'Never saw it' }[p.key], p.x, p.y - 120, p === z ? C.goldHi : p.T.col[0], 17);
     if (p === z) charge();
@@ -157,8 +166,8 @@
       a.plan = null; a.hold = 0;
       if (ball.owner === foe) {
         go(foe.x + Math.sign(def.cx - foe.x) * 44, 8);
-        if (p.cd <= 0 && foe.ground && Math.abs(foe.x - p.x) < 50 && Math.random() < T.steal * dt) out.act = true;
-        if (!foe.ground && foe.jumpId !== a.seen) { a.seen = foe.jumpId; a.jumpAt = Math.random() < T.blockP ? T.react : null; }
+        if (p.cd <= 0 && foe.ground && Math.abs(foe.x - p.x) < 50 && Math.random() < T.steal * (p === c ? L().steal : 1) * dt) out.act = true;
+        if (!foe.ground && foe.jumpId !== a.seen) { a.seen = foe.jumpId; a.jumpAt = Math.random() < T.blockP * (p === c ? L().blockP : 1) ? T.react + (p === c ? L().react : 0) : null; }
         if (a.jumpAt !== null) { a.jumpAt -= dt; if (a.jumpAt <= 0) { out.jump = true; a.jumpAt = null; } }
       } else {
         let gx = ball.x + ball.vx * 0.25;
@@ -173,9 +182,9 @@
   function control(p, o, dt) {
     const T = p.T;
     if (p.cd > 0) p.cd -= dt; if (p.swipe > 0) p.swipe -= dt; if (p.land > 0) p.land -= dt;
-    let k = 1;
+    let k = p === c ? L().speed : 1;
     if (T.gas) {
-      if (p.empty > 0) { p.empty -= dt; k = 0.4; o.jump = false; if (p.empty <= 0) p.gas = 100; }
+      if (p.empty > 0) { p.empty -= dt; k *= 0.4; o.jump = false; if (p.empty <= 0) p.gas = 100; }
       else if (p.gas <= 0) { p.empty = 2.6; pop('Out of gas', p.x, p.y - 120, '#aab0ff', 16); p.mood = -1.2; }
     }
     if (p.hang > 0) { p.hang -= dt; return; }
@@ -216,10 +225,10 @@
   function finish() {
     const won = score.zec > score.opp;
     phase = 'over';
-    if (won && !WATCH) { wins[oppKey] = (wins[oppKey] || 0) + 1; try { localStorage.setItem('zhoops-wins', JSON.stringify(wins)); } catch (e) {} }
+    if (won && !WATCH) { wins[level + ':' + oppKey] = (wins[level + ':' + oppKey] || 0) + 1; try { localStorage.setItem('zhoops-wins', JSON.stringify(wins)); } catch (e) {} }
     document.getElementById('overKicker').textContent = won ? 'Zwish!' : 'Zidelined';
     document.getElementById('overTitle').textContent = won ? 'Zcash wins' : c.T.name + ' wins';
-    document.getElementById('overLine').textContent = `Zcash ${score.zec} · ${score.opp} ${c.T.name}`;
+    document.getElementById('overLine').textContent = `Zcash ${score.zec} · ${score.opp} ${c.T.name} · ${L().name}`;
     document.getElementById('copyOut').hidden = true;
     setTimeout(() => { if (phase === 'over') { over.hidden = false; buildMenu(); } }, 900);
   }
@@ -577,18 +586,24 @@
       const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = T.name;
       const ds = document.createElement('span'); ds.className = 'ds'; ds.textContent = T.strong + ' ' + T.weak;
       mid.append(nm, document.createElement('br'), ds);
-      const won = document.createElement('span'); won.className = 'won'; won.textContent = wins[k] ? 'Beaten ×' + wins[k] : '';
+      const won = document.createElement('span'); won.className = 'won'; const n = wins[level + ':' + k]; won.textContent = n ? 'Beaten ×' + n : '';
       b.append(dot, mid, won);
       b.addEventListener('click', () => { newGame(k); b.blur(); });
       box.append(b);
     }
   }
-  buildMenu();
+  function setLevel(v) {
+    level = v; try { localStorage.setItem('zhoops-level', v); } catch (e) {}
+    for (const b of document.querySelectorAll('.lvl')) b.setAttribute('aria-pressed', String(b.dataset.lvl === level));
+    buildMenu();
+  }
+  for (const b of document.querySelectorAll('.lvl')) b.addEventListener('click', () => setLevel(b.dataset.lvl));
+  setLevel(level);
   document.getElementById('againBtn').addEventListener('click', e => { e.currentTarget.blur(); newGame(oppKey); });
   document.getElementById('pickBtn').addEventListener('click', () => { over.hidden = true; menu.hidden = false; phase = 'menu'; });
   document.getElementById('copyBtn').addEventListener('click', e => {
     const btn = e.currentTarget, out = document.getElementById('copyOut'), won = score.zec > score.opp;
-    const txt = `Zcash ${score.zec} · ${score.opp} ${c.T.name} in Zecky Hoops. ${won ? 'Zwish!' : 'Zidelined, rematch coming.'} 🏀 $ZEC`;
+    const txt = `Zcash ${score.zec} · ${score.opp} ${c.T.name} in Zecky Hoops, on ${L().name}. ${won ? 'Zwish!' : 'Zidelined, rematch coming.'} 🏀 $ZEC`;
     const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy my score'; }, 1600); };
     const show = () => { out.textContent = txt; out.hidden = false; };
     try { navigator.clipboard.writeText(txt).then(done, show); } catch (err) { show(); }
