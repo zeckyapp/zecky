@@ -25,7 +25,7 @@
             strong: 'Much bounce. Jumps high, ball goes everywhere.', weak: 'Nobody knows where the shot lands. Not even Doge.',
             speed: 185, jump: 560, err: [1.5, 1.5], wind: 0.1, stealP: 0.35, steal: 1.0, blockP: 0.45, react: 0.18, drive: 0.3, range: [60, 330], bouncy: true },
     xmr:  { name: 'Monero',   tag: 'XMR',  mark: 'M', size: 1,    col: ['#ffb38a', '#f26822', '#5a5a5f'], ink: '#3a3a3e',
-            strong: 'The ghost ball. You can hardly see it.', weak: 'So private it forgets to celebrate.',
+            strong: 'Sunglasses indoors. Tries to hide the ball.', weak: 'Everyone can still see it. Only Zcash has the shielded shot.',
             speed: 195, jump: 480, err: [0.9, 0.9], wind: 0.12, stealP: 0.6, steal: 1.8, blockP: 0.6, react: 0.1, drive: 0.3, range: [100, 300], ghost: true }
   };
   const ORDER = ['btc', 'ltc', 'eth', 'doge', 'xmr'];
@@ -195,7 +195,7 @@
     p.pending = false;
     if (armed) { shield = 0; pop('Shielded shot', p.x, p.y - 130, C.goldHi, 18); Sound.say(['shield'], 2); }
     if (p.T.bouncy) { pop('Much bounce', p.x, p.y - 130, p.T.col[0], 14); if (Math.random() < 0.4) Sound.say(['doge'], 0); }
-    if (p.T.ghost && Math.random() < 0.3) Sound.say(['ghost'], 0);
+    if (p.T.ghost) { pop(['Tries to hide it', 'We can still see it', 'Nice try'][Math.floor(Math.random() * 3)], p.x, p.y - 130, C.muted, 13); if (Math.random() < 0.4) Sound.say(['ghost'], 0); }
   }
   function dunk(p) {
     const hp = p.target;
@@ -210,7 +210,7 @@
     if (ball.owner !== foe || Math.abs(foe.x - p.x) > 52 * S(p) || Math.abs(foe.y - p.y) > 50) return;
     if (Math.random() > (p === c ? p.T.stealP * L().stealP : p.T.stealP + L().yourSteal)) return;
     ball.owner = p; foe.pending = false; foe.wind = 0; foe.cd = 0.9; foe.mood = -1; p.mood = 1; hype = 0.8;
-    pop(p === z ? 'Stolen!' : { btc: 'Fee collected', ltc: 'Quick hands', eth: 'Front-run', doge: 'Much steal', xmr: 'Never saw it' }[p.key], p.x, p.y - 120, p === z ? C.goldHi : p.T.col[0], 17);
+    pop(p === z ? 'Stolen!' : { btc: 'Fee collected', ltc: 'Quick hands', eth: 'Front-run', doge: 'Much steal', xmr: 'Sneaky' }[p.key], p.x, p.y - 120, p === z ? C.goldHi : p.T.col[0], 17);
     Sound.crowd(p === z ? 'cheer_s' : 'groan', 0.8); Sound.say([p === z ? 'steal' : 'osteal'], 2);
     if (p === z) charge();
   }
@@ -597,7 +597,8 @@
       ctx.beginPath(); ctx.arc(b.x, b.y, R + 1, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); return;
     }
     const ghost = (b.state === 'held' && b.owner.T.ghost) || (b.state === 'flight' && b.ghost);
-    ctx.globalAlpha = ghost ? 0.2 : 1;
+    // Monero tries to hide the ball: it flickers under a dashed cloak, but stays plain to see
+    ctx.globalAlpha = ghost ? 0.72 + 0.28 * Math.abs(Math.sin(clock * 13)) : 1;
     const g = ctx.createRadialGradient(b.x - 3, b.y - 3, 1, b.x, b.y, R); g.addColorStop(0, '#f0a05a'); g.addColorStop(1, '#b85a22');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, R, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#5c2a0c'; ctx.lineWidth = 1.1;
@@ -605,6 +606,7 @@
     ctx.beginPath(); ctx.moveTo(-R, 0); ctx.lineTo(R, 0); ctx.moveTo(0, -R); ctx.lineTo(0, R); ctx.stroke();
     ctx.beginPath(); ctx.arc(-R, 0, 7.5, -1, 1); ctx.stroke(); ctx.beginPath(); ctx.arc(R, 0, 7.5, Math.PI - 1, Math.PI + 1); ctx.stroke();
     ctx.restore(); ctx.globalAlpha = 1;
+    if (ghost) { ctx.strokeStyle = 'rgba(90,90,95,0.9)'; ctx.lineWidth = 1.4; ctx.setLineDash([3, 3]); ctx.lineDashOffset = -clock * 30; ctx.beginPath(); ctx.arc(b.x, b.y, R + 4, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
   }
 
   function drawHud() {
