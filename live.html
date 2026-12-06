@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-kG2FUHt2YEPFVXDDx+nvS2cCdIhOnCShSsbEofdIYrY='; connect-src 'self' https://api.coingecko.com https://api.coinbase.com https://api.blockchair.com wss://ws.kraken.com; media-src 'self' https://ice2.somafm.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-oJmCes1o/R8UqKbYI8WoF3r3ZDKAPNfAP8QM6JHteow='; connect-src 'self' https://api.coingecko.com https://api.coinbase.com https://api.blockchair.com wss://ws.kraken.com; media-src 'self' https://ice2.somafm.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Live</title>
 <meta name="description" content="Zcash mainnet, live: every new block about every 25 seconds since NU7, the shielded supply and the latest network news, with Zecky Radio.">
@@ -179,7 +179,7 @@ body.stream .hide-stream{display:none!important}
         <div class="eyebrow">Zcash since NU7</div>
         <div class="facts">
           <div class="fact"><b>25-second blocks</b><span>Three times faster than before. Live since block 3,543,405 on Nov 6.</span></div>
-          <div class="fact"><b>4.94M ZEC shielded</b><span>About 29% of all ZEC, in private pools (Nov 22).</span></div>
+          <div class="fact"><b>29% of ZEC shielded</b><span>About 25% in Ironwood alone. Counted by a Zecky node on Dec 6.</span></div>
           <div class="fact"><b>60% of fees saved</b><span>The Network Sustainability Mechanism keeps them for future miner rewards.</span></div>
         </div>
       </div>
@@ -261,20 +261,23 @@ body.stream .hide-stream{display:none!important}
   var whole = new Intl.NumberFormat("en-US");
   var compact = new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2});
 
-  // Headlines checked against their sources on Nov 23, 2026. Facts only, no price talk.
-  // Update this list by hand when the news moves on (the poll result, NU 7.1, a new release).
+  // Headlines checked against their sources on Dec 6, 2026. Facts only, no price talk.
+  // Update this list by hand when the news moves on (the vote result, NU 8, new node releases).
   var CARDS = [
-    ["Coinholder poll","Open until about Dec 1: the future of Zcash Community Grants, and 20‑second blocks for NU 7.1.","Zcash Foundation and partners"],
+    ["Coinholder vote","Open until Dec 8, 13:00 UTC: post-quantum signatures, an emergency pause for Ironwood if it were ever exploited, and closing Sapling to new deposits. A sentiment vote, through Vizor.","Zakura and partners"],
+    ["NU 8","The next upgrade, formerly called NU 7.1, is in the works: post-quantum transparent spends, and no new deposits into Sapling.","Zakura on GitHub"],
+    ["Node updates","Zakura 1.9.0 stops around Dec 10 and Zebra 7.2.0 around Dec 17, so every node updates before NU 8. Install the new release when it is out.","Zakura, Zebra"],
+    ["Zaino 0.11.0","The server between Zcash nodes and light wallets has a new release, out Dec 4.","Zaino on GitHub"],
     ["NU7","Live since Nov 6 at block 3,543,405. Blocks every 25 seconds, the 21 million cap unchanged.","The Block, CoinDesk"],
-    ["Zecky Lock it","A Zcash wallet for Mac and Windows. Your own node by choice. Free and open source.","zecky.app"],
-    ["Shielded","About 4.94 million ZEC sits in shielded pools, around 29% of all ZEC.","ZecZcash, Nov 22"],
-    ["Ironwood","The newest shielded pool holds about 84% of shielded ZEC.","CoinDesk, Oct 31"],
+    ["Zecky Lock it","A Zcash wallet for Mac and Windows. Your own node by choice. Now pays many people in one transaction. Free and open source.","zecky.app"],
+    ["Shielded","About 29% of all ZEC sits in shielded pools.","A Zecky node, Dec 6"],
+    ["Ironwood","The newest shielded pool holds about 25% of all ZEC, most of the shielded supply.","A Zecky node, Dec 6"],
     ["Go Max","Your own private Zcash node inside Lock it. Optional, one or two clicks.","zecky.app"],
     ["Sprout closed","NU7 ended the oldest shielded pool. About 12,224 ZEC there can no longer be spent.","The Block, CoinDesk"],
     ["Quantum","Shielded Labs' new Epoch team works on quantum-resistant cryptography for Zcash.","CoinDesk"],
     ["Rock it","A full Zcash node at home on Umbrel, with an iPhone app to watch it.","zecky.app"],
     ["Fees","Since NU7, 60% of fees go into a public reserve for future miner rewards.","The Block"],
-    ["Did you know?","The poll counts shielded ZEC in self-custody wallets. Coins on an exchange do not vote.","Zcash Foundation and partners"]
+    ["Did you know?","The vote counts ZEC held at block 3,643,110. Coins bought after that block do not vote.","Zakura and partners"]
   ];
 
   // ---------------------------------------------------------------- background
