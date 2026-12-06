@@ -308,7 +308,7 @@ td:last-child{text-align:right;color:var(--paper)}
       chip(stable?stable.tag_name:'—','Zakura stable',stable?ago(stable.published_at):'');
       if(pre&&(!stable||new Date(pre.published_at)>new Date(stable.published_at)))chip(pre.tag_name,'Zakura test release',ago(pre.published_at));
       gh('https://api.github.com/repos/zingolabs/zaino/branches/feat/nu7',force).catch(function(){return null}).then(function(b){if(!b)return;var sha=b.commit.sha.slice(0,7);chip(sha,'Zaino NU7 branch',sha===ZAINO_NU7?'unchanged':'moved '+ago(b.commit.commit.committer.date),sha!==ZAINO_NU7)});
-      gh('https://api.github.com/repos/zingolabs/zaino/tags?per_page=1',force).catch(function(){return []}).then(function(t){chip(t[0]?t[0].name.replace('zainod-',''):'—','Zaino newest tag','')});
+      gh('https://api.github.com/repos/umbriel-sys/zaino/releases?per_page=5',force).catch(function(){return []}).then(function(r){var z=(r||[]).filter(function(x){return !x.draft})[0];chip(z?z.tag_name.replace('zainod-',''):'—',z&&z.prerelease?'Zaino test release':'Zaino newest release',z?ago(z.published_at):'')});
     });
   }
   function downloads(force){
