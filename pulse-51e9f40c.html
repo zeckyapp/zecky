@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-j+gxqV5XRBUWQhmaTafBFK2jTQTncSvhNFqcMXZhiEI='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-yKyzPLCPD3j0zC0O5lJ0r41E+/ixzc0wooU5XoE3kXk='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -226,9 +226,9 @@ td:last-child{text-align:right;color:var(--paper)}
 (function(){
   var REL='https://api.github.com/repos/zecky-app/zecky-lock-it-windows/releases?per_page=50';
   var REPOS=[['Mac','zecky-app/zecky-lock-it-mac'],['Windows','zecky-app/zecky-lock-it-windows'],['Engine','zecky-app/zecky-engine'],['iPhone','zecky-app/zecky-lock-it'],['Rock it','zeckyapp/rock-it']];
-  var WATCH=[['ZecHub wallets page','ZecHub/zechub/pulls/2828'],['ZecHub logo','ZecHub/zechub-wiki/pulls/1263'],['Trezor shielded Zcash','trezor/trezor-firmware/pulls/2472'],['Zakura transparent indexes','zakura-core/zakura/issues/2516']];
+  var WATCH=[['Shielded Labs onion indexer','ShieldedLabs/zero-indexer/issues/40'],['Trezor shielded Zcash','trezor/trezor-firmware/pulls/2472'],['Zakura transparent indexes','zakura-core/zakura/issues/2516']];
   // What Zecky ships today. Update these when a new Zakura goes into the apps.
-  var SHIPPED_ZAKURA='v1.9.3', ZAINO_NU7='aaf8122';
+  var SHIPPED_ZAKURA='v1.9.3';
   var EOS_FILE='crates/zakurad/src/components/sync/end_of_support.rs', BLOCK_SECONDS=25;
   var $=function(id){return document.getElementById(id)};
   function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
@@ -307,7 +307,7 @@ td:last-child{text-align:right;color:var(--paper)}
       else if(dayCount!=null&&dayCount<14){a.hidden=false;a.textContent='No newer stable Zakura yet. Upgrade warnings start about three days before the stop.';if(dayCount<4){urgent=1;status()}}
       chip(stable?stable.tag_name:'—','Zakura stable',stable?ago(stable.published_at):'');
       if(pre&&(!stable||new Date(pre.published_at)>new Date(stable.published_at)))chip(pre.tag_name,'Zakura test release',ago(pre.published_at));
-      gh('https://api.github.com/repos/zingolabs/zaino/branches/feat/nu7',force).catch(function(){return null}).then(function(b){if(!b)return;var sha=b.commit.sha.slice(0,7);chip(sha,'Zaino NU7 branch',sha===ZAINO_NU7?'unchanged':'moved '+ago(b.commit.commit.committer.date),sha!==ZAINO_NU7)});
+      fetch('https://crates.io/api/v1/crates/zcash_protocol').then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(c){if(!c||!c.crate)return;var v=c.crate.max_version,pre=/-/.test(v);chip(v,'zcash_protocol (NU8)',pre?'pre-release, not final':'final release',!pre)});
       gh('https://api.github.com/repos/umbriel-sys/zaino/releases?per_page=5',force).catch(function(){return []}).then(function(r){var z=(r||[]).filter(function(x){return !x.draft})[0];chip(z?z.tag_name.replace('zainod-',''):'—',z&&z.prerelease?'Zaino test release':'Zaino newest release',z?ago(z.published_at):'')});
     });
   }
