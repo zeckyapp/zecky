@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-yKyzPLCPD3j0zC0O5lJ0r41E+/ixzc0wooU5XoE3kXk='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-v24U4Vh+Vfl2YVmn0OoEv0nkNZbRLJVegJ9dvc8zsoc='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -215,6 +215,7 @@ td:last-child{text-align:right;color:var(--paper)}
     <div class="links">
       <a href="https://forum.zcashcommunity.com/latest" target="_blank" rel="noopener">Forum · latest</a>
       <a href="https://forum.zcashcommunity.com/search?q=%22zecky%22%20order%3Alatest" target="_blank" rel="noopener">Forum · “Zecky”</a>
+      <a href="https://forum.zcashcommunity.com/t/60163" target="_blank" rel="noopener">Forum · our grant topic</a>
       <a href="https://forum.zcashcommunity.com/u/zecky-app/notifications" target="_blank" rel="noopener">My notifications</a>
       <a href="https://x.com/search?q=zecky&amp;f=live" target="_blank" rel="noopener">X · “Zecky”</a>
       <a href="https://zechub.substack.com/" target="_blank" rel="noopener">ZecHub digest</a>
@@ -226,7 +227,7 @@ td:last-child{text-align:right;color:var(--paper)}
 (function(){
   var REL='https://api.github.com/repos/zecky-app/zecky-lock-it-windows/releases?per_page=50';
   var REPOS=[['Mac','zecky-app/zecky-lock-it-mac'],['Windows','zecky-app/zecky-lock-it-windows'],['Engine','zecky-app/zecky-engine'],['iPhone','zecky-app/zecky-lock-it'],['Rock it','zeckyapp/rock-it']];
-  var WATCH=[['Shielded Labs onion indexer','ShieldedLabs/zero-indexer/issues/40'],['Trezor shielded Zcash','trezor/trezor-firmware/pulls/2472'],['Zakura transparent indexes','zakura-core/zakura/issues/2516']];
+  var WATCH=[['Our ZCG grant','ZcashCommunityGrants/zcashcommunitygrants/issues/648'],['Shielded Labs onion indexer','ShieldedLabs/zero-indexer/issues/40'],['Trezor shielded Zcash','trezor/trezor-firmware/pulls/2472'],['Zakura transparent indexes','zakura-core/zakura/issues/2516']];
   // What Zecky ships today. Update these when a new Zakura goes into the apps.
   var SHIPPED_ZAKURA='v1.9.3';
   var EOS_FILE='crates/zakurad/src/components/sync/end_of_support.rs', BLOCK_SECONDS=25;
@@ -352,7 +353,9 @@ td:last-child{text-align:right;color:var(--paper)}
       gh('https://api.github.com/repos/'+x[1].replace('/pulls/','/issues/'),force).catch(function(){return null}).then(function(j){
         if(!j){item(w,'?','closed',x[0],'https://github.com/'+x[1].replace('/pulls/','/pull/'),'Could not load');return}
         var merged=j.pull_request&&j.pull_request.merged_at,st=j.state==='open'?'Open':merged?'Merged':'Closed';
-        item(w,st,st.toLowerCase(),x[0]+': '+j.title,j.html_url,j.comments+' comment'+(j.comments===1?'':'s')+' · updated '+ago(j.updated_at),j.updated_at);status()});
+        var L=(j.labels||[]).map(function(l){return l.name}).join(' ');
+        if(/Grant Approved|Grant Complete/.test(L))st='Approved';else if(/Declined|Withdrawn|Does Not Meet|Did Not Follow|Cancelled/.test(L))st='Declined';else if(/Ready For ZCG Review/.test(L))st='In review';
+        item(w,st,{Approved:'ok',Declined:'no','In review':'review'}[st]||st.toLowerCase(),x[0]+': '+j.title,j.html_url,j.comments+' comment'+(j.comments===1?'':'s')+' · updated '+ago(j.updated_at),j.updated_at);status()});
     });
   }
   function replies(force,open){
