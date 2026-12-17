@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-V8Lodv6tt5nudZHCaFERTA7VShhFcJLRVEQFfcozzQ4='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-EeBbMRiBJWWc+xZCNXOlgHexKV6xPCXjatiz+5CmrIA='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -308,8 +308,12 @@ td:last-child{text-align:right;color:var(--paper)}
       else if(dayCount!=null&&dayCount<14){a.hidden=false;a.textContent='No newer stable Zakura yet. Upgrade warnings start about three days before the stop.';if(dayCount<4){urgent=1;status()}}
       chip(stable?stable.tag_name:'—','Zakura stable',stable?ago(stable.published_at):'');
       if(pre&&(!stable||new Date(pre.published_at)>new Date(stable.published_at)))chip(pre.tag_name,'Zakura test release',ago(pre.published_at));
-      fetch('https://crates.io/api/v1/crates/zcash_protocol').then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(c){if(!c||!c.crate)return;var v=c.crate.max_version,pre=/-/.test(v);chip(v,'zcash_protocol (NU8)',pre?'pre-release, not final':'final release',!pre)});
-      gh('https://api.github.com/repos/umbriel-sys/zaino/releases?per_page=5',force).catch(function(){return []}).then(function(r){var z=(r||[]).filter(function(x){return !x.draft})[0];chip(z?z.tag_name.replace('zainod-',''):'—',z&&z.prerelease?'Zaino test release':'Zaino newest release',z?ago(z.published_at):'')});
+      fetch('https://crates.io/api/v1/crates/zcash_client_backend').then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(c){if(!c||!c.crate)return;var v=c.crate.max_version,pre=/-/.test(v);chip(v,'zcash_client_backend (sending)',pre?'pre-release, not final':'final release',pre)});
+      // Zaino tags its versions (zainod-X.Y.Z) without always making a GitHub release, so read the tags.
+      gh('https://api.github.com/repos/umbriel-sys/zaino/tags?per_page=50',force).catch(function(){return []}).then(function(r){
+        var v=(r||[]).map(function(t){return t.name}).filter(function(n){return /^zainod-\d+\.\d+\.\d+/.test(n)}).map(function(n){return n.replace('zainod-','')});
+        v.sort(function(a,b){var x=a.split(/[.-]/),y=b.split(/[.-]/);for(var i=0;i<3;i++){var d=(+x[i]||0)-(+y[i]||0);if(d)return -d}return a.length-b.length});
+        chip(v[0]||'—','Zaino newest',v[0]&&/-/.test(v[0])?'test version':'tagged release')});
     });
   }
   function downloads(force){
