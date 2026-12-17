@@ -261,23 +261,22 @@ body.stream .hide-stream{display:none!important}
   var whole = new Intl.NumberFormat("en-US");
   var compact = new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2});
 
-  // Headlines checked against their sources on Dec 6, 2026. Facts only, no price talk.
+  // Headlines checked against their sources on Dec 17, 2026. Facts only, no price talk.
   // Update this list by hand when the news moves on (the vote result, NU 8, new node releases).
   var CARDS = [
-    ["Coinholder vote","Open until Dec 8, 13:00 UTC: post-quantum signatures, an emergency pause for Ironwood if it were ever exploited, and closing Sapling to new deposits. A sentiment vote, through Vizor.","Zakura and partners"],
-    ["NU 8","The next upgrade, formerly called NU 7.1, is in the works: post-quantum transparent spends, and no new deposits into Sapling.","Zakura on GitHub"],
-    ["Node updates","Zakura 1.9.0 stops around Dec 10 and Zebra 7.2.0 around Dec 17, so every node updates before NU 8. Install the new release when it is out.","Zakura, Zebra"],
-    ["Zaino 0.11.0","The server between Zcash nodes and light wallets has a new release, out Dec 4.","Zaino on GitHub"],
+    ["NU 8 is live","Since Dec 17 at block 3,685,000: post-quantum signatures are part of the Zcash protocol.","Zcash Foundation"],
+    ["Node updates","NU 8 needs Zakura 1.10 or Zebra 8.0. Nodes without it no longer follow the chain.","Zakura, Zebra"],
+    ["Zaino 0.12.0","The server between Zcash nodes and light wallets now supports NU 8, out Dec 16.","Zaino on GitHub"],
     ["NU7","Live since Nov 6 at block 3,543,405. Blocks every 25 seconds, the 21 million cap unchanged.","The Block, CoinDesk"],
-    ["Zecky Lock it","A Zcash wallet for Mac and Windows. Your own node by choice. Now pays many people in one transaction. Free and open source.","zecky.app"],
+    ["Zecky Lock it","A Zcash wallet for Mac and Windows. Your own node by choice. Now pays many people in one transaction. Ready for NU 8. Free and open source.","zecky.app"],
     ["Shielded","About 29% of all ZEC sits in shielded pools.","A Zecky node, Dec 6"],
     ["Ironwood","The newest shielded pool holds about 25% of all ZEC, most of the shielded supply.","A Zecky node, Dec 6"],
     ["Go Max","Your own private Zcash node inside Lock it. Optional, one or two clicks.","zecky.app"],
     ["Sprout closed","NU7 ended the oldest shielded pool. About 12,224 ZEC there can no longer be spent.","The Block, CoinDesk"],
     ["Quantum","Shielded Labs' new Epoch team works on quantum-resistant cryptography for Zcash.","CoinDesk"],
-    ["Rock it","A full Zcash node at home on Umbrel, with an iPhone app to watch it.","zecky.app"],
+    ["Rock it","A full Zcash node at home on Umbrel, also for Zodl, Vizor, Cake and Zingo, with an iPhone app to watch it.","zecky.app"],
     ["Fees","Since NU7, 60% of fees go into a public reserve for future miner rewards.","The Block"],
-    ["Did you know?","The vote counts ZEC held at block 3,643,110. Coins bought after that block do not vote.","Zakura and partners"]
+    ["ZCG election","ZCAP chose three Zcash Community Grants committee members. Voting closed Dec 17.","Zcash Foundation"]
   ];
 
   // ---------------------------------------------------------------- background
