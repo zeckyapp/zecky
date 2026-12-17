@@ -57,6 +57,16 @@ footer a{white-space:nowrap}
 .btn-gold:hover{background:var(--gold-hi)}
 .btn-gold:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .cta-note{font-size:13px;color:var(--faint)}
+.status{display:inline-flex;align-items:center;gap:10px;margin:0;padding:7px 16px;border:1px solid rgba(212,166,87,.32);border-radius:999px;background:rgba(212,166,87,.05);font-size:13px;color:var(--paper);text-wrap:balance}
+.status .dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,166,87,.14)}
+.feat article.rockit{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:28px;padding:26px 28px;background:linear-gradient(135deg,rgba(236,232,223,.035),transparent 60%)}
+.rockit .rk-text{display:flex;flex-direction:column;gap:8px}
+.rockit h2{font-size:clamp(24px,3vw,32px)}
+.rockit .wallets{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:24rem;flex:none;margin:0;padding:0;list-style:none}
+.rockit .wallets li{padding:6px 13px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--paper);white-space:nowrap}
+.rockit .wallets li.own{border-color:rgba(212,166,87,.45);color:var(--gold)}
+@media (max-width:560px){.status{border-radius:16px;text-align:left;padding:9px 16px}}
+@media (max-width:820px){.feat article.rockit{flex-direction:column;align-items:flex-start;padding:22px}.rockit .wallets{justify-content:flex-start;max-width:none}}
 .cta-link{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(212,166,87,.5);margin-left:4px;white-space:nowrap}.cta-link:hover{color:var(--gold-hi)}
 .feat p.req{font-size:13px;color:var(--faint)}
 .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
@@ -188,15 +198,14 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
       <p class="eyebrow">Zecky · Zcash wallet</p>
       <h1>Lock it<span>.</span></h1>
       <p class="lede">A calm, private Zcash wallet for savings, locked by your computer and, if you like, a security key. On Mac and Windows, your own Zcash node is one click away. Free and open source.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Ready for NU8: Mac and iPhone send again, Windows in its next beta.</p>
       <div class="cta">
         <div class="cta-row">
           <a class="btn-gold" href="mac.html">Try the Mac beta</a>
           <a class="btn-line" href="windows.html">Try the Windows beta</a>
         </div>
         <span class="cta-note">Free and open source · Mac with Apple silicon, macOS 13+ · Windows 10 or 11</span>
-        <span class="cta-note">Ready for NU8: Mac and iPhone send again, Windows follows in its next beta.</span>
-        <span class="cta-note">Early versions: small amounts only, and tell us what you find.</span>
-        <span class="cta-note">On iPhone, Lock it and Rock it are in TestFlight. <a class="cta-link" href="signup.html?test=iphone,rockitios">Sign up to test</a></span>
+        <span class="cta-note">Beta: small amounts only, and tell us what you find.</span>
       </div>
     </div>
 
@@ -208,7 +217,10 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
       <article><span class="k">Signing device</span><h2>Sign on Keystone or Cupcake.</h2><p>Lock it prepares the payment, the device signs it. The keys never touch your computer.</p></article>
       <article><span class="k">Time lock</span><h2>A delay you choose.</h2><p>Set it on a calm day. It slows down anyone in a hurry, including you.</p></article>
       <article><span class="k">Genuine node</span><h2>Checks it's really your node.</h2><p>On Mac, Lock it checks that Go Max runs unmodified code. Experimental.</p></article>
-      <article><span class="k">Rock it</span><h2>Your Zcash node at home, on Umbrel.</h2><p>For Lock it, and also for Zodl, Vizor, Cake and Zingo. At home, or from outside over your own private address. Rock it holds no Zcash.</p></article>
+      <article class="rockit">
+        <div class="rk-text"><span class="k">Rock it · for Umbrel</span><h2>Your Zcash node at home.</h2><p>A full Zcash node on your Umbrel, for Lock it and the wallets you already use. At home, or from outside over your own private address. Rock it holds no Zcash.</p><p class="req">On iPhone, Lock it and Rock it are in TestFlight. <a class="cta-link" href="signup.html?test=iphone,rockitios">Sign up to test</a></p></div>
+        <ul class="wallets" aria-label="Wallets that sync from Rock it"><li class="own">Lock it</li><li>Zodl</li><li>Vizor</li><li>Cake</li><li>Zingo</li></ul>
+      </article>
     </section>
 
     <div class="mores">
