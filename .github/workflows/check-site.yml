@@ -1,0 +1,20 @@
+# Fails if an edited page's inline script is no longer allowed by its CSP,
+# because the browser would then block that script without any visible error.
+name: Check site
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  csp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every inline script is allowed by its page's CSP
+        run: python3 scripts/check-csp.py
