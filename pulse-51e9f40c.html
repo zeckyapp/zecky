@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-sny5X6z0qyvK35/PlD7Y/TaIkVToZkIMlaon/s+wFWk='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-vaLwHw6axEJd4M4SKtNK/ARn8X9+nOcxAf9J5V9HxUs='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -254,9 +254,9 @@ td:last-child{text-align:right;color:var(--paper)}
   function showDelta(el,d){if(d===null){el.textContent='';return}el.textContent=(d>0?'+':'')+d+' since yesterday';el.className='delta'+(d>0?'':' flat')}
   // Asks GitHub at most once per 10 minutes per address; falls back to the last answer when GitHub's hourly limit is reached.
   var limited=null;
-  function gh(url,force){
+  function gh(url,force,ttl){
     var key='pulse-cache:'+url,c=get(key);
-    if(c&&!force&&Date.now()-c.t<600000)return Promise.resolve(c.d);
+    if(c&&!force&&Date.now()-c.t<(ttl||600000))return Promise.resolve(c.d);
     return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){
       if(r.ok)return r.json().then(function(d){put(key,{t:Date.now(),d:d});return d});
       if((r.status===403||r.status===429)&&c){limited=limited?Math.min(limited,c.t):c.t;return c.d}
@@ -442,6 +442,8 @@ td:last-child{text-align:right;color:var(--paper)}
   }
   // Public repos only. Each row shows the newest signed BLAKE3 tag (name ends in +b3-<52 characters>)
   // and how far the branch has moved since; a new release wants a new tag.
+  // Tags change rarely, so these answers are kept for six hours (Refresh still forces a new look).
+  var SEAL_TTL=6*3600000;
   var SEALED=[['Lock it for Mac','zecky-app/zecky-lock-it-mac','main'],['Lock it for Windows','zecky-app/zecky-lock-it-windows','main'],['zecky.app','zeckyapp/zecky','main'],['Zectastic','snackie2025/zectastic','main'],['Rock it','zeckyapp/rock-it','main']];
   function sealed(force){
     var box=$('sealed'),rows=[],left=SEALED.length;
@@ -449,24 +451,24 @@ td:last-child{text-align:right;color:var(--paper)}
       rows.sort(function(a,b){return a.i-b.i}).forEach(function(r){item(box,r.pill,r.cls,r.title,r.href,r.meta)});}
     SEALED.forEach(function(x,i){
       var api='https://api.github.com/repos/'+x[1];
-      gh(api+'/git/matching-refs/tags/',force).then(function(refs){
+      gh(api+'/git/matching-refs/tags/',force,SEAL_TTL).then(function(refs){
         var tags=(refs||[]).filter(function(r){return /\+b3-[0-9a-z]{52}$/.test(r.ref)}).slice(-5);
         if(!tags.length){rows.push({i:i,pill:'No tag',cls:'closed',title:x[0],href:'https://github.com/'+x[1]+'/tags',meta:'No git-bolt tag yet'});return done()}
         return Promise.all(tags.map(function(t){var name=t.ref.replace('refs/tags/','');
-          return gh(api+'/compare/'+encodeURIComponent(name)+'...'+x[2],force).then(function(c){return {t:t,name:name,c:c}}).catch(function(){return null})}))
+          return gh(api+'/compare/'+encodeURIComponent(name)+'...'+x[2],force,SEAL_TTL).then(function(c){return {t:t,name:name,c:c}}).catch(function(){return null})}))
         .then(function(list){
           list=list.filter(function(v){return v&&v.c&&v.c.status});
-          if(!list.length)throw new Error('compare');
+          if(!list.length)throw new Error('GitHub limit reached, try again within the hour');
           list.sort(function(a,b){return (a.c.ahead_by+a.c.behind_by)-(b.c.ahead_by+b.c.behind_by)});
           var v=list[0],c=v.c,short=v.name.replace(/(\+b3-)(.{8}).*/,'$1$2…');
-          var sig=v.t.object.type==='tag'?gh(api+'/git/tags/'+v.t.object.sha,force).then(function(o){return o.verification&&o.verification.verified}).catch(function(){return null}):Promise.resolve(false);
+          var sig=v.t.object.type==='tag'?gh(api+'/git/tags/'+v.t.object.sha,force,SEAL_TTL).then(function(o){return o.verification&&o.verification.verified}).catch(function(){return null}):Promise.resolve(false);
           return sig.then(function(ok){
             var where=c.status==='identical'?'matches '+x[2]:c.status==='ahead'?x[2]+' is '+c.ahead_by+' commit'+(c.ahead_by===1?'':'s')+' past this tag':c.status==='behind'?'tag is ahead of '+x[2]:'tag is not on '+x[2];
             rows.push({i:i,pill:c.status==='identical'?'Sealed':c.status==='ahead'?c.ahead_by+' new':'Check',cls:c.status==='identical'?'ok':c.status==='ahead'?'open':'no',
               title:x[0]+' · '+short,href:'https://github.com/'+x[1]+'/tree/'+encodeURIComponent(v.name),
               meta:(ok?'Signed, verified':ok===false?'Not signed':'Signature not checked')+' · '+where});done()});
         });
-      }).catch(function(){rows.push({i:i,pill:'?',cls:'closed',title:x[0],href:'https://github.com/'+x[1]+'/tags',meta:'Could not load'});done()});
+      }).catch(function(e){rows.push({i:i,pill:'?',cls:'closed',title:x[0],href:'https://github.com/'+x[1]+'/tags',meta:(e&&/limit/.test(e.message))?e.message:'Could not load'});done()});
     });
   }
   var force=false;
