@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-EeBbMRiBJWWc+xZCNXOlgHexKV6xPCXjatiz+5CmrIA='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-uvDqI0A9h1Fx9csNKHLYoBnodDG3WffpK8Dsnx4iyuw='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -229,7 +229,9 @@ td:last-child{text-align:right;color:var(--paper)}
   var REPOS=[['Mac','zecky-app/zecky-lock-it-mac'],['Windows','zecky-app/zecky-lock-it-windows'],['Engine','zecky-app/zecky-engine'],['iPhone','zecky-app/zecky-lock-it'],['Rock it','zeckyapp/rock-it']];
   var WATCH=[['Our ZCG grant','ZcashCommunityGrants/zcashcommunitygrants/issues/648'],['Shielded Labs onion indexer','ShieldedLabs/zero-indexer/issues/40'],['Trezor shielded Zcash','trezor/trezor-firmware/pulls/2472'],['Zakura transparent indexes','zakura-core/zakura/issues/2516']];
   // What Zecky ships today. Update these when a new Zakura goes into the apps.
-  var SHIPPED_ZAKURA='v1.10.0';
+  var SHIPPED_ZAKURA='v1.10.2';
+  // The git-bolt version on the build Mac. Change it after each `cargo install git-bolt --locked`.
+  var GITBOLT_MINE='5.0.0';
   var EOS_FILE='crates/zakurad/src/components/sync/end_of_support.rs', BLOCK_SECONDS=25;
   var $=function(id){return document.getElementById(id)};
   function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
@@ -314,6 +316,11 @@ td:last-child{text-align:right;color:var(--paper)}
         var v=(r||[]).map(function(t){return t.name}).filter(function(n){return /^zainod-\d+\.\d+\.\d+/.test(n)}).map(function(n){return n.replace('zainod-','')});
         v.sort(function(a,b){var x=a.split(/[.-]/),y=b.split(/[.-]/);for(var i=0;i<3;i++){var d=(+x[i]||0)-(+y[i]||0);if(d)return -d}return a.length-b.length});
         chip(v[0]||'—','Zaino newest',v[0]&&/-/.test(v[0])?'test version':'tagged release')});
+      // git-bolt tags carry a BLAKE3 digest after '+' (v5.0.0+b3-…); show the plain version.
+      gh('https://api.github.com/repos/servil-software-factory/git-bolt/releases?per_page=5',force).catch(function(){return []}).then(function(r){
+        var g=(r||[]).filter(function(x){return !x.draft&&!x.prerelease})[0];if(!g)return;
+        var v=g.tag_name.replace(/^v/,'').split('+')[0],old=v!==GITBOLT_MINE;
+        chip(v,'git-bolt newest',old?'you run '+GITBOLT_MINE+' · '+ago(g.published_at):'up to date · '+ago(g.published_at),old)});
     });
   }
   function downloads(force){
