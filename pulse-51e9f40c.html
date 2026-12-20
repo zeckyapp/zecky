@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-zDYQzr7K0pnakAXKk+ixROu+l0nSHKhMyPAYih6N7OQ='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-sny5X6z0qyvK35/PlD7Y/TaIkVToZkIMlaon/s+wFWk='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -198,6 +198,11 @@ td:last-child{text-align:right;color:var(--paper)}
   <section class="plate" aria-labelledby="h-repo">
     <p class="k" id="h-repo">Open code on GitHub</p>
     <div class="repos" id="repos"></div>
+  </section>
+
+  <section class="plate" aria-labelledby="h-seal">
+    <p class="k" id="h-seal">Sealed with git-bolt</p>
+    <ul class="list" id="sealed"><li class="empty">Loading…</li></ul>
   </section>
 
   <section class="plate" aria-labelledby="h-watch">
@@ -435,10 +440,39 @@ td:last-child{text-align:right;color:var(--paper)}
       $('g-open').textContent=open;$('g-ask').textContent=ask?money(ask):'—';$('g-dec').textContent=dec;status();
     }).catch(function(){g.textContent='';g.appendChild(el('li','empty','Could not load the applications.'))});
   }
+  // Public repos only. Each row shows the newest signed BLAKE3 tag (name ends in +b3-<52 characters>)
+  // and how far the branch has moved since; a new release wants a new tag.
+  var SEALED=[['Lock it for Mac','zecky-app/zecky-lock-it-mac','main'],['Lock it for Windows','zecky-app/zecky-lock-it-windows','main'],['zecky.app','zeckyapp/zecky','main'],['Zectastic','snackie2025/zectastic','main'],['Rock it','zeckyapp/rock-it','main']];
+  function sealed(force){
+    var box=$('sealed'),rows=[],left=SEALED.length;
+    function done(){if(--left)return;box.textContent='';
+      rows.sort(function(a,b){return a.i-b.i}).forEach(function(r){item(box,r.pill,r.cls,r.title,r.href,r.meta)});}
+    SEALED.forEach(function(x,i){
+      var api='https://api.github.com/repos/'+x[1];
+      gh(api+'/git/matching-refs/tags/',force).then(function(refs){
+        var tags=(refs||[]).filter(function(r){return /\+b3-[0-9a-z]{52}$/.test(r.ref)}).slice(-5);
+        if(!tags.length){rows.push({i:i,pill:'No tag',cls:'closed',title:x[0],href:'https://github.com/'+x[1]+'/tags',meta:'No git-bolt tag yet'});return done()}
+        return Promise.all(tags.map(function(t){var name=t.ref.replace('refs/tags/','');
+          return gh(api+'/compare/'+encodeURIComponent(name)+'...'+x[2],force).then(function(c){return {t:t,name:name,c:c}}).catch(function(){return null})}))
+        .then(function(list){
+          list=list.filter(function(v){return v&&v.c&&v.c.status});
+          if(!list.length)throw new Error('compare');
+          list.sort(function(a,b){return (a.c.ahead_by+a.c.behind_by)-(b.c.ahead_by+b.c.behind_by)});
+          var v=list[0],c=v.c,short=v.name.replace(/(\+b3-)(.{8}).*/,'$1$2…');
+          var sig=v.t.object.type==='tag'?gh(api+'/git/tags/'+v.t.object.sha,force).then(function(o){return o.verification&&o.verification.verified}).catch(function(){return null}):Promise.resolve(false);
+          return sig.then(function(ok){
+            var where=c.status==='identical'?'matches '+x[2]:c.status==='ahead'?x[2]+' is '+c.ahead_by+' commit'+(c.ahead_by===1?'':'s')+' past this tag':c.status==='behind'?'tag is ahead of '+x[2]:'tag is not on '+x[2];
+            rows.push({i:i,pill:c.status==='identical'?'Sealed':c.status==='ahead'?c.ahead_by+' new':'Check',cls:c.status==='identical'?'ok':c.status==='ahead'?'open':'no',
+              title:x[0]+' · '+short,href:'https://github.com/'+x[1]+'/tree/'+encodeURIComponent(v.name),
+              meta:(ok?'Signed, verified':ok===false?'Not signed':'Signature not checked')+' · '+where});done()});
+        });
+      }).catch(function(){rows.push({i:i,pill:'?',cls:'closed',title:x[0],href:'https://github.com/'+x[1]+'/tags',meta:'Could not load'});done()});
+    });
+  }
   var force=false;
   function load(){
     limited=null;news=0;urgent=0;$('checked').textContent='Checking…';$('checked').className='';
-    network(force);watching(force);code(force);mentions(force);grants(force);
+    network(force);watching(force);code(force);sealed(force);mentions(force);grants(force);
     downloads(force).then(function(){var tm=function(t){return new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
       $('checked').textContent=limited?'GitHub limit · from '+tm(limited):'Checked '+tm(Date.now());status()})
       .catch(function(e){$('checked').className='err';$('checked').textContent=e.message||'Could not reach GitHub';status()});
