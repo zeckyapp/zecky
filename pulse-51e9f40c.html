@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-jbZiGhds0TCgLu9EbmNsQVldSRDGrG9si1XEvLFNMCQ='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-xo3I7d2ieDcrAm9RRK4tff90B0YUgB8azhe7T4Ttixo='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -324,7 +324,10 @@ td:last-child{text-align:right;color:var(--paper)}
       // git-bolt tags carry a BLAKE3 digest after '+' (v5.0.0+b3-…); show the plain version.
       gh('https://api.github.com/repos/servil-software-factory/git-bolt/releases?per_page=5',force).catch(function(){return []}).then(function(r){
         var g=(r||[]).filter(function(x){return !x.draft&&!x.prerelease})[0];if(!g)return;
-        var v=g.tag_name.replace(/^v/,'').split('+')[0],old=v!==GITBOLT_MINE;
+        var v=g.tag_name.replace(/^v/,'').split('+')[0];
+        // An answer kept from before a GitHub limit can be older than what runs here: never show it as newer.
+        var a=v.split('.'),b=GITBOLT_MINE.split('.'),c=0;for(var i=0;i<3&&!c;i++)c=(+a[i]||0)-(+b[i]||0);
+        if(c<0)v=GITBOLT_MINE;var old=v!==GITBOLT_MINE;
         chip(v,'git-bolt newest',old?'you run '+GITBOLT_MINE+' · '+ago(g.published_at):'up to date · '+ago(g.published_at),old)});
     });
   }
