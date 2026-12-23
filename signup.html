@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src https://hcaptcha.com https://*.hcaptcha.com; form-action https://api.web3forms.com; script-src 'self' 'sha256-ln/brjF+6lwCqISRSUfjlgq28YVPMm9NnjPlB7EqBg8=' https://web3forms.com https://hcaptcha.com https://*.hcaptcha.com; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://hcaptcha.com https://*.hcaptcha.com; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src https://hcaptcha.com https://*.hcaptcha.com; form-action https://api.web3forms.com; script-src 'self' https://web3forms.com https://hcaptcha.com https://*.hcaptcha.com 'sha256-gzbmDhFtYstw8yy37tItfYUU1KUYprppTg8MtY/waWg='; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign up · Zecky</title>
 <meta name="description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free and open source. Out now for Mac and Windows.">
@@ -176,14 +176,14 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
       <svg width="22" height="28" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>
       Zecky
     </div>
-    <span class="hd-end"><a class="sup-link" href="/#support">Support</a><span class="tag">Lock it · beta</span></span>
+    <span class="hd-end"><a class="sup-link" href="/#support">Support</a><span class="tag">Lock it</span></span>
   </header>
 
   <main>
     <div class="copy">
       <p class="eyebrow">Zecky · Zcash wallet</p>
       <h1>Test with us<span>.</span></h1>
-      <p class="lede">Lock it is in beta on Mac and Windows, with a new beta every Saturday. On iPhone, Lock it and Rock it are in TestFlight. Testers get each version first and help shape it. Free and open source.</p>
+      <p class="lede">Lock it 0.6.0 is out for Mac and Windows. On iPhone, Lock it and Rock it are in TestFlight. Testers get each version first and help shape it. Free and open source.</p>
     </div>
 
     <div class="wait" id="waitlist">
@@ -193,7 +193,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
         <label><input type="checkbox" name="notify_windows" value="yes" form="wait-form"><span>Test Lock it on Windows <small>We email you each new version.</small></span></label>
         <label><input type="checkbox" name="test_lockit" value="yes" form="wait-form"><span>Test Lock it on my iPhone <small>We email you the TestFlight invite.</small></span></label>
         <label><input type="checkbox" name="test_rockitios" value="yes" form="wait-form"><span>Test Rock it on my iPhone <small>Watches your own node, on Umbrel or Go Max. We email you the TestFlight invite.</small></span></label>
-        <label><input type="checkbox" name="updates" value="yes" form="wait-form"><span>Zecky updates <small>A short email when a new beta is out. At most once a week.</small></span></label>
+        <label><input type="checkbox" name="updates" value="yes" form="wait-form"><span>Zecky updates <small>A short email when a new version is out. At most once a week.</small></span></label>
         <label hidden><input type="checkbox" name="test_rockit" value="yes" form="wait-form"><span>Test Rock it on my Umbrel</span></label>
         <label hidden><input type="checkbox" name="test_flipit" value="yes" form="wait-form"><span>Test Flip it on my iPhone</span></label>
       </fieldset>
@@ -208,7 +208,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
         <div class="captcha h-captcha" data-captcha="true" data-theme="dark"></div>
       </form>
       <p class="wait-msg" role="status" aria-live="polite"></p>
-      <p class="wait-note">Testing means: use it with a small amount, and tell us what is unclear or broken. Just reply to any email.</p>
+      <p class="wait-note">Testing means: tell us what is unclear or broken. Just reply to any email.</p>
       <p class="wait-note"><a href="./">Back to Zecky</a> · Only your email. Unsubscribe anytime. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
     </div>
 
@@ -257,7 +257,7 @@ footer a:hover{color:var(--gold-hi);border-bottom-color:var(--gold-hi)}
       .then(function(r){return r.json();})
       .then(function(d){
         if(d&&d.success){form.style.display='none';pick.hidden=true;
-          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it for iPhone');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(flipit.checked)parts.push('your TestFlight invite for Flip it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');if(rockitios.checked)parts.push('your TestFlight invite for Rock it');if(windows.checked)parts.push('each new Lock it for Windows version');if(updates.checked)parts.push('a short note when a new beta is out');
+          var parts=[];if(lockit.checked)parts.push('your TestFlight invite for Lock it for iPhone');if(lockitmac.checked)parts.push('your TestFlight invite for Lock it for Mac');if(flipit.checked)parts.push('your TestFlight invite for Flip it');if(rockit.checked)parts.push('how to install Rock it on your Umbrel');if(rockitios.checked)parts.push('your TestFlight invite for Rock it');if(windows.checked)parts.push('each new Lock it for Windows version');if(updates.checked)parts.push('a short note when a new version is out');
           msg.textContent=parts.length?'Thank you, you’re signed up. We’ll email you '+parts.join(' and ')+' soon.':'Thank you, you’re signed up. We’ll be in touch, quietly.';}
         else{throw new Error((d&&d.message)||'');}
       })
