@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-bXa6z9IgbCqeqtGUfKI1bkGyKFOFFuZcqVfekATo24c='; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-xBVPsciADgbhWyh+rj6J326R1Owc/0kHtGtKNPo1+Fs='; connect-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14161C">
@@ -61,7 +61,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
       <svg width="22" height="28" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="M9 7H31L9 39H31" stroke="#D4A657" stroke-width="4" stroke-linecap="square"/><path d="M14 48H26" stroke="#D4A657" stroke-width="3" stroke-linecap="round"/></svg>
       Zecky <small>Check it</small>
     </a>
-    <nav aria-label="Page"><a class="opt" href="#top10">The 10 scams</a><a class="opt" href="#rules">4 rules</a><a href="./">Zecky home</a></nav>
+    <nav aria-label="Page"><a class="opt" href="#rules">4 rules</a><a class="opt" href="#top10">The 10 scams</a><a href="./">Zecky home</a></nav>
   </div>
 </header>
 
@@ -173,32 +173,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </section>
 
 <style>
-.top10{padding:24px 0 40px}
-.top10 h2,.rules h2,.about h2{font-size:clamp(34px,5vw,56px);margin:0 0 10px;line-height:1}
-.top10 .sub{color:var(--muted);max-width:44rem;margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
-.sc{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--ink-2);display:flex;flex-direction:column;gap:10px}
-.sc .hd{display:flex;align-items:baseline;gap:12px}
-.sc .n{font-family:Newsreader,Georgia,serif;font-size:34px;color:var(--gold);line-height:1;flex:none}
-.sc h3{margin:0;font-size:21px;font-weight:600;line-height:1.25}
-.sc .ch{font-size:14px;color:var(--faint);margin:0}
-.sc p{margin:0;font-size:16px}
-.sc .k{color:var(--muted)}
-.sc .safe{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:16px}
-.sc .safe b{color:var(--ok);font-weight:600}
-.note{font-size:14px;color:var(--faint);margin:22px 0 0;max-width:60rem}
-</style>
-<section class="top10" id="top10">
-  <div class="wrap">
-    <h2 class="serif">The 10 scams everyone should know</h2>
-    <p class="sub">They reach grandparents, students and business owners alike, by phone, text, ads, apps and email. Each one has a tell, and each one has a safe move.</p>
-    <div class="grid" id="grid"></div>
-    <p class="note">Ranked by how often people report them and how much they lose, from the 2025 reports to the US Federal Trade Commission, the <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI Internet Crime Report 2025</a> and INTERPOL's Global Financial Fraud Threat Assessment 2026. The same tricks show up all over the world.</p>
-  </div>
-</section>
-
-<style>
-.rules{padding:40px 0}
+.rules{padding:8px 0 56px}
 .rl{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
 .rl li{border-top:2px solid var(--gold);padding-top:14px}
 .rl b{display:block;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:26px;line-height:1.15;margin-bottom:6px}
@@ -217,8 +192,45 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </section>
 
 <style>
+.top10{padding:24px 0 48px}
+.top10 h2,.rules h2,.about h2{font-size:clamp(34px,5vw,56px);margin:0 0 10px;line-height:1}
+.top10 .sub{color:var(--muted);max-width:40rem;margin:0 0 30px}
+.clock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:820px){.clock{grid-template-columns:minmax(0,1fr);gap:26px}}
+.ring{position:relative;width:min(100%,480px);aspect-ratio:1;justify-self:center}
+.ring::before{content:"";position:absolute;inset:9%;border-radius:50%;border:1px dashed rgba(212,166,87,.35)}
+.ring .mid{position:absolute;inset:24%;border-radius:50%;background:radial-gradient(circle,rgba(212,166,87,.16),rgba(212,166,87,.02) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
+.ring .mid .big{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(56px,11vw,96px);line-height:.9;color:var(--gold)}
+.ring .mid .nm{font-family:Newsreader,Georgia,serif;font-size:clamp(17px,2.4vw,22px);line-height:1.15;margin-top:6px}
+.dot{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--field);background:var(--ink-2);color:var(--paper);font-family:Newsreader,Georgia,serif;font-size:clamp(18px,2.6vw,24px);display:grid;place-items:center;transition:transform .2s,background .2s}
+.dot:hover{border-color:var(--gold)}
+.dot[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:translate(-50%,-50%) scale(1.12)}
+.detail .ch{font-size:15px;color:var(--faint);margin:0 0 8px}
+.detail h3{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 14px}
+.detail p{margin:0 0 12px}
+.detail .k{color:var(--gold);font-weight:600}
+.detail .safe .k{color:var(--ok)}
+.nav10{display:flex;gap:10px;margin-top:18px}
+.nav10 button{width:48px;height:48px;border-radius:50%;border:1px solid var(--field);background:none;color:var(--paper);font-size:20px}
+.nav10 button:hover{border-color:var(--gold)}
+.note{font-size:14px;color:var(--faint);margin:30px 0 0;max-width:60rem}
+</style>
+<section class="top10" id="top10">
+  <div class="wrap">
+    <h2 class="serif">The 10 scams everyone should know</h2>
+    <p class="sub">Number 1 reaches the most people. Tap a number to see how it gets to you, the tell, and the safe move.</p>
+    <div class="clock">
+      <div class="ring" id="ring"><div class="mid"><span class="big" id="bigN">1</span><span class="nm" id="bigName"></span></div></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+    <p class="note">Ranked by how often people report them and how much they lose, from the 2025 reports to the US Federal Trade Commission, the <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">FBI Internet Crime Report 2025</a> and INTERPOL's Global Financial Fraud Threat Assessment 2026. The same tricks show up all over the world.</p>
+  </div>
+</section>
+
+
+<style>
 .about{padding:40px 0 20px}
-.ab{border:1px solid rgba(212,166,87,.3);border-radius:22px;padding:30px;background:radial-gradient(80% 120% at 100% 0%,rgba(212,166,87,.12),transparent 60%),var(--ink-2);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:center}
+.ab{border-top:1px solid var(--line);padding-top:36px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:center}
 @media(max-width:780px){.ab{grid-template-columns:minmax(0,1fr)}}
 .ab p{margin:0 0 10px;color:var(--muted)}
 .ab .row{justify-content:flex-start}
@@ -315,7 +327,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 if(location.hash==="#sent") $("sent").classList.add("on");
 
-$("grid").innerHTML=OV.map((o,j)=>`<article class="sc"><div class="hd"><span class="n">${j+1}</span><h3>${esc(o[0])}</h3></div><p class="ch">${esc(o[1])}</p><p><span class="k">The tell:</span> ${esc(o[2])}</p><p class="safe"><b>Safe move:</b> ${esc(Q[j].o[Q[j].ok])}</p></article>`).join("");
+let sel=0;
+$("ring").insertAdjacentHTML("beforeend",OV.map((o,j)=>{const a=(j/OV.length)*2*Math.PI-Math.PI/2;return `<button class="dot" data-sc="${j}" aria-label="${j+1}: ${esc(o[0])}" style="left:${50+41*Math.cos(a)}%;top:${50+41*Math.sin(a)}%">${j+1}</button>`;}).join(""));
+function showSc(j){
+  sel=(j+OV.length)%OV.length; const o=OV[sel];
+  document.querySelectorAll(".dot").forEach((d,k)=>d.setAttribute("aria-pressed",k===sel));
+  $("bigN").textContent=sel+1; $("bigName").textContent=o[0].replace(/^The /,"");
+  $("detail").innerHTML=`<p class="ch">${esc(o[1])}</p><h3>${esc(o[0])}</h3><p><span class="k">The tell:</span> ${esc(o[2])}</p><p class="safe"><span class="k">Safe move:</span> ${esc(Q[sel].o[Q[sel].ok])}.</p><div class="nav10"><button id="pv" aria-label="Previous scam">‹</button><button id="nv" aria-label="Next scam">›</button></div>`;
+}
+showSc(0);
 
 function bar(){return `<div class="progress">${Q.map((_,j)=>`<i class="${j<st.i?"done":j===st.i?"now":""}"></i>`).join("")}</div>`;}
 
@@ -376,6 +396,9 @@ function go(){ $("check").scrollIntoView({block:"start"}); }
 
 document.addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.sc!==undefined){showSc(+b.dataset.sc);return;}
+  if(b.id==="pv"){showSc(sel-1);return;}
+  if(b.id==="nv"){showSc(sel+1);return;}
   if(b.classList.contains("start")){ st={step:"who",who:null,i:0,picks:[],first:b.dataset.first}; render(); go(); return; }
   if(b.dataset.who){ st.who=b.dataset.who; st.step="q"; render(); go(); return; }
   if(b.classList.contains("opt")&&!b.disabled){ st.picks[st.i]=+b.dataset.j; render(); return; }
