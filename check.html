@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-xBVPsciADgbhWyh+rj6J326R1Owc/0kHtGtKNPo1+Fs='; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-qPnpMnFQUcrzFEEwpW84+TTN7RyX8FVHBOn0Fa/915Q='; connect-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14161C">
@@ -104,6 +104,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
       <h1 class="serif">Would you <b>pick up?</b></h1>
       <p class="lede">Your phone rings and it says <strong>“Your bank”</strong>. Most people answer. This is how the most common scam in the world starts. <strong>Check it</strong> walks you through the ten scams that catch people most, in three minutes.</p>
       <ul class="promise"><li>10 taps, no typing</li><li>No sign-up</li><li>Nothing saved or tracked</li></ul>
+      <p style="margin:22px 0 0;font-size:16px"><a href="#send" style="color:var(--gold-hi)">Or send it straight to someone you care about</a></p>
     </div>
     <div class="ph" aria-label="Incoming call">
       <div class="notch"></div>
@@ -167,6 +168,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .res ul{margin:0 0 18px;padding-left:22px}.res li{margin-bottom:8px}
 .msg{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;font-size:16px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.shr{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.shr a,.shr button{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--field);background:var(--ink);color:var(--paper);text-decoration:none;font-size:16px}
+.shr a:hover,.shr button:hover{border-color:var(--gold)}
+.shr .wa{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
 </style>
 <section class="checkband" id="check" aria-live="polite">
   <div class="wrap"><div class="card" id="quiz"></div></div>
@@ -237,13 +242,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 footer{margin:56px auto 32px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{color:var(--muted)}
 </style>
-<section class="about">
+<section class="about" id="send">
   <div class="wrap">
     <div class="ab">
       <div>
         <h2 class="serif">Free, from Zecky</h2>
         <p>Zecky makes quiet, free and open-source tools to keep what is yours safe. Check it is a free extra for everyone: no account, no ads, nothing for sale, and nothing you tap is saved or sent anywhere.</p>
         <p>If it helped you, pass it on. That's the whole idea.</p>
+        <div id="sendTop"></div>
       </div>
       <div class="row"><a class="go" href="#check" id="again-top">Do the check</a><a class="ghost" href="./">About Zecky</a></div>
     </div>
@@ -327,6 +333,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 if(location.hash==="#sent") $("sent").classList.add("on");
 
+$("sendTop").innerHTML=shareRow(WHO.friend.msg);
 let sel=0;
 $("ring").insertAdjacentHTML("beforeend",OV.map((o,j)=>{const a=(j/OV.length)*2*Math.PI-Math.PI/2;return `<button class="dot" data-sc="${j}" aria-label="${j+1}: ${esc(o[0])}" style="left:${50+41*Math.cos(a)}%;top:${50+41*Math.sin(a)}%">${j+1}</button>`;}).join(""));
 function showSc(j){
@@ -372,7 +379,6 @@ function result(){
   const lv=score===Q.length?2:score>=7?1:0;
   const missed=Q.filter((q,j)=>st.picks[j]!==q.ok);
   const w=WHO[st.who||"me"];
-  const msg=w.msg+" "+SHARE_URL;
   const forWhom = st.who==="parent"?"Send it to your mum or dad":st.who==="child"?"Send it to your child":st.who==="friend"?"Send it to your friend":"Send it to someone you care about";
   $("quiz").innerHTML=`<div class="res">
     <div class="badge">
@@ -385,13 +391,25 @@ function result(){
       <p style="margin:0 0 16px;font-size:19px">${LV[lv][1]}</p>
       ${missed.length?`<h3>The tricks to remember</h3><ul>${missed.map(q=>`<li>${esc(q.tip)}</li>`).join("")}</ul>`:`<p>You caught every trick. Most people miss at least one.</p>`}
       <h3>${forWhom}</h3>
-      <div class="msg" id="msg">${esc(msg)}</div>
-      <div class="row"><button class="go" id="cp">Copy message</button><button class="ghost" id="ag">Start again</button></div>
+      <div class="msg" id="msg">${esc(w.msg)}</div>
+      ${shareRow(w.msg)}
+      <div class="row"><button class="ghost" id="ag">Start again</button></div>
       <p id="cpd" role="status" style="font-size:15px;color:var(--muted);margin:10px 0 0"></p>
     </div>
   </div>`;
 }
 
+function shareRow(text){
+  const e=encodeURIComponent, base=SHARE_URL, t=text+" "+base;
+  return `<div class="shr">
+    <a class="wa" href="https://wa.me/?text=${e(t)}" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="sms:?&body=${e(t)}">Text message</a>
+    <a href="mailto:?subject=${e("Can you do this 3-minute scam check?")}&body=${e(t)}">Email</a>
+    <a href="https://t.me/share/url?url=${e(base)}&text=${e(text)}" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://x.com/intent/post?text=${e(t)}" target="_blank" rel="noopener">X</a>
+    <button class="cpy" data-t="${esc(t)}">Copy message</button>
+  </div>`;
+}
 function go(){ $("check").scrollIntoView({block:"start"}); }
 
 document.addEventListener("click",e=>{
@@ -404,10 +422,10 @@ document.addEventListener("click",e=>{
   if(b.classList.contains("opt")&&!b.disabled){ st.picks[st.i]=+b.dataset.j; render(); return; }
   if(b.id==="nx"){ st.i++; render(); go(); return; }
   if(b.id==="ag"){ st={step:"who",who:null,i:0,picks:[],first:null}; render(); go(); return; }
-  if(b.id==="cp"){
-    const txt=$("msg").textContent;
-    const sel=()=>{const r=document.createRange();r.selectNodeContents($("msg"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cpd").textContent="Selected. Copy it and paste it into a message.";};
-    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>{$("cpd").textContent="Copied. Paste it into WhatsApp, a text or an email.";},sel); else sel();
+  if(b.classList.contains("cpy")){
+    const txt=b.dataset.t, st2=b.closest(".shr").nextElementSibling;
+    const done=m=>{const s=document.getElementById("cpd")||null; if(s) s.textContent=m; b.textContent="Copied";};
+    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>done("Copied. Paste it into any message."),()=>{b.textContent="Select and copy the text above";}); else b.textContent="Select and copy the text above";
   }
 });
 render();
