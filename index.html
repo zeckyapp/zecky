@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-lT5fOlg266/pKXEMGtFJmDMp++tiHu9G0PMfWrJ/BuA='; connect-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zecky Lock it</title>
-<meta name="description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free and open source. Out now for Mac and Windows.">
+<title>Zecky: the safe front door to Zcash</title>
+<meta name="description" content="Zecky: the safe front door to Zcash. Spot the scam with Check it, keep your coins safe with Lock it. Free and open source, for Mac and Windows.">
 <meta name="theme-color" content="#14161C">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="Zecky Lock it">
-<meta property="og:description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free and open source. Out now for Mac and Windows.">
+<meta property="og:title" content="Zecky: the safe front door to Zcash">
+<meta property="og:description" content="Zecky: the safe front door to Zcash. Spot the scam with Check it, keep your coins safe with Lock it. Free and open source, for Mac and Windows.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zecky.app/">
 <meta property="og:site_name" content="Zecky">
@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zecky Lock it: the words Lock it next to the Lock it app on a Mac, with its gold padlock.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zecky Lock it">
-<meta name="twitter:description" content="Zecky Lock it: a quiet, private Zcash wallet with your own node, optional. Free and open source. Out now for Mac and Windows.">
+<meta name="twitter:title" content="Zecky: the safe front door to Zcash">
+<meta name="twitter:description" content="Zecky: the safe front door to Zcash. Spot the scam with Check it, keep your coins safe with Lock it. Free and open source, for Mac and Windows.">
 <meta name="twitter:image" content="https://zecky.app/og-lockit.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -67,6 +67,16 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var
 .status i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,166,87,.18)}
 .hero h1{margin:0;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(64px,9vw,128px);line-height:.9;letter-spacing:-.035em}
 .hero h1 b{font-weight:300;color:var(--gold)}
+.hero h1.door{font-size:clamp(52px,7vw,96px);line-height:.95}
+/* Two steps */
+.steps{padding:96px 0 40px}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.steps li{position:relative;padding:34px 32px 32px;border:1px solid var(--line);border-radius:22px;background:var(--deep)}
+.steps .n{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:64px;line-height:1;color:var(--gold)}
+.steps h2{margin:14px 0 10px;font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(32px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em}
+.steps p{margin:0 0 22px;color:var(--muted);max-width:30rem}
+.steps .who{display:block;font-size:14px;color:var(--faint);margin-bottom:6px}
+@media (max-width:820px){.steps{padding:72px 0 20px}.steps ol{grid-template-columns:1fr}}
 .hero .lede{margin:26px 0 0;max-width:28rem;font-size:21px;line-height:1.5;color:var(--muted)}
 .hero .lede strong{color:var(--paper);font-weight:400}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
@@ -160,9 +170,9 @@ footer a:hover{color:var(--gold-hi)}
       Zecky
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#go-max">Go Max</a>
-      <a href="#locks">Security</a>
-      <a href="#rock-it">Rock it</a>
+      <a href="check.html">Check it</a>
+      <a href="#locks">Lock it</a>
+      <a href="#go-max">Your own node</a>
       <a href="lock.html">How to lock Zcash</a>
       <a href="#support">Support</a>
       <a class="get" href="#get">Get Lock it</a>
@@ -174,14 +184,14 @@ footer a:hover{color:var(--gold-hi)}
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="status"><i aria-hidden="true"></i>Ready for NU8</p>
-        <h1>Lock it<b>.</b></h1>
-        <p class="lede">A calm, private Zcash wallet for savings. <strong>Your own Zcash node is one click away.</strong></p>
+        <p class="status"><i aria-hidden="true"></i>Free and open source</p>
+        <h1 class="door">The safe front door to <b>Zcash.</b></h1>
+        <p class="lede"><strong>Spot the scam. Keep your coins safe.</strong> Calm, private tools for keeping what is yours, made for people, not traders.</p>
         <div class="ctas">
-          <a class="btn btn-gold" href="mac.html">Get it for Mac</a>
-          <a class="btn btn-line" href="windows.html">Get it for Windows</a>
+          <a class="btn btn-gold" href="check.html">Do the 3-minute scam check</a>
+          <a class="btn btn-line" href="#get">Get Lock it</a>
         </div>
-        <p class="fine">Free and open source. Version 0.6.0.</p>
+        <p class="fine">Lock it 0.6.0 for Mac and Windows. No account, no tracking.</p>
       </div>
       <div class="shot"><img src="media/site/lockit-mac-home.webp" width="1600" height="909" alt="Zecky Lock it on a Mac: a gold padlock over a hidden balance, and Go Max running as your own node." fetchpriority="high"></div>
     </div>
@@ -195,24 +205,18 @@ footer a:hover{color:var(--gold-hi)}
     </div>
   </section>
 
-  <section class="sec" id="go-max">
-    <div class="wrap split">
-      <div class="media shot"><img src="media/site/lockit-go-max.webp" width="1119" height="824" loading="lazy" alt="The Go Max screen in Lock it for Mac: Go Max is on, up to date, connected to 48 other Zcash nodes, using 16 GB."></div>
-      <div>
-        <span class="name">Go Max</span>
-        <h2>Your own Zcash node, inside the wallet.</h2>
-        <p class="intro">One click, and every new block is checked on your own computer, with no server in between. Optional: the wallet works the same without it.</p>
-        <dl class="facts">
-          <div><dt>First sync, once</dt><dd>~350 GB</dd></div>
-          <div><dt>Then keeps</dt><dd>15–22 GB</dd></div>
-          <div><dt>Runs on</dt><dd>Mac, Windows</dd></div>
-        </dl>
-      </div>
+  <section class="steps" aria-label="Two steps">
+    <div class="wrap">
+      <ol>
+        <li><span class="n">1</span><h2>Spot the scam.</h2><span class="who">Check it · for everyone</span><p>Ten everyday scams, the tell for each and the safe move. Three minutes, then send it to someone you care about.</p><a class="btn btn-gold" href="check.html">Do the scam check</a></li>
+        <li><span class="n">2</span><h2>Keep your coins safe.</h2><span class="who">Lock it · for Zcash holders</span><p>A calm wallet for savings. Your keys stay on your own computer, behind as many locks as you choose.</p><a class="btn btn-line" href="#get">Get Lock it</a></li>
+      </ol>
     </div>
   </section>
 
   <section class="sec locks" id="locks">
     <div class="wrap">
+      <span class="name">Lock it</span>
       <h2>Locked the way you choose.</h2>
       <p class="intro">Your keys stay on your computer. Add as many locks as you like, and nothing leaves without you.</p>
       <ul class="grid">
@@ -225,6 +229,23 @@ footer a:hover{color:var(--gold-hi)}
       </ul>
     </div>
   </section>
+
+  <section class="sec" id="go-max">
+    <div class="wrap split">
+      <div class="media shot"><img src="media/site/lockit-go-max.webp" width="1119" height="824" loading="lazy" alt="The Go Max screen in Lock it for Mac: Go Max is on, up to date, connected to 48 other Zcash nodes, using 16 GB."></div>
+      <div>
+        <span class="name">For the curious · Go Max</span>
+        <h2>Your own Zcash node, inside the wallet.</h2>
+        <p class="intro">One click, and every new block is checked on your own computer, with no server in between. Optional: the wallet works the same without it.</p>
+        <dl class="facts">
+          <div><dt>First sync, once</dt><dd>~350 GB</dd></div>
+          <div><dt>Then keeps</dt><dd>15–22 GB</dd></div>
+          <div><dt>Runs on</dt><dd>Mac, Windows</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
 
   <section class="sec rock" id="rock-it">
     <div class="wrap split flip">
@@ -241,12 +262,13 @@ footer a:hover{color:var(--gold-hi)}
 
   <section class="end" id="get">
     <div class="wrap">
-      <h2>Start small. Lock it.</h2>
+      <h2>Start small. Stay safe.</h2>
       <div class="ctas">
-        <a class="btn btn-gold" href="mac.html">Get it for Mac</a>
-        <a class="btn btn-line" href="windows.html">Get it for Windows</a>
+        <a class="btn btn-gold" href="mac.html">Get Lock it for Mac</a>
+        <a class="btn btn-line" href="windows.html">Get Lock it for Windows</a>
       </div>
       <ul class="links">
+        <li><a class="u" href="check.html">Do the scam check</a></li>
         <li><a class="u" href="lock.html">How to lock Zcash</a></li>
         <li><a class="u" href="more.html">About Zecky</a></li>
         <li><a class="u" href="signup.html">New versions by email</a></li>
@@ -273,7 +295,7 @@ footer a:hover{color:var(--gold-hi)}
 
   <footer>
     <span class="vals">Savings · Safety · Dignity · Quiet</span>
-    <span><a href="check.html">Check it: scam check</a> · <a href="lock.html">How to lock Zcash</a> · <a href="official.html">Official links</a> · <a href="more.html">About Zecky</a> · <a href="live.html">Live</a> · <a href="games.html">Games</a> · <a href="#support">Support Zecky</a></span>
+    <span><a href="check.html">Check it: scam check</a> · <a href="lock.html">How to lock Zcash</a> · <a href="official.html">Official links</a> · <a href="more.html">About Zecky</a> · <a href="live.html">Live</a> · <a href="#support">Support Zecky</a></span>
     <span class="copy">© 2026 Zecky</span>
   </footer>
 
