@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-RUiOoR0DLBAENH9sfWvutGUErBcNSRSttXSyGAoCWcI='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-FLkVJTZUM0FXEdQMffilJdllNl4TcwvmUHBwYtx4zjc='; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.blockchair.com https://crates.io">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zecky Pulse</title>
 <meta name="robots" content="noindex, nofollow">
@@ -220,6 +220,7 @@ td:last-child{text-align:right;color:var(--paper)}
     <div class="links">
       <a href="https://forum.zcashcommunity.com/latest" target="_blank" rel="noopener">Forum · latest</a>
       <a href="https://forum.zcashcommunity.com/search?q=%22zecky%22%20order%3Alatest" target="_blank" rel="noopener">Forum · “Zecky”</a>
+      <a href="https://forum.zcashcommunity.com/t/60099/last" target="_blank" rel="noopener">Forum · our Zecky thread</a>
       <a href="https://forum.zcashcommunity.com/t/60163" target="_blank" rel="noopener">Forum · our grant topic</a>
       <a href="https://forum.zcashcommunity.com/u/zecky-app/notifications" target="_blank" rel="noopener">My notifications</a>
       <a href="https://x.com/search?q=zecky&amp;f=live" target="_blank" rel="noopener">X · “Zecky”</a>
@@ -232,7 +233,7 @@ td:last-child{text-align:right;color:var(--paper)}
 (function(){
   var REL='https://api.github.com/repos/zecky-app/zecky-lock-it-windows/releases?per_page=50';
   var REPOS=[['Mac','zecky-app/zecky-lock-it-mac'],['Windows','zecky-app/zecky-lock-it-windows'],['Engine','zecky-app/zecky-engine'],['iPhone','zecky-app/zecky-lock-it'],['Rock it','zeckyapp/rock-it']];
-  var WATCH=[['Rock it in the Umbrel store','getumbrel/umbrel-apps/pulls/6915'],['Shielded Labs onion indexer','ShieldedLabs/zero-indexer/issues/40'],['Trezor shielded Zcash','trezor/trezor-firmware/pulls/2472'],['Zakura transparent indexes','zakura-core/zakura/issues/2516'],['Zaino subtree roots on the Pi','umbriel-sys/zaino/issues/29']];
+  var WATCH=[['Rock it in the Umbrel store','getumbrel/umbrel-apps/pulls/6915'],['Shielded Labs onion indexer','ShieldedLabs/zero-indexer/issues/40'],['Trezor shielded Zcash','trezor/trezor-firmware/pulls/2472'],['Zakura transparent indexes','zakura-core/zakura/issues/2516'],['Zaino subtree roots on the Pi','umbriel-sys/zaino/issues/29'],['Ztreamer questions for Rock it and Go Max','zcashlabs/ztreamer/issues/503']];
   // What Zecky ships today. Update these when a new Zakura goes into the apps.
   var SHIPPED_ZAKURA='v1.11.1';
   // The git-bolt version on the build Mac. Change it after each `cargo install git-bolt --locked`.
